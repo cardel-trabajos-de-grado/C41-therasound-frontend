@@ -1,33 +1,34 @@
-import { verifyToken } from "@/lib/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
 const PUBLIC_ROUTES = ["/login", "/register"];
+const AUTH_ROUTES = ["/login", "/register"];
 
 function isPublicRoute(pathname: string) {
   return PUBLIC_ROUTES.includes(pathname);
 }
 
-// middleware.ts - Valida UNA VEZ
+function isAuthRoute(pathname: string) {
+  return AUTH_ROUTES.includes(pathname);
+}
+
 export async function middleware(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
   const { pathname } = request.nextUrl;
+  return NextResponse.redirect(new URL("/", request.url));
 
+  // Si está en ruta pública, permitir acceso
   if (isPublicRoute(pathname)) {
+    // Si tiene token y está en login/register, redirigir a home
+    if (isAuthRoute(pathname)) {
+    }
     return NextResponse.next();
   }
 
+  // Si no tiene token y no está en ruta pública, redirigir a login
   if (!token) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  const payload = await verifyToken(token);
-
-  if (!payload) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-auth-data", JSON.stringify(payload));
-
-  return NextResponse.next({ request: { headers: requestHeaders } });
+  // Permitir acceso - los datos del usuario se obtendrán de /api/auth/me
+  return NextResponse.next();
 }

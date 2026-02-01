@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import axios from "axios";
+import { setCachedUser, clearCachedUser } from "@/lib/user-cache";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -19,16 +20,26 @@ export async function POST(request: Request) {
 
     const { token, user } = response.data;
 
-    // Guardar token en cookie (httpOnly para seguridad)
     const cookieStore = await cookies();
+    const oldToken = cookieStore.get("token")?.value;
 
+    // Limpiar caché del token anterior si existe
+    if (oldToken) {
+      clearCachedUser(oldToken);
+    }
+
+    // Guardar token en cookie (httpOnly para seguridad)
+    // Token dura más tiempo, pero los datos se refrescan cada 1h
     cookieStore.set("token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 30, // 30 días
+      maxAge: 60 * 60 * 24 * 7, // 7 días
       path: "/",
     });
+
+    // Cachear datos del usuario (1 hora)
+    setCachedUser(token, user);
 
     return Response.json({ success: true, user });
   } catch (error: unknown) {
