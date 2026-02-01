@@ -8,7 +8,8 @@ export default function RegisterPage() {
         Registrarse
       </Heading>
       <p className="mt-2 mb-6 text-foreground/80 text-lg">
-        Inicia sesión y deja que la música se adapte a cómo te sientes.
+        Accede para recibir recomendaciones musicales personalizadas según tu
+        estado emocional.
       </p>
       <RegisterForm />
     </section>

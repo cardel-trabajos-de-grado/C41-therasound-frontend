@@ -41,3 +41,8 @@ export const registerReqSchema = z.object({
     { message: "Debes tener al menos 13 años para registrarte" },
   ),
 });
+
+export const loginReqSchema = z.object({
+  email: z.email("Dirección de correo no válida"),
+  password: securePasswordSchema,
+});
