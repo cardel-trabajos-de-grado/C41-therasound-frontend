@@ -1,4 +1,4 @@
-import { Action } from "@/ui/typography";
+import { Action } from "@/ui/typography/Action";
 
 export default function HomePage() {
   return (
