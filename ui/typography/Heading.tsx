@@ -3,16 +3,24 @@ import { ComponentPropsWithoutRef, forwardRef, ElementType } from "react";
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 interface HeadingProps extends ComponentPropsWithoutRef<"h1"> {
+  variant?: HeadingLevel;
   level?: HeadingLevel;
   gradient?: boolean;
 }
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
   (
-    { level = 1, gradient = false, className = "", children, ...props },
+    {
+      variant: level = 1,
+      level: tag = 1,
+      gradient = false,
+      className = "",
+      children,
+      ...props
+    },
     ref,
   ) => {
-    const Tag = `h${level}` as ElementType;
+    const Tag = (`h${tag}` as ElementType) || (`h${level}` as ElementType);
 
     const levelStyles: Record<HeadingLevel, string> = {
       1: "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono",

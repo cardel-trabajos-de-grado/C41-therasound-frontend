@@ -49,7 +49,7 @@ export const Action = forwardRef<
 
   // Base styles shared by all variants
   const baseStyles =
-    "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105";
+    "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed hover:scale-105";
 
   // Variant styles
   const variantStyles: Record<Variant, string> = {

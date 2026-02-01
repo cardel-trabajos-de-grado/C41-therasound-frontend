@@ -18,6 +18,8 @@
   --color-accent-foreground: #f4f0ff;
   --color-destructive: #ef4444;
   --color-destructive-foreground: #fef2f2;
+  --color-success: #22c55e;
+  --color-success-foreground: #166534;
   --color-border: #3d2a6b;
   --color-input: #2d1f4d;
   --color-ring: #a855f7;
@@ -33,15 +35,10 @@
     @apply bg-background text-foreground font-mono;
   }
 
-  @import "tailwindcss";
-
-  @theme {
-    /* Definir breakpoints si necesitas personalizarlos */
-    --breakpoint-sm: 640px;
-    --breakpoint-md: 768px;
-    --breakpoint-lg: 1024px;
-    --breakpoint-xl: 1280px;
-    --breakpoint-2xl: 1536px;
+  .lucide {
+    width: 1em;
+    height: 1em;
+    @apply text-inherit;
   }
 
   /* Container responsive */

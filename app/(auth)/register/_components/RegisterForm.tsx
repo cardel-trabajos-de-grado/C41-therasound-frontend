@@ -1,0 +1,101 @@
+"use client";
+
+import { IRegisterReq } from "@/models/requests/auth/register-req.interface";
+import { Input } from "@/ui/forms";
+import FormFeedback from "@/ui/forms/FormFeedback";
+import { Action } from "@/ui/typography/Action";
+import { registerReqSchema } from "@/utils/schemas/auth";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+
+export default function RegisterForm() {
+  const [apiError, setApiError] = useState<string | null>(null);
+  const { register, handleSubmit, formState } = useForm<IRegisterReq>({
+    resolver: zodResolver(registerReqSchema),
+    mode: "onBlur",
+  });
+
+  const { errors, isValid, isSubmitting, isSubmitted } = formState;
+
+  const onSubmit = async (data: IRegisterReq) => {
+    try {
+      await axios.post("/api/auth/register", data);
+      setTimeout(() => redirect("/dashboard"), 1500);
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        setApiError(
+          error.response?.data?.message ||
+            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde.",
+        );
+      } else {
+        setApiError(
+          "Un error inesperado ocurrió. Inténtalo de nuevo más tarde.",
+        );
+      }
+    }
+  };
+
+  return (
+    <>
+      <form className="min-w-sm space-y-4" onSubmit={handleSubmit(onSubmit)}>
+        <Input
+          label="Nombre Completo"
+          type="text"
+          placeholder="Juan Pérez"
+          required
+          fullWidth
+          {...register("name")}
+          error={errors.name}
+        />
+
+        <Input
+          label="Email"
+          type="email"
+          placeholder="juan.perez@example.com"
+          required
+          fullWidth
+          {...register("email")}
+          error={errors.email}
+        />
+
+        <Input
+          label="Fecha de Nacimiento"
+          type="date"
+          required
+          fullWidth
+          {...register("bornAt")}
+          error={errors.bornAt}
+        />
+
+        <Input
+          label="Password"
+          type="password"
+          placeholder="********"
+          required
+          fullWidth
+          {...register("password")}
+          error={errors.password}
+        />
+        <FormFeedback
+          successMessage="Registro exitoso, redirigiendo al dashboard..."
+          errorMessage={apiError}
+          isSubmitting={isSubmitting}
+          isSubmitted={isSubmitted}
+        />
+        <footer className="mt-8 flex flex-col items-center gap-4">
+          <Action as="button" type="submit" disabled={!isValid}>
+            Registrarse
+          </Action>
+
+          <Link href="/login" className="underline text-sm">
+            Ya tienes una cuenta? Inicia Sesión
+          </Link>
+        </footer>
+      </form>
+    </>
+  );
+}
