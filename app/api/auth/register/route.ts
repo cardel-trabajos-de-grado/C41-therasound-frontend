@@ -18,12 +18,12 @@ export async function POST(request: Request) {
     // Llamar a tu API externa
     const response = await axios.post(`${API_URL}/auth/register`, body);
 
-    const { token, user } = response.data;
+    const { accessToken, ...user } = response.data;
 
     // Guardar token en cookie (httpOnly para seguridad)
     // Token dura más tiempo, pero los datos se refrescan cada 1h
     const cookieStore = await cookies();
-    cookieStore.set("token", token, {
+    cookieStore.set("token", accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
@@ -32,9 +32,9 @@ export async function POST(request: Request) {
     });
 
     // Cachear datos del usuario (1 hora)
-    setCachedUser(token, user);
+    setCachedUser(accessToken, user);
 
-    return Response.json({ success: true, user });
+    return Response.json({ success: true, user, redirectTo: "/dashboard" });
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
       const status = error.response?.status || 500;

@@ -8,7 +8,7 @@ import { registerReqSchema } from "@/utils/schemas/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -20,11 +20,11 @@ export default function RegisterForm() {
   });
 
   const { errors, isValid, isSubmitting, isSubmitted } = formState;
-
+  const router = useRouter();
   const onSubmit = async (data: IRegisterReq) => {
     try {
       await axios.post("/api/auth/register", data);
-      setTimeout(() => redirect("/dashboard"), 1500);
+      setTimeout(() => router.push("/dashboard"), 1000);
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         setApiError(

@@ -4,7 +4,7 @@ import LoginForm from "./_components/LoginForm";
 export default function LoginPage() {
   return (
     <section>
-      <Heading variant={2} className="mb-2">
+      <Heading level={2} className="mb-2">
         Iniciar Sesión
       </Heading>
       <p className="mt-2 mb-6 text-foreground/80 text-lg">
