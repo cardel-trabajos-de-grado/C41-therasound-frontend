@@ -7,7 +7,7 @@ export default function LoginPage() {
       <Heading level={2} className="mb-2">
         Iniciar Sesión
       </Heading>
-      <p className="mt-2 mb-6 text-foreground/80 text-lg">
+      <p className="mt-2 mb-6 text-lg text-foreground/80">
         Inicia sesión y deja que la música se adapte a cómo te sientes.
       </p>
       <LoginForm />

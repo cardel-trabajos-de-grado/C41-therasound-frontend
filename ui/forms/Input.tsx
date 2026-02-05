@@ -9,10 +9,7 @@ interface InputProps extends ComponentPropsWithoutRef<"input"> {
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  (
-    { label, error, helperText, fullWidth = false, className = "", ...props },
-    ref,
-  ) => {
+  ({ label, error, helperText, fullWidth = false, className = "", ...props }, ref) => {
     const errorMessage = typeof error === "string" ? error : error?.message;
     const hasError = !!errorMessage;
 
@@ -38,21 +35,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className={containerClassName}>
         {label && (
-          <label className="block mb-2 text-sm font-medium text-foreground">
+          <label className="mb-2 block text-sm font-medium text-foreground">
             {label}
           </label>
         )}
 
-        <input
-          ref={ref}
-          className={`${inputStyles} ${className}`.trim()}
-          {...props}
-        />
+        <input ref={ref} className={`${inputStyles} ${className}`.trim()} {...props} />
 
         {hasError && (
-          <p className="mt-2 text-sm text-destructive font-medium">
-            {errorMessage}
-          </p>
+          <p className="mt-2 text-sm font-medium text-destructive">{errorMessage}</p>
         )}
 
         {!hasError && helperText && (
@@ -60,7 +51,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  },
+  }
 );
 
 Input.displayName = "Input";

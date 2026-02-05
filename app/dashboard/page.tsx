@@ -21,8 +21,8 @@ export default async function DashboardPage() {
           ¿Cómo te sientes hoy?
         </Heading>
         <p className="text-lg">
-          Cuéntanos cómo te sientes y te ayudaremos a encontrar la música
-          perfecta para ti.
+          Cuéntanos cómo te sientes y te ayudaremos a encontrar la música perfecta para
+          ti.
         </p>
       </section>
       <div className="grid gap-4 md:grid-cols-2">

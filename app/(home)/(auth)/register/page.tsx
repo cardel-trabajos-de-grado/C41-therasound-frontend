@@ -7,9 +7,9 @@ export default function RegisterPage() {
       <Heading level={2} className="mb-2">
         Registrarse
       </Heading>
-      <p className="mt-2 mb-6 text-foreground/80 text-lg">
-        Accede para recibir recomendaciones musicales personalizadas según tu
-        estado emocional.
+      <p className="mt-2 mb-6 text-lg text-foreground/80">
+        Accede para recibir recomendaciones musicales personalizadas según tu estado
+        emocional.
       </p>
       <RegisterForm />
     </section>

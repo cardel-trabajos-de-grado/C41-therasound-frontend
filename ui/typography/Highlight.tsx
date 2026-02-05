@@ -20,7 +20,7 @@ export const Highlight = forwardRef<HTMLElement, HighlightProps>(
         {children}
       </strong>
     );
-  },
+  }
 );
 
 Highlight.displayName = "Highlight";

@@ -9,10 +9,7 @@ interface TextareaProps extends ComponentPropsWithoutRef<"textarea"> {
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  (
-    { label, error, helperText, fullWidth = false, className = "", ...props },
-    ref,
-  ) => {
+  ({ label, error, helperText, fullWidth = false, className = "", ...props }, ref) => {
     const errorMessage = typeof error === "string" ? error : error?.message;
     const hasError = !!errorMessage;
 
@@ -39,7 +36,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={containerClassName}>
         {label && (
-          <label className="block mb-2 text-sm font-medium text-foreground">
+          <label className="mb-2 block text-sm font-medium text-foreground">
             {label}
           </label>
         )}
@@ -51,9 +48,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         />
 
         {hasError && (
-          <p className="mt-2 text-sm text-destructive font-medium">
-            {errorMessage}
-          </p>
+          <p className="mt-2 text-sm font-medium text-destructive">{errorMessage}</p>
         )}
 
         {!hasError && helperText && (
@@ -61,7 +56,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
       </div>
     );
-  },
+  }
 );
 
 Textarea.displayName = "Textarea";

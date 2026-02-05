@@ -7,7 +7,7 @@ export default async function ChatPage() {
   const lastConversation = null; // Placeholder for future logic
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4 text-foreground">TheraBot</h1>
+      <h1 className="mb-4 text-2xl font-bold text-foreground">TheraBot</h1>
       <ToastProvider>
         <ChatForm user={user} />
       </ToastProvider>

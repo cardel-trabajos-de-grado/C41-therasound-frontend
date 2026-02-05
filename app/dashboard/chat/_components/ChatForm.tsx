@@ -1,13 +1,13 @@
-'use client';
-import { IChatMessage } from '@/models/chat/message.interface';
-import { User } from '@/models/responses/auth-response.interface';
-import { useToast } from '@/ui/feedback';
-import { Textarea } from '@/ui/forms';
-import { Action } from '@/ui/typography/Action';
-import axios from 'axios';
-import { Loader2, SendHorizonalIcon } from 'lucide-react';
-import { useRef, useState } from 'react';
-import Message from './Message';
+"use client";
+import { IChatMessage } from "@/models/chat/message.interface";
+import { User } from "@/models/responses/auth-response.interface";
+import { useToast } from "@/ui/feedback";
+import { Textarea } from "@/ui/forms";
+import { Action } from "@/ui/typography/Action";
+import axios from "axios";
+import { Loader2, SendHorizonalIcon } from "lucide-react";
+import { useRef, useState } from "react";
+import Message from "./Message";
 
 export default function ChatForm({ user }: { user: User }) {
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
@@ -17,16 +17,16 @@ export default function ChatForm({ user }: { user: User }) {
   const toast = useToast();
   const [history, setHistory] = useState<IChatMessage[]>([
     {
-      role: 'assistant',
+      role: "assistant",
       content:
-        `¡Hola ${user.name.split(' ')[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
         `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
         `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
     },
   ]);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleSubmit = async () => {
@@ -35,28 +35,28 @@ export default function ChatForm({ user }: { user: User }) {
     if (!messageText || turns <= 0 || isLoading) return;
 
     const historyCopy: IChatMessage[] = [...history];
-    const userMessage: IChatMessage = { role: 'user', content: messageText };
+    const userMessage: IChatMessage = { role: "user", content: messageText };
 
     setHistory((prev) => [...prev, userMessage]);
     setIsLoading(true);
 
     // Clear textarea immediately
     if (textAreaRef.current) {
-      textAreaRef.current.value = '';
+      textAreaRef.current.value = "";
     }
 
     // Scroll to bottom after adding user message
     setTimeout(scrollToBottom, 100);
 
     try {
-      const response = await axios.post('/api/chat', {
+      const response = await axios.post("/api/chat", {
         history: historyCopy,
         message: messageText,
         remainingTurns: turns - 1,
       });
 
       const assistantMessage: IChatMessage = {
-        role: 'assistant',
+        role: "assistant",
         content: response.data.data,
       };
 
@@ -65,7 +65,7 @@ export default function ChatForm({ user }: { user: User }) {
       // Scroll to bottom after adding assistant message
       setTimeout(scrollToBottom, 100);
     } catch (error) {
-      let errorMessage = 'Error al enviar el mensaje. Por favor, intenta de nuevo.';
+      let errorMessage = "Error al enviar el mensaje. Por favor, intenta de nuevo.";
 
       if (axios.isAxiosError(error)) {
         errorMessage = error.response?.data?.message || errorMessage;
@@ -82,7 +82,7 @@ export default function ChatForm({ user }: { user: User }) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSubmit();
     }
@@ -98,7 +98,7 @@ export default function ChatForm({ user }: { user: User }) {
         {/* Writing Indicator */}
         {isLoading && (
           <div className="animate-fade-in flex items-start gap-3">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary">
               <span className="text-sm font-bold text-primary-foreground">TB</span>
             </div>
             <div className="max-w-[80%] rounded-lg border border-border bg-secondary px-4 py-3">
@@ -134,7 +134,7 @@ export default function ChatForm({ user }: { user: User }) {
         <Action
           onClick={handleSubmit}
           disabled={turns <= 0 || isLoading}
-          className="flex-shrink-0"
+          className="shrink-0"
         >
           {isLoading ? (
             <Loader2 className="h-5 w-5 animate-spin" />

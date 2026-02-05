@@ -20,18 +20,17 @@ export default function FormFeedback({
 
   return (
     <div
-      className={clsx("mt-4 text-center border-2 font-medium rounded-md p-4", {
-        "text-success  border-success bg-success/20":
+      className={clsx("mt-4 rounded-md border-2 p-4 text-center font-medium", {
+        "border-success bg-success/20 text-success":
           !!successMessage && isSubmitted && !errorMessage,
-        "text-destructive border-destructive bg-destructive/20":
+        "border-destructive bg-destructive/20 text-destructive":
           !!errorMessage && isSubmitted,
-        "text-muted-foreground border-muted-foreground":
-          isSubmitting && !isSubmitted,
+        "border-muted-foreground text-muted-foreground": isSubmitting && !isSubmitted,
       })}
     >
       {isSubmitted && <>{errorMessage || successMessage}</>}
       {isSubmitting && !isSubmitted && (
-        <LoaderCircleIcon className="text-3xl animate-spin mx-auto" />
+        <LoaderCircleIcon className="mx-auto animate-spin text-3xl" />
       )}
     </div>
   );

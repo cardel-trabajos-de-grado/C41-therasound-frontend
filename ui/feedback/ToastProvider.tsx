@@ -46,7 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {typeof window !== "undefined" &&
         createPortal(
-          <div className="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+          <div className="pointer-events-none fixed top-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2">
             {toasts.map((toast) => (
               <div key={toast.id} className="pointer-events-auto">
                 <Toast
@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               </div>
             ))}
           </div>,
-          document.body,
+          document.body
         )}
     </ToastContext.Provider>
   );

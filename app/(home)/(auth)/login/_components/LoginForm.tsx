@@ -29,12 +29,10 @@ export default function LoginForm() {
       if (axios.isAxiosError(error)) {
         setApiError(
           error.response?.data?.message ||
-            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde.",
+            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde."
         );
       } else {
-        setApiError(
-          "Un error inesperado ocurrió. Inténtalo de nuevo más tarde.",
-        );
+        setApiError("Un error inesperado ocurrió. Inténtalo de nuevo más tarde.");
       }
     }
   };
@@ -73,7 +71,7 @@ export default function LoginForm() {
             Iniciar Sesión
           </Action>
 
-          <Link href="/register" className="underline text-sm">
+          <Link href="/register" className="text-sm underline">
             ¿No tienes una cuenta? Regístrate
           </Link>
         </footer>

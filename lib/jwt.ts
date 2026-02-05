@@ -1,7 +1,7 @@
 import { jwtVerify } from "jose";
 
 const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET!, // ← El mismo secreto que usa tu API
+  process.env.JWT_SECRET! // ← El mismo secreto que usa tu API
 );
 
 export async function verifyToken(token: string) {

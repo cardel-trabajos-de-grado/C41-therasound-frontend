@@ -10,15 +10,12 @@ export async function POST(request: Request) {
   if (!API_URL) {
     return Response.json(
       { success: false, message: "API_URL no está configurada" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 
   if (!token) {
-    return Response.json(
-      { success: false, message: "No autenticado" },
-      { status: 401 },
-    );
+    return Response.json({ success: false, message: "No autenticado" }, { status: 401 });
   }
 
   try {
@@ -38,7 +35,7 @@ export async function POST(request: Request) {
     console.error(error);
     return Response.json(
       { success: false, message: "Error desconocido" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 }

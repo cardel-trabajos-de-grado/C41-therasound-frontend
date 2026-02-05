@@ -8,7 +8,7 @@ export async function GET() {
   if (!API_URL) {
     return Response.json(
       { success: false, message: "API_URL no está configurada" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 
@@ -19,7 +19,7 @@ export async function GET() {
     if (!token) {
       return Response.json(
         { success: false, message: "No autenticado" },
-        { status: 401 },
+        { status: 401 }
       );
     }
 
@@ -58,7 +58,7 @@ export async function GET() {
 
     return Response.json(
       { success: false, message: "Error desconocido" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 }

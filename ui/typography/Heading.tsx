@@ -8,10 +8,7 @@ interface HeadingProps extends ComponentPropsWithoutRef<"h1"> {
 }
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
-  (
-    { level = 1, gradient = false, className = "", children, ...props },
-    ref,
-  ) => {
+  ({ level = 1, gradient = false, className = "", children, ...props }, ref) => {
     const Tag = `h${level}` as ElementType;
 
     const levelStyles: Record<HeadingLevel, string> = {
@@ -37,7 +34,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
         {children}
       </Tag>
     );
-  },
+  }
 );
 
 Heading.displayName = "Heading";

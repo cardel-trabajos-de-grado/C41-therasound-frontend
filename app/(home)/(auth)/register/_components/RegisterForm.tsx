@@ -29,12 +29,10 @@ export default function RegisterForm() {
       if (axios.isAxiosError(error)) {
         setApiError(
           error.response?.data?.message ||
-            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde.",
+            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde."
         );
       } else {
-        setApiError(
-          "Un error inesperado ocurrió. Inténtalo de nuevo más tarde.",
-        );
+        setApiError("Un error inesperado ocurrió. Inténtalo de nuevo más tarde.");
       }
     }
   };
@@ -91,7 +89,7 @@ export default function RegisterForm() {
             Registrarse
           </Action>
 
-          <Link href="/login" className="underline text-sm">
+          <Link href="/login" className="text-sm underline">
             Ya tienes una cuenta? Inicia Sesión
           </Link>
         </footer>

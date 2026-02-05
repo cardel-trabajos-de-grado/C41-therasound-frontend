@@ -2,8 +2,8 @@ import { Action } from "@/ui/typography/Action";
 
 export default function HomePage() {
   return (
-    <section className="w-full lg:max-w-2xl space-y-6">
-      <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono text-foreground drop-shadow-lg">
+    <section className="w-full space-y-6 lg:max-w-2xl">
+      <h1 className="font-mono text-4xl font-bold text-foreground drop-shadow-lg sm:text-5xl lg:text-6xl xl:text-7xl">
         Donde la{" "}
         <span className="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">
           música
@@ -15,15 +15,15 @@ export default function HomePage() {
         se encuentran
       </h1>
 
-      <p className="text-base sm:text-lg leading-relaxed text-foreground">
+      <p className="text-base leading-relaxed text-foreground sm:text-lg">
         Música personalizada por IA para{" "}
-        <strong className="text-primary font-semibold">
+        <strong className="font-semibold text-primary">
           mejorar tu estado emocional
         </strong>
         , en cada momento.
       </p>
 
-      <div className="flex gap-4 mt-4">
+      <div className="mt-4 flex gap-4">
         <Action as="link" href="/login">
           Iniciar Sesión
         </Action>

@@ -13,13 +13,7 @@ interface ToastProps {
   onClose: (id: string) => void;
 }
 
-export function Toast({
-  id,
-  type,
-  message,
-  duration = 5000,
-  onClose,
-}: ToastProps) {
+export function Toast({ id, type, message, duration = 5000, onClose }: ToastProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
 
@@ -41,10 +35,10 @@ export function Toast({
   };
 
   const icons = {
-    success: <CheckCircle className="w-5 h-5" />,
-    error: <AlertCircle className="w-5 h-5" />,
-    warning: <AlertTriangle className="w-5 h-5" />,
-    info: <Info className="w-5 h-5" />,
+    success: <CheckCircle className="h-5 w-5" />,
+    error: <AlertCircle className="h-5 w-5" />,
+    warning: <AlertTriangle className="h-5 w-5" />,
+    info: <Info className="h-5 w-5" />,
   };
 
   const styles = {
@@ -56,23 +50,18 @@ export function Toast({
 
   return (
     <div
-      className={`
-        flex items-center gap-3 p-4 rounded-lg border-2 shadow-lg backdrop-blur-sm
-        transition-all duration-300 ease-out
-        ${styles[type]}
-        ${isVisible && !isLeaving ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}
-      `}
+      className={`flex items-center gap-3 rounded-lg border-2 p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out ${styles[type]} ${isVisible && !isLeaving ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"} `}
     >
       <div className="flex-shrink-0">{icons[type]}</div>
 
-      <p className="flex-1 font-medium text-sm">{message}</p>
+      <p className="flex-1 text-sm font-medium">{message}</p>
 
       <button
         onClick={handleClose}
-        className="flex-shrink-0 hover:opacity-70 transition-opacity"
+        className="flex-shrink-0 transition-opacity hover:opacity-70"
         aria-label="Cerrar"
       >
-        <X className="w-4 h-4" />
+        <X className="h-4 w-4" />
       </button>
     </div>
   );

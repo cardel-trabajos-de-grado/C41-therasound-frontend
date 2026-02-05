@@ -18,8 +18,7 @@ interface BaseProps {
 }
 
 // Button-specific props
-interface ButtonElementProps
-  extends BaseProps, ComponentPropsWithoutRef<"button"> {
+interface ButtonElementProps extends BaseProps, ComponentPropsWithoutRef<"button"> {
   as?: "button";
   href?: never;
 }
@@ -34,77 +33,75 @@ interface LinkElementProps
 // Union type
 type ActionProps = ButtonElementProps | LinkElementProps;
 
-export const Action = forwardRef<
-  HTMLButtonElement | HTMLAnchorElement,
-  ActionProps
->((props, ref) => {
-  const {
-    variant = "primary",
-    size = "md",
-    className = "",
-    children,
-    as = "button",
-    ...restProps
-  } = props;
+export const Action = forwardRef<HTMLButtonElement | HTMLAnchorElement, ActionProps>(
+  (props, ref) => {
+    const {
+      variant = "primary",
+      size = "md",
+      className = "",
+      children,
+      as = "button",
+      ...restProps
+    } = props;
 
-  // Base styles shared by all variants
-  const baseStyles =
-    "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed hover:scale-105";
+    // Base styles shared by all variants
+    const baseStyles =
+      "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed hover:scale-105";
 
-  // Variant styles
-  const variantStyles: Record<Variant, string> = {
-    primary: "bg-primary text-secondary-foreground hover:bg-accent",
-    secondary:
-      "bg-secondary text-secondary-foreground hover:text-secondary hover:bg-secondary-foreground",
-    accent: "bg-accent text-accent-foreground hover:bg-accent/90",
-    destructive:
-      "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-    outline:
-      "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
-    ghost: "text-foreground hover:bg-muted hover:text-accent",
-    link: "text-primary hover:text-accent underline-offset-4 hover:underline",
-  };
+    // Variant styles
+    const variantStyles: Record<Variant, string> = {
+      primary: "bg-primary text-secondary-foreground hover:bg-accent",
+      secondary:
+        "bg-secondary text-secondary-foreground hover:text-secondary hover:bg-secondary-foreground",
+      accent: "bg-accent text-accent-foreground hover:bg-accent/90",
+      destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+      outline:
+        "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
+      ghost: "text-foreground hover:bg-muted hover:text-accent",
+      link: "text-primary hover:text-accent underline-offset-4 hover:underline",
+    };
 
-  // Size styles
-  const sizeStyles: Record<Size, string> = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-6 py-3 text-base",
-    lg: "px-8 py-4 text-lg",
-  };
+    // Size styles
+    const sizeStyles: Record<Size, string> = {
+      sm: "px-4 py-2 text-sm",
+      md: "px-6 py-3 text-base",
+      lg: "px-8 py-4 text-lg",
+    };
 
-  // Special handling for link variant
-  const finalSizeStyles = variant === "link" ? "" : sizeStyles[size];
+    // Special handling for link variant
+    const finalSizeStyles = variant === "link" ? "" : sizeStyles[size];
 
-  const combinedClassName =
-    `${baseStyles} ${variantStyles[variant]} ${finalSizeStyles} ${className}`.trim();
+    const combinedClassName =
+      `${baseStyles} ${variantStyles[variant]} ${finalSizeStyles} ${className}`.trim();
 
-  // Render as Link
-  if (as === "link") {
-    const { underline = false, ...linkProps } = restProps as LinkElementProps;
-    const underlineStyles = underline ? "underline decoration-2" : "";
+    // Render as Link
+    if (as === "link") {
+      const { underline = false, ...linkProps } = restProps as LinkElementProps;
+      const underlineStyles = underline ? "underline decoration-2" : "";
 
+      return (
+        <Link
+          ref={ref as Ref<HTMLAnchorElement>}
+          className={`${combinedClassName} ${underlineStyles}`.trim()}
+          {...linkProps}
+        >
+          {children}
+        </Link>
+      );
+    }
+
+    // Render as Button
+    const buttonProps = restProps as ButtonElementProps;
     return (
-      <Link
-        ref={ref as Ref<HTMLAnchorElement>}
-        className={`${combinedClassName} ${underlineStyles}`.trim()}
-        {...linkProps}
+      <button
+        ref={ref as Ref<HTMLButtonElement>}
+        className={combinedClassName}
+        {...buttonProps}
       >
         {children}
-      </Link>
+      </button>
     );
   }
-
-  // Render as Button
-  const buttonProps = restProps as ButtonElementProps;
-  return (
-    <button
-      ref={ref as Ref<HTMLButtonElement>}
-      className={combinedClassName}
-      {...buttonProps}
-    >
-      {children}
-    </button>
-  );
-});
+);
 
 Action.displayName = "Action";

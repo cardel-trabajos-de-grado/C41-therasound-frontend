@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (!API_URL) {
     return Response.json(
       { success: false, message: "API_URL no está configurada" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
     return Response.json(
       { success: false, message: "Error desconocido" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 }
