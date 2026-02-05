@@ -6,15 +6,18 @@ import { Textarea } from "@/ui/forms";
 import { Action } from "@/ui/typography/Action";
 import axios from "axios";
 import { Loader2, SendHorizonalIcon } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Message from "./Message";
+import WritingIndicator from "./WritingIndicator";
 
 export default function ChatForm({ user }: { user: User }) {
+  const toast = useToast();
+
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
   const [turns, setTurns] = useState<number>(3);
   const [isLoading, setIsLoading] = useState(false);
-  const toast = useToast();
   const [history, setHistory] = useState<IChatMessage[]>([
     {
       role: "assistant",
@@ -25,8 +28,13 @@ export default function ChatForm({ user }: { user: User }) {
     },
   ]);
 
+  useEffect(() => {
+    scrollToBottom();
+  }, []);
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    textAreaRef.current?.focus();
   };
 
   const handleSubmit = async () => {
@@ -89,48 +97,30 @@ export default function ChatForm({ user }: { user: User }) {
   };
 
   return (
-    <div className="flex h-full flex-col gap-8">
+    <>
       <div className="flex flex-1 flex-col gap-4 overflow-y-auto pr-2">
         {history.map((message, index) => (
           <Message key={index} role={message.role} content={message.content} />
         ))}
 
         {/* Writing Indicator */}
-        {isLoading && (
-          <div className="animate-fade-in flex items-start gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary">
-              <span className="text-sm font-bold text-primary-foreground">TB</span>
-            </div>
-            <div className="max-w-[80%] rounded-lg border border-border bg-secondary px-4 py-3">
-              <div className="flex items-center gap-2">
-                <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                <span className="text-sm text-muted-foreground">
-                  TheraBot está escribiendo...
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+        {isLoading && <WritingIndicator />}
 
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="flex items-start gap-4 border-t border-border pt-4">
-        <div className="flex-1">
-          <Textarea
-            ref={textAreaRef}
-            rows={1}
-            fullWidth
-            placeholder="Escribe tu mensaje..."
-            onKeyDown={handleKeyDown}
-            disabled={turns <= 0 || isLoading}
-          />
-          {turns <= 0 && (
-            <p className="mt-2 text-sm text-destructive">
-              Has agotado tus turnos por hoy. Vuelve mañana para seguir chateando.
-            </p>
-          )}
-        </div>
+      <div className="flex gap-4 border-t border-border pt-4">
+        <Textarea
+          ref={textAreaRef}
+          name="chat-input"
+          id="chat-input"
+          rows={1}
+          fullWidth
+          placeholder="Escribe tu mensaje..."
+          onKeyDown={handleKeyDown}
+          disabled={turns <= 0 || isLoading}
+          className="flex-1"
+        />
         <Action
           onClick={handleSubmit}
           disabled={turns <= 0 || isLoading}
@@ -143,6 +133,6 @@ export default function ChatForm({ user }: { user: User }) {
           )}
         </Action>
       </div>
-    </div>
+    </>
   );
 }

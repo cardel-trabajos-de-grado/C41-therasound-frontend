@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { ComponentPropsWithoutRef, forwardRef } from "react";
 import { FieldError } from "react-hook-form";
 
@@ -31,21 +32,19 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       .trim()
       .replace(/\s+/g, " ");
 
-    const containerClassName = fullWidth ? "w-full" : "";
-
     return (
-      <div className={containerClassName}>
+      <div
+        className={clsx("flex flex-col", {
+          "w-full": fullWidth,
+        })}
+      >
         {label && (
           <label className="mb-2 block text-sm font-medium text-foreground">
             {label}
           </label>
         )}
 
-        <textarea
-          ref={ref}
-          className={`${textareaStyles} ${className}`.trim()}
-          {...props}
-        />
+        <textarea ref={ref} className={clsx(textareaStyles, className)} {...props} />
 
         {hasError && (
           <p className="mt-2 text-sm font-medium text-destructive">{errorMessage}</p>
