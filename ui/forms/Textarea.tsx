@@ -25,7 +25,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       disabled:opacity-50 disabled:cursor-not-allowed
       placeholder:text-muted-foreground
       resize-vertical
-      min-h-[100px]
       ${
         hasError
           ? "border-destructive focus:border-destructive focus:ring-destructive"

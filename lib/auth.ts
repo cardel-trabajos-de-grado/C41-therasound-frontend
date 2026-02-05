@@ -16,7 +16,7 @@ export async function getSession(): Promise<IAuthResponse> {
   }
 
   // Llamar a /api/auth/me que maneja el caché automáticamente
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL;
   const response = await fetch(`${baseUrl}/api/auth/me`, {
     headers: {
       Cookie: `token=${token}`,
@@ -25,6 +25,7 @@ export async function getSession(): Promise<IAuthResponse> {
   });
 
   if (!response.ok) {
+    console.error("Error fetching user session:", response.statusText);
     throw new Error("No autenticado");
   }
 
