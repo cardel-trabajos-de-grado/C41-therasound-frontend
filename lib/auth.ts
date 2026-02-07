@@ -1,6 +1,5 @@
 import { IAuthResponse } from "@/models/responses/auth-response.interface";
 import { cookies } from "next/headers";
-import { th } from "zod/locales";
 
 /**
  * Obtiene los datos del usuario autenticado desde el servidor
@@ -39,4 +38,11 @@ export async function getSession(): Promise<IAuthResponse> {
 export async function isAuthenticated(): Promise<boolean> {
   const user = await getSession();
   return user !== null;
+}
+
+export async function getAuthToken(): Promise<string | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+
+  return token || null;
 }
