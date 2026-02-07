@@ -8,7 +8,8 @@ type Variant =
   | "destructive"
   | "outline"
   | "ghost"
-  | "link";
+  | "link"
+  | "gradient";
 type Size = "sm" | "md" | "lg";
 
 // Base props shared between button and link
@@ -46,7 +47,7 @@ export const Action = forwardRef<HTMLButtonElement | HTMLAnchorElement, ActionPr
 
     // Base styles shared by all variants
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed hover:scale-105";
+      "inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:cursor-not-allowed hover:scale-105 cursor-pointer";
 
     // Variant styles
     const variantStyles: Record<Variant, string> = {
@@ -59,6 +60,8 @@ export const Action = forwardRef<HTMLButtonElement | HTMLAnchorElement, ActionPr
         "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
       ghost: "text-foreground hover:bg-muted hover:text-accent",
       link: "text-primary hover:text-accent underline-offset-4 hover:underline",
+      gradient:
+        "bg-gradient-to-r from-primary via-accent to-primary text-white hover:brightness-110",
     };
 
     // Size styles
