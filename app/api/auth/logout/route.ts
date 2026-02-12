@@ -1,5 +1,5 @@
+import { invalidateUserCache } from "@/lib/session";
 import { cookies } from "next/headers";
-import { clearCachedUser } from "@/lib/user-cache";
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -7,7 +7,7 @@ export async function GET() {
 
   // Limpiar caché del usuario
   if (token) {
-    clearCachedUser(token);
+    invalidateUserCache();
   }
 
   // Eliminar cookie del token

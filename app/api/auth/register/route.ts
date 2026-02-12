@@ -1,6 +1,5 @@
-import { cookies } from "next/headers";
 import axios from "axios";
-import { setCachedUser } from "@/lib/user-cache";
+import { cookies } from "next/headers";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -30,9 +29,6 @@ export async function POST(request: Request) {
       maxAge: 60 * 60 * 24 * 7, // 7 días
       path: "/",
     });
-
-    // Cachear datos del usuario (1 hora)
-    setCachedUser(accessToken, user);
 
     return Response.json({ success: true, user, redirectTo: "/dashboard" });
   } catch (error: unknown) {

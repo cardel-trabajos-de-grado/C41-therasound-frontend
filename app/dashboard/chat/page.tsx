@@ -1,4 +1,4 @@
-import { getSession } from "@/lib/auth";
+import { getSession } from "@/lib/session";
 import { ToastProvider } from "@/ui/feedback";
 import ChatForm from "./_components/ChatForm";
 
