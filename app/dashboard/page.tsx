@@ -1,10 +1,9 @@
 // app/dashboard/page.tsx
 
-import { getSession } from "@/lib/auth";
+import { getSession } from "@/lib/session";
 import { Heading } from "@/ui/typography/Heading";
-import { cookies } from "next/headers";
-import DashboardCard from "./_components/DashboardCard";
 import { ListMusic, MessageCircle } from "lucide-react";
+import DashboardCard from "./_components/DashboardCard";
 
 export default async function DashboardPage() {
   const { user } = await getSession();

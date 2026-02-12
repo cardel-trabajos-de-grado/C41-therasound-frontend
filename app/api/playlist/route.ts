@@ -1,5 +1,5 @@
-import { getAuthToken } from "@/lib/auth";
 import { env } from "@/lib/env";
+import { getAuthToken } from "@/lib/session";
 import axios from "axios";
 
 export async function POST(request: Request) {

@@ -1,5 +1,5 @@
 "use client";
-import { User } from "@/models/responses/auth-response.interface";
+import { IUser } from "@/models/responses/auth-response.interface";
 import { Textarea } from "@/ui/forms";
 import { Action } from "@/ui/typography/Action";
 import { Loader2, SendHorizonalIcon, SparklesIcon } from "lucide-react";
@@ -7,7 +7,7 @@ import { useChatForm } from "../_hooks/useChatForm";
 import Message from "./Message";
 import WritingIndicator from "./WritingIndicator";
 
-export default function ChatForm({ user }: { user: User }) {
+export default function ChatForm({ user }: { user: IUser }) {
   const {
     textAreaRef,
     messagesEndRef,
