@@ -1,5 +1,5 @@
 import { IChatMessage } from "@/models/chat/message.interface";
-import { User } from "@/models/responses/auth-response.interface";
+import { IUser } from "@/models/responses/auth-response.interface";
 import { IPlaylist } from "@/models/songs/playlist.interface";
 import { useToast } from "@/ui/feedback";
 import axios from "axios";
@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export interface IUseChatFormProps {
-  user: User;
+  user: IUser;
 }
 
 export function useChatForm({ user }: IUseChatFormProps) {
