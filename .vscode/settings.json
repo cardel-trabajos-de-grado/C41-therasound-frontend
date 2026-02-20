@@ -1,0 +1,30 @@
+{
+  "editor.formatOnSave": true,
+  "python.analysis.enableTroubleshootMissingImports": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "editor.foldingImportsByDefault": true,
+  "javascript.preferences.organizeImports": {
+    "removeUnusedImports": true,
+    "sortImports": true,
+    "typeOrder": "auto"
+  },
+  "cSpell.words": [
+    "acousticness",
+    "danceability",
+    "openrouter",
+    "Recco",
+    "reccobeats",
+    "soundcharts",
+    "Soundcharts",
+    "speechiness",
+    "spotify",
+    "Thera",
+    "Therasound"
+  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always",
+    "source.organizeImports": "always",
+    "source.removeUnusedImports": "always",
+    "source.fixAll.prettier": "always"
+  }
+}

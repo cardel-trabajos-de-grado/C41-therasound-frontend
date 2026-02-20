@@ -1,0 +1,80 @@
+import { ISpotifySession } from "@/models/spotify/spotify-session.interface";
+import { cookies } from "next/headers";
+import { env } from "../env";
+
+const SPOTIFY_SESSION_KEY = "spotify_session";
+
+async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
+  const url = "https://accounts.spotify.com/api/token";
+
+  const payload = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Authorization:
+        "Basic " +
+        Buffer.from(env.SPOTIFY_CLIENT_ID + ":" + env.SPOTIFY_CLIENT_SECRET).toString(
+          "base64"
+        ),
+    },
+    body: new URLSearchParams({
+      grant_type: "refresh_token",
+      refresh_token: token,
+    }),
+  };
+
+  const response = await fetch(url, payload);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      "Error refreshing Spotify token" +
+        (data.error || "") +
+        ": " +
+        (data.error_description || "")
+    );
+  }
+
+  return {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token || token, // Si no se devuelve un nuevo refresh token, seguir usando el anterior
+    expires_at: Date.now() + data.expires_in * 1000,
+  };
+}
+
+export async function getSpotifySession() {
+  const cookieStore = await cookies();
+  const spotifySession = cookieStore.get(SPOTIFY_SESSION_KEY)?.value;
+
+  if (!spotifySession) {
+    console.error("No Spotify session cookie found");
+    return null;
+  }
+
+  try {
+    const sessionData = JSON.parse(spotifySession) as ISpotifySession;
+
+    if (sessionData.expires_at < Date.now()) {
+      const refreshedSession = await refreshSpotifySession(sessionData.refresh_token);
+      await setSpotifySession(refreshedSession);
+
+      return refreshedSession;
+    }
+
+    return sessionData;
+  } catch (error) {
+    console.error("Error processing Spotify session:", error);
+    return null;
+  }
+}
+
+export async function setSpotifySession(sessionData: ISpotifySession) {
+  const cookieStore = await cookies();
+
+  cookieStore.set(SPOTIFY_SESSION_KEY, JSON.stringify(sessionData), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 30,
+  });
+}
