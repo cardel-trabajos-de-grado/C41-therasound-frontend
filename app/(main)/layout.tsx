@@ -1,5 +1,5 @@
 import BackgroundShapes from "@/ui/BackgroundShapes";
-import Sidebar from "./_components/sidebar/Sidebar";
+import Sidebar from "./dashboard/_components/sidebar/Sidebar";
 
 export default async function DashboardLayout({
   children,
@@ -7,14 +7,12 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="flex gap-6 px-4">
       <BackgroundShapes />
 
       <Sidebar />
 
-      <div className="container flex h-screen w-full max-w-7xl flex-col py-4">
-        {children}
-      </div>
+      <div className="w-full">{children}</div>
     </div>
   );
 }

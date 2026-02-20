@@ -44,14 +44,14 @@ export default function Sidebar() {
     <>
       <aside
         className={clsx(
-          "group fixed top-0 left-0 z-50 h-screen px-2 py-4 transition-all duration-300 ease-in-out",
+          "group sticky top-0 z-50 h-fit min-w-22 py-4 transition-all duration-300 ease-in-out max-md:fixed max-md:top-0 max-md:left-0",
           {
             "-translate-x-full": isMobile && !isOpen,
             "translate-x-0": isMobile && isOpen,
           }
         )}
       >
-        <div className="flex h-full flex-col justify-between rounded-lg bg-secondary p-4">
+        <div className="z-50 flex h-[calc(100dvh-2rem)] flex-col justify-between rounded-lg bg-secondary p-4 group-hover:absolute">
           <NavLink name="TheraSound" href="/" Icon={AudioWaveformIcon} size="lg" />
 
           <nav className="flex flex-col gap-6">
