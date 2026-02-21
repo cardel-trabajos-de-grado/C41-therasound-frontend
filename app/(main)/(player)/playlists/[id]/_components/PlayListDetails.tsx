@@ -1,8 +1,9 @@
 import EmotionIcon from "@/ui/EmotionIcon";
+import { getEmotionLabel } from "@/utils/emotionLabel";
 import { formatPlaylistDate } from "@/utils/formatters/formatDate";
 import { formatDuration } from "@/utils/formatters/formatDuration";
 import { PlaylistType } from "@/utils/schemas/playlist";
-import { CalendarIcon, HourglassIcon, ListMusicIcon } from "lucide-react";
+import { CalendarIcon, ListMusicIcon, TimerIcon } from "lucide-react";
 import { Fragment } from "react/jsx-runtime";
 
 export function PlaylistDetails({ playlist }: { playlist: PlaylistType }) {
@@ -17,10 +18,10 @@ export function PlaylistDetails({ playlist }: { playlist: PlaylistType }) {
     },
     {
       label: formatDuration(playlist.durationMs),
-      icon: HourglassIcon,
+      icon: TimerIcon,
     },
     {
-      label: playlist.targetEmotion,
+      label: getEmotionLabel(playlist.targetEmotion),
       icon: EmotionIcon,
     },
   ];
@@ -30,7 +31,7 @@ export function PlaylistDetails({ playlist }: { playlist: PlaylistType }) {
         const Icon = detail.icon;
         return (
           <Fragment key={`${playlist.id}-detail-${i}`}>
-            <span className="flex items-center gap-1.5 text-sm font-medium capitalize">
+            <span className="flex items-center gap-1.5 text-sm font-medium">
               <Icon emotion={playlist.targetEmotion} />
               {detail.label}
             </span>
