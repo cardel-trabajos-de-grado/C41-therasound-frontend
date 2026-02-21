@@ -24,7 +24,7 @@ export default function PlayerThumbnail({
   if (!currentSong && currentPlaylist) {
     return (
       <EmotionIcon
-        emotion={currentPlaylist.emotion || "neutral"}
+        emotion={currentPlaylist.targetEmotion || "neutral"}
         className="h-32 w-32 text-foreground"
       />
     );

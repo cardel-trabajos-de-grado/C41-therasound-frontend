@@ -1,7 +1,8 @@
 "use client";
 
 import { Heading } from "@/ui/typography/Heading";
-import { Loader2Icon } from "lucide-react";
+import { ArrowRightIcon, Loader2Icon } from "lucide-react";
+import EmotionBadge from "../EmotionBadge";
 import PlayerControls from "./PlayerControls";
 import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
@@ -26,6 +27,14 @@ export default function Player() {
       <span className="text-center text-sm font-semibold text-muted-foreground uppercase">
         {currentPlaylist?.title || "Reproductor de Música"}
       </span>
+      {currentPlaylist && (
+        <div className="mt-4 flex items-center justify-center gap-4">
+          <EmotionBadge emotion={currentPlaylist.initialEmotion} />
+          <ArrowRightIcon className="text-sm font-medium text-foreground" />
+
+          <EmotionBadge emotion={currentPlaylist.targetEmotion} />
+        </div>
+      )}
 
       <div className="mt-auto">
         <figure className="mx-auto mb-4 flex aspect-square w-full max-w-xs items-center justify-center self-center overflow-hidden rounded-xl bg-linear-to-tr from-primary to-accent">

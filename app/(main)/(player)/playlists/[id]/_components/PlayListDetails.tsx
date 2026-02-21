@@ -20,7 +20,7 @@ export function PlaylistDetails({ playlist }: { playlist: PlaylistType }) {
       icon: HourglassIcon,
     },
     {
-      label: playlist.emotion,
+      label: playlist.targetEmotion,
       icon: EmotionIcon,
     },
   ];
@@ -31,7 +31,7 @@ export function PlaylistDetails({ playlist }: { playlist: PlaylistType }) {
         return (
           <Fragment key={`${playlist.id}-detail-${i}`}>
             <span className="flex items-center gap-1.5 text-sm font-medium capitalize">
-              <Icon emotion={playlist.emotion} />
+              <Icon emotion={playlist.targetEmotion} />
               {detail.label}
             </span>
             {i < details.length - 1 && <span>•</span>}

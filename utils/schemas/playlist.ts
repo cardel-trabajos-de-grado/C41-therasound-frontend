@@ -5,7 +5,8 @@ import { EmbeddedSongSchema } from "./song";
 export const PlaylistSchema = z.object({
   id: z.string().min(1, "ID is required"),
   title: z.string().min(1, "Title is required").optional(),
-  emotion: EmotionSchema,
+  initialEmotion: EmotionSchema,
+  targetEmotion: EmotionSchema,
   songs: z.array(EmbeddedSongSchema).min(1, "At least one song is required"),
   durationMs: z.number().positive("Total duration must be a positive number"),
   createdAt: z.string().min(1, "Creation date is required"),

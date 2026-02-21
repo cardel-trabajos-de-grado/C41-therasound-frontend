@@ -34,15 +34,16 @@ export default function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
   return (
     <header
       className={clsx(
-        "sticky flex min-h-60 w-full flex-col space-y-2 overflow-hidden rounded-xl bg-linear-to-t px-6 pt-3 pb-6 text-foreground",
-        styles[playlist.emotion]
+        "sticky flex min-h-60 w-full flex-col space-y-2 overflow-hidden rounded-xl bg-linear-to-tr px-6 pt-3 pb-6 text-foreground",
+        styles[playlist.targetEmotion]
       )}
     >
       <EmotionIcon
-        emotion={playlist.emotion}
-        className="absolute top-0 right-0 -z-1 h-auto w-full translate-x-1/2 -translate-y-1/2 text-foreground/15"
+        emotion={playlist.targetEmotion}
+        className="absolute top-0 right-0 -z-1 h-full w-auto text-foreground/30"
       />
-      <div className="absolute inset-0 -z-1 bg-muted/10"></div>
+
+      <div className="absolute inset-0 -z-1 m-0 bg-muted/30"></div>
 
       <PlaylistDetails playlist={playlist} />
 
