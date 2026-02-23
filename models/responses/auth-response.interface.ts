@@ -1,8 +1,10 @@
+import { PlaylistSummaryType } from "@/utils/schemas/playlist";
 import { ISong } from "../songs/song.interface";
 
 export interface IAuthResponse {
   user: IUser;
   userPreferences: IUserPreferences;
+  recentPlaylists: PlaylistSummaryType[];
 }
 
 export interface IUser {
