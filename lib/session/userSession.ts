@@ -112,6 +112,7 @@ export function invalidateUserCache() {
 export async function logOut(): Promise<NextResponse> {
   const response = NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/login`);
 
+  invalidateUserCache(); // Invalidate user cache on logout
   response.cookies.delete("token");
   response.cookies.delete("spotify_session");
 

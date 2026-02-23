@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { env } from "../env";
 
 const SPOTIFY_SESSION_KEY = "spotify_session";
+export const SPOTIFY_STATE_KEY = "spotify_auth_state";
 
 async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
   const url = "https://accounts.spotify.com/api/token";
