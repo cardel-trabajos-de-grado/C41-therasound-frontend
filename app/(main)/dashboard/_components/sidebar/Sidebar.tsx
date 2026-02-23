@@ -45,7 +45,7 @@ export default function Sidebar() {
     <>
       <div
         className={clsx("fixed inset-0 z-40 bg-background/60 transition-opacity", {
-          "opacity-0": !showOverlay || (!isOpen && isMobile),
+          "-z-1! opacity-0": !showOverlay || (!isOpen && isMobile),
         })}
         onClick={() => isMobile && setIsOpen(false)}
       >
