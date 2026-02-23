@@ -12,16 +12,16 @@ import {
   TableRow,
 } from "@/ui/Table";
 import { formatDuration } from "@/utils/formatters/formatDuration";
-import { EmbeddedSongType } from "@/utils/schemas/song";
+import { PlaylistType } from "@/utils/schemas/playlist";
 import clsx from "clsx";
 import { EllipsisIcon, HeartIcon, PlayIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 interface PlaylistTableProps {
-  songs: EmbeddedSongType[];
+  playlist: PlaylistType;
 }
-export function PlaylistTable({ songs }: PlaylistTableProps) {
+export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
   const { isPlaying, currentSong } = usePlayer();
   const { playSong } = usePlayerControls();
 
@@ -29,9 +29,9 @@ export function PlaylistTable({ songs }: PlaylistTableProps) {
     <StyledTable>
       <TableHeader>
         <TableHeadCell>#</TableHeadCell>
-        <TableHeadCell>Title</TableHeadCell>
-        <TableHeadCell>Emotion</TableHeadCell>
-        <TableHeadCell>Duration</TableHeadCell>
+        <TableHeadCell>Título</TableHeadCell>
+        <TableHeadCell>Modo</TableHeadCell>
+        <TableHeadCell>Duración</TableHeadCell>
         <TableHeadCell></TableHeadCell>
         <TableHeadCell></TableHeadCell>
       </TableHeader>
@@ -85,7 +85,7 @@ export function PlaylistTable({ songs }: PlaylistTableProps) {
             </TableCell>
 
             <TableCell>
-              <EmotionBadge emotion={song.emotion} size="sm" />
+              <EmotionBadge emotion={song.emotion} size="lg" showLabel={false} />
             </TableCell>
 
             <TableCell>

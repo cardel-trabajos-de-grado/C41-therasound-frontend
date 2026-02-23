@@ -42,7 +42,7 @@ export default async function PlaylistViewPage({ params }: IPlaylistViewProps) {
     <div className="flex h-full flex-col gap-4">
       <PlaylistHeader playlist={playlist} />
       <div className="flex-1 rounded-lg bg-secondary p-4">
-        <PlaylistTable songs={playlist.songs} />
+        <PlaylistTable playlist={playlist} />
       </div>
     </div>
   );
