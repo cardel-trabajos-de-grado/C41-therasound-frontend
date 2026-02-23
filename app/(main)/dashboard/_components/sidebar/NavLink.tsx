@@ -19,7 +19,7 @@ export default function NavLink({ name, href, Icon, size = "md" }: NavLinkProps)
     <Link
       href={href}
       className={clsx(
-        "flex items-center rounded-md px-3 py-2 font-medium text-foreground transition-colors hover:bg-accent-foreground hover:text-primary-foreground",
+        "flex w-fit items-center rounded-md px-3 py-2 font-medium text-foreground transition-colors hover:bg-accent-foreground hover:text-primary-foreground",
         sizeStyle
       )}
     >
