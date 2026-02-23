@@ -1,6 +1,6 @@
 "use client";
 
-import EmotionBadge from "@/ui/EmotionBadge";
+import EmotionBadge from "@/ui/emotion/EmotionBadge";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
 import {

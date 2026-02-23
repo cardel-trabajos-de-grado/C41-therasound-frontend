@@ -1,4 +1,4 @@
-import EmotionIcon from "@/ui/EmotionIcon";
+import EmotionIcon from "@/ui/emotion/EmotionIcon";
 import { getEmotionLabel } from "@/utils/emotionLabel";
 import { formatPlaylistDate } from "@/utils/formatters/formatDate";
 import { formatDuration } from "@/utils/formatters/formatDuration";

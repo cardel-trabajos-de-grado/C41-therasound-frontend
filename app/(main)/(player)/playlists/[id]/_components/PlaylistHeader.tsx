@@ -1,6 +1,6 @@
 "use client";
 
-import EmotionIcon from "@/ui/EmotionIcon";
+import EmotionIcon from "@/ui/emotion/EmotionIcon";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
 import { Action } from "@/ui/typography/Action";

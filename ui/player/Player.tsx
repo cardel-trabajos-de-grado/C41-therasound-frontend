@@ -2,7 +2,7 @@
 
 import { Heading } from "@/ui/typography/Heading";
 import { ArrowRightIcon, Loader2Icon } from "lucide-react";
-import EmotionBadge from "../EmotionBadge";
+import EmotionBadge from "../emotion/EmotionBadge";
 import PlayerControls from "./PlayerControls";
 import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
@@ -30,9 +30,12 @@ export default function Player() {
       {currentPlaylist && (
         <div className="mt-4 flex items-center justify-center gap-4">
           <EmotionBadge emotion={currentPlaylist.initialEmotion} />
-          <ArrowRightIcon className="text-sm font-medium text-foreground" />
-
-          <EmotionBadge emotion={currentPlaylist.targetEmotion} />
+          {currentPlaylist.initialEmotion !== currentPlaylist.targetEmotion && (
+            <>
+              <ArrowRightIcon className="text-sm font-medium text-foreground" />
+              <EmotionBadge emotion={currentPlaylist.targetEmotion} />
+            </>
+          )}
         </div>
       )}
 

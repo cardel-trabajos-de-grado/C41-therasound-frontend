@@ -3,7 +3,7 @@ import { EmbeddedSongType } from "@/utils/schemas/song";
 import clsx from "clsx";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import EmotionIcon from "../EmotionIcon";
+import EmotionIcon from "../emotion/EmotionIcon";
 
 export default function PlayerThumbnail({
   currentSong,
