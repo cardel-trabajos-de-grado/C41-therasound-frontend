@@ -7,11 +7,13 @@ interface EmotionBadgeProps {
   emotion: EmotionType;
   size?: "sm" | "md" | "lg";
   showIcon?: boolean;
+  showLabel?: boolean;
 }
 
 export default function EmotionBadge({
   emotion,
   size = "md",
+  showLabel = true,
   showIcon = true,
 }: EmotionBadgeProps) {
   const emotionStyles: Record<EmotionType, string> = {
@@ -37,7 +39,7 @@ export default function EmotionBadge({
       )}
     >
       {showIcon && <EmotionIcon emotion={emotion} />}
-      {getEmotionLabel(emotion)}
+      {showLabel && getEmotionLabel(emotion)}
     </span>
   );
 }
