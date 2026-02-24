@@ -7,12 +7,12 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap gap-6 px-4">
+    <div className="flex p-4 max-md:flex-wrap md:gap-6 lg:gap-8">
       <BackgroundShapes />
 
       <Sidebar />
 
-      <div className="flex h-screen w-full flex-col py-4">{children}</div>
+      <div className="flex h-screen w-full flex-col">{children}</div>
     </div>
   );
 }
