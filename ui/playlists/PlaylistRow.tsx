@@ -9,16 +9,16 @@ import { Badge } from "../typography/Badge";
 
 export default function PlaylistRow({ playlist }: { playlist: PlaylistSummaryType }) {
   const thumbnailBackground = {
-    happy: "bg-emotion-happy/80",
-    sad: "bg-emotion-sad/80",
-    calm: "bg-emotion-calm/80",
-    energetic: "bg-emotion-energetic/80",
+    happy: "bg-emotion-happy/80 group-hover:bg-emotion-happy-complement",
+    sad: "bg-emotion-sad/80 group-hover:bg-emotion-sad-complement",
+    calm: "bg-emotion-calm/80 group-hover:bg-emotion-calm-complement",
+    energetic: "bg-emotion-energetic/80 group-hover:bg-emotion-energetic-complement",
   };
   return (
-    <div className="group relative flex gap-4 rounded-lg bg-secondary p-6 shadow-md">
+    <div className="group relative -mx-4 flex gap-4 rounded-lg px-4 py-2 transition-colors hover:bg-secondary/50">
       <figure
         className={clsx(
-          "flex aspect-square h-16 items-center justify-center rounded p-3 text-4xl text-foreground",
+          "flex aspect-square h-16 items-center justify-center rounded p-3 text-2xl text-foreground transition-colors",
           thumbnailBackground[playlist.targetEmotion]
         )}
       >
@@ -26,13 +26,13 @@ export default function PlaylistRow({ playlist }: { playlist: PlaylistSummaryTyp
           emotion={playlist.targetEmotion}
           className="absolute transition-opacity group-hover:opacity-0"
         />
-        <PlayIcon className="absolute opacity-0 transition-opacity group-hover:opacity-100" />
+        <PlayIcon className="absolute fill-foreground stroke-0 opacity-0 transition-opacity group-hover:opacity-100" />
       </figure>
 
-      <div className="flex flex-col justify-end gap-4">
+      <div className="flex flex-col justify-end gap-1">
         <Link
           href={`/playlists/${playlist.id}`}
-          className="text-xl leading-none font-semibold text-foreground/90 after:absolute after:inset-0 sm:text-xl lg:text-2xl"
+          className="text-xl font-normal after:absolute after:inset-0"
         >
           {playlist.title || "Playlist sin título"}
         </Link>
