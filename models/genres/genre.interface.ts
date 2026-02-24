@@ -3,3 +3,5 @@ export interface IGenre {
   name: string;
   songsCount: number;
 }
+export type EmbeddedGenre = string;
+export type EmbeddedArtist = string;

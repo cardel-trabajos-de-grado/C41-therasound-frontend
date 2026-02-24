@@ -1,3 +1,4 @@
+export * from "./ArtistEdit";
 export * from "./DashboardCard";
 export * from "./DashboardWidget";
 export * from "./GenreEdit";
