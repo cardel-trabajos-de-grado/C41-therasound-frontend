@@ -15,20 +15,29 @@ export function DashboardGenres({ genres }: DashboardGenresProps) {
         <LibraryIcon /> Tus Géneros Favoritos
       </Heading>
 
-      <div className="flex flex-wrap gap-2">
-        {genres.slice(0, 10).map((genre, index) => (
-          <GenreEdit key={index} genre={genre} />
-        ))}
+      {!genres.length && (
+        <p className="text-muted-foreground">
+          No tienes géneros favoritos aún. Escucha música y te sugeriremos géneros para
+          agregar a tus favoritos.
+        </p>
+      )}
 
-        {genres.length > 10 && (
-          <Link href="/dashboard/preferences">
-            <Badge variant="muted" size="lg">
-              <EditIcon />
-              Ver todos
-            </Badge>
-          </Link>
-        )}
-      </div>
+      {genres.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {genres.slice(0, 10).map((genre, index) => (
+            <GenreEdit key={index} genre={genre} />
+          ))}
+
+          {genres.length > 10 && (
+            <Link href="/dashboard/preferences">
+              <Badge variant="muted" size="lg">
+                <EditIcon />
+                Ver todos
+              </Badge>
+            </Link>
+          )}
+        </div>
+      )}
     </section>
   );
 }
