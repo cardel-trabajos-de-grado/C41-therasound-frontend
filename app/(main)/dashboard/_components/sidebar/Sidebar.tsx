@@ -58,7 +58,7 @@ export default function Sidebar() {
 
       <aside
         className={clsx(
-          "group fixed top-0 left-0 z-50 h-screen py-4 transition-transform lg:sticky",
+          "group fixed top-4 left-0 z-50 h-[calc(100vh-2rem)] transition-transform md:sticky",
           {
             "-translate-x-full": isMobile && !isOpen,
             "ml-4 translate-x-0": isMobile && isOpen,
@@ -79,7 +79,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile header */}
-      <header className="sticky top-4 -mx-1 flex w-full items-center justify-between rounded-lg bg-secondary/30 p-3 backdrop-blur-2xl lg:hidden">
+      <header className="sticky top-4 z-40 -mx-1 flex w-full items-center justify-between rounded-lg bg-secondary/30 p-3 backdrop-blur-2xl md:hidden">
         <Link
           href="/"
           className="flex items-center gap-2 text-lg font-bold text-foreground"
