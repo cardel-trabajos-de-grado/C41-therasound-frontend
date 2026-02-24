@@ -1,10 +1,13 @@
+import { ToastProvider } from "@/ui/feedback";
 import type { Metadata } from "next";
 import "./globals.css";
-import Image from "next/image";
-import { ToastProvider } from "@/ui/feedback";
 
 export const metadata: Metadata = {
-  title: "TheraSound",
+  title: {
+    default: "TheraSound",
+    template: "%s | TheraSound",
+  },
+  description: "Tu espacio musical personalizado para el bienestar emocional",
 };
 
 export default function RootLayout({
