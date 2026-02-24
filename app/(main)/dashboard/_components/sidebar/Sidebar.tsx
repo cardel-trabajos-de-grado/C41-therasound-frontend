@@ -11,13 +11,13 @@ import {
   User,
   XIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import NavLink from "./NavLink";
 
 export default function Sidebar() {
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [showOverlay, setShowOverlay] = useState(false);
 
   useEffect(() => {
     const checkIsMobile = () => {
@@ -37,7 +37,7 @@ export default function Sidebar() {
   const routes = [
     { name: "Dashboard", href: "/dashboard", Icon: LayoutDashboard },
     { name: "TheraBot", href: "/dashboard/chat", Icon: Bot },
-    { name: "Mis Playlists", href: "/dashboard/playlists", Icon: ListMusic },
+    { name: "Playlists", href: "/dashboard/playlists", Icon: ListMusic },
     { name: "Perfil", href: "/profile", Icon: User },
   ];
 
@@ -45,7 +45,7 @@ export default function Sidebar() {
     <>
       <div
         className={clsx("fixed inset-0 z-40 bg-background/60 transition-opacity", {
-          "-z-1! opacity-0": !showOverlay || (!isOpen && isMobile),
+          "-z-1! opacity-0": !isOpen || !isMobile,
         })}
         onClick={() => isMobile && setIsOpen(false)}
       >
@@ -58,17 +58,15 @@ export default function Sidebar() {
 
       <aside
         className={clsx(
-          "group sticky top-0 z-50 h-fit min-w-22 py-4 transition-all duration-300 ease-in-out hover:shadow-lg max-md:fixed max-md:top-0 max-md:left-0",
+          "group fixed top-0 left-0 z-50 h-screen py-4 transition-transform lg:sticky",
           {
             "-translate-x-full": isMobile && !isOpen,
-            "translate-x-0": isMobile && isOpen,
+            "ml-4 translate-x-0": isMobile && isOpen,
           }
         )}
-        onMouseEnter={() => setShowOverlay(!isMobile)}
-        onMouseLeave={() => setShowOverlay(false)}
       >
-        <div className="z-50 flex h-[calc(100dvh-2rem)] flex-col justify-between rounded-lg bg-secondary p-4 group-hover:absolute">
-          <NavLink name="TheraSound" href="/" Icon={AudioWaveformIcon} size="lg" />
+        <div className="flex h-full flex-col justify-between rounded-lg bg-secondary px-3 py-4">
+          <NavLink name="Therasound" href="/" Icon={AudioWaveformIcon} />
 
           <nav className="flex flex-col gap-6">
             {routes.map(({ name, href, Icon }) => (
@@ -76,16 +74,27 @@ export default function Sidebar() {
             ))}
           </nav>
 
-          <NavLink name="Cerrar Sesión" href="/api/auth/logout" Icon={LogOutIcon} />
+          <NavLink name="Salir" href="/api/auth/logout" Icon={LogOutIcon} />
         </div>
       </aside>
 
       {/* Mobile header */}
-      <header className="flex items-center justify-between p-2 md:hidden">
-        <button type="button" onClick={() => setIsOpen(!isOpen)} className="text-4xl">
-          <MenuIcon />
+      <header className="sticky top-4 -mx-1 flex w-full items-center justify-between rounded-lg bg-secondary/30 p-3 backdrop-blur-2xl lg:hidden">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-lg font-bold text-foreground"
+        >
+          <AudioWaveformIcon className="h-auto w-8" />
+          Therasound
+        </Link>
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="z-50 text-2xl leading-none"
+        >
+          {!isOpen && <MenuIcon />}
+          {isOpen && <XIcon />}
         </button>
-        <NavLink name="TheraSound" href="/" Icon={AudioWaveformIcon} size="lg" />
       </header>
     </>
   );
