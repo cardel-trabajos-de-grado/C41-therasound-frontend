@@ -65,7 +65,7 @@ export default function Sidebar() {
           }
         )}
       >
-        <div className="flex h-full flex-col justify-between rounded-lg bg-secondary px-3 py-4">
+        <div className="flex h-full flex-col justify-between rounded-lg bg-secondary/70 px-3 py-4">
           <NavLink name="Therasound" href="/" Icon={AudioWaveformIcon} />
 
           <nav className="flex flex-col gap-6">
