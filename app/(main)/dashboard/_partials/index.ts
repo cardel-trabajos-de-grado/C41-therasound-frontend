@@ -1,4 +1,4 @@
 export * from "./DashboardArtists";
 export * from "./DashboardGenres";
 export * from "./DashboardPlaylists";
-export * from "./DashboarWidgets";
+export * from "./DashboardWidgets";
