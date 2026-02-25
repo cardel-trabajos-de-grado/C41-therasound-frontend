@@ -58,7 +58,7 @@ export default function Sidebar() {
 
       <aside
         className={clsx(
-          "group fixed top-4 left-0 z-50 h-[calc(100vh-2rem)] transition-transform md:sticky",
+          "group fixed top-4 left-0 z-50 h-[calc(100dvh-2rem)] transition-transform md:sticky",
           {
             "-translate-x-full": isMobile && !isOpen,
             "ml-4 translate-x-0": isMobile && isOpen,
