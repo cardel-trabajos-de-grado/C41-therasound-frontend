@@ -1,38 +1,48 @@
 import { env } from "@/lib/env";
 import { getUserToken } from "@/lib/session";
-import axios from "axios";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const token = await getUserToken();
 
   if (!token) {
-    return new Response(JSON.stringify({ success: false, message: "No autenticado" }), {
-      status: 401,
-    });
+    return NextResponse.json(
+      { success: false, message: "No autenticado" },
+      { status: 401 }
+    );
   }
 
   try {
     const body = await request.json();
-    const response = await axios.post(
-      `${env.NEXT_PUBLIC_API_URL}/playlists/generate`,
-      body,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/playlists/generate`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    });
 
-    return Response.json({ success: true, data: response.data });
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      const status = error.response?.status || 500;
-      const message = error.response?.data?.message || "Error en el servidor";
-      return Response.json({ success: false, message }, { status });
+    if (!response.ok) {
+      const errorData = await response.json();
+      return NextResponse.json(
+        { success: false, message: errorData.message },
+        { status: response.status }
+      );
     }
-    console.error(error);
-    return Response.json(
-      { success: false, message: "Error desconocido" },
+
+    const data = await response.json();
+    return NextResponse.json({ success: true, data });
+  } catch (error) {
+    console.error("Login Request Failed: ", error);
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Error desconocido. Inténtalo de nuevo más tarde.",
+      },
       { status: 500 }
     );
   }

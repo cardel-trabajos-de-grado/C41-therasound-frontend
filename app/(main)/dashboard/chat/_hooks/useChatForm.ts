@@ -1,6 +1,5 @@
 import { IChatMessage } from "@/models/chat/message.interface";
-import { IUser } from "@/models/responses/auth-response.interface";
-import { IPlaylist } from "@/models/songs/playlist.interface";
+import { IUser } from "@/models/users/entities";
 import { useToast } from "@/ui/feedback";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -19,6 +18,7 @@ export function useChatForm({ user }: IUseChatFormProps) {
 
   const [turns, setTurns] = useState<number>(3);
   const [isWriting, setIsWriting] = useState(false);
+  const [isGeneratingPlaylist, setIsGeneratingPlaylist] = useState(false);
   const [history, setHistory] = useState<IChatMessage[]>([
     {
       role: "assistant",
@@ -91,23 +91,29 @@ export function useChatForm({ user }: IUseChatFormProps) {
   };
 
   const handleGeneratePlaylist = async () => {
+    setIsGeneratingPlaylist(true);
     try {
-      const response = await axios.post<IPlaylist>("/api/playlist", {
-        conversationHistory: history,
+      const response = await fetch("/api/playlist", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          conversationHistory: history,
+        }),
       });
-      router.push(`/dashboard/playlist/${response.data.id}`);
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        const message =
-          error.response?.data?.message ||
-          "Error al generar la playlist. Por favor, intenta de nuevo.";
-        toast.error(message);
-      } else {
-        toast.error(
-          "Error desconocido al generar la playlist. Por favor, intenta de nuevo."
-        );
+
+      if (!response.ok) {
+        throw new Error("Error al generar la playlist");
       }
-      console.error(error);
+
+      const { data } = await response.json();
+      router.push(`/playlists/${data.id}`);
+    } catch (error) {
+      console.error("Error generating playlist:", error);
+      toast.error("Error al generar la playlist. Por favor, intenta de nuevo.");
+    } finally {
+      setIsGeneratingPlaylist(false);
     }
   };
 
@@ -123,6 +129,7 @@ export function useChatForm({ user }: IUseChatFormProps) {
     messagesEndRef,
     turns,
     isWriting,
+    isGeneratingPlaylist,
     history,
     handleMessageSubmission,
     handleGeneratePlaylist,

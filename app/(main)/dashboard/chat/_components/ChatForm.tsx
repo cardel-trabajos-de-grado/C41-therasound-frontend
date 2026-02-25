@@ -2,6 +2,7 @@
 
 import { IUser } from "@/models/users/entities/user.interface";
 import { Textarea } from "@/ui/forms";
+import Overlay from "@/ui/Overlay";
 import { Action } from "@/ui/typography/Action";
 import { Loader2, SendHorizonalIcon, SparklesIcon } from "lucide-react";
 import { useChatForm } from "../_hooks/useChatForm";
@@ -17,6 +18,7 @@ export default function ChatForm({ user }: IChatFormProps) {
     messagesEndRef,
     turns,
     isWriting,
+    isGeneratingPlaylist,
     history,
     handleMessageSubmission,
     handleGeneratePlaylist,
@@ -35,7 +37,7 @@ export default function ChatForm({ user }: IChatFormProps) {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="flex gap-4 border-t border-border pt-4">
+      <div className="flex gap-4 border-t border-border py-4">
         {turns > 0 && (
           <>
             <Textarea
@@ -74,6 +76,13 @@ export default function ChatForm({ user }: IChatFormProps) {
           </Action>
         )}
       </div>
+
+      <Overlay show={isGeneratingPlaylist}>
+        <div className="absolute top-1/2 left-1/2 -translate-1/2 text-center">
+          <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin" />
+          <p className="text-lg">Generando tu playlist...</p>
+        </div>
+      </Overlay>
     </>
   );
 }
