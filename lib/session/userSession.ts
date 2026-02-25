@@ -1,9 +1,11 @@
-import { IAuthResponse } from "@/models/responses/auth-response.interface";
+import { IProfileResponse } from "@/models/auth/responses";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import { env } from "../env";
+
+export const USER_AUTH_TOKEN_COOKIE = "token";
 
 /**
  * Fetches the current user data from the authentication endpoint.
@@ -11,7 +13,7 @@ import { env } from "../env";
  * @returns A promise that resolves to the user data object
  * @throws {Error} If the API request fails, includes the response status and error message
  */
-export async function fetchUser(token: string) {
+export async function fetchUser(token: string): Promise<IProfileResponse> {
   const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/auth/me`, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -34,7 +36,7 @@ export async function fetchUser(token: string) {
  * the associated user session information. The result is cached for 1 hour to optimize
  * performance, and the cache can be invalidated using the "user-data" tag.
  *
- * @returns {Promise<IAuthResponse>} A promise that resolves to the user's authentication response object
+ * @returns {Promise<IProfileResponse>} A promise that resolves to the user's profile response object
  *
  * @throws {RedirectError} Redirects to "/login" if no authentication token is found in cookies
  * @throws {RedirectError} Redirects to "/login" if an error occurs during user fetching
@@ -50,10 +52,10 @@ export async function fetchUser(token: string) {
  * console.log(authResponse.user);
  * ```
  */
-export async function getUserSession(): Promise<IAuthResponse> {
+export async function getUserSession(): Promise<IProfileResponse> {
   try {
     const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
+    const token = cookieStore.get(USER_AUTH_TOKEN_COOKIE)?.value;
 
     if (!token) redirect("/login");
 
@@ -87,9 +89,32 @@ export async function getUserSession(): Promise<IAuthResponse> {
  */
 export async function getUserToken(): Promise<string | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const token = cookieStore.get(USER_AUTH_TOKEN_COOKIE)?.value;
 
   return token || null;
+}
+
+/**
+ * Sets the user authentication token in cookies and invalidates the user cache.
+ *
+ * @param {string} token - The authentication token to be stored in cookies.
+ * @returns {Promise<void>} A promise that resolves when the token is set and cache is invalidated.
+ *
+ * @remarks
+ * - The token is stored in an HTTP-only cookie for security.
+ * - The cookie is configured to be secure in production environments and has a max age of 7 days.
+ * - After setting the token, the user cache is invalidated to ensure fresh data on subsequent requests.
+ */
+export async function setUserToken(token: string): Promise<void> {
+  const cookieStore = await cookies();
+  cookieStore.set(USER_AUTH_TOKEN_COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 7, // 7 días
+  });
+
+  invalidateUserCache(); // Invalidate user cache when token is set
 }
 
 /**
@@ -113,7 +138,7 @@ export async function logOut(): Promise<NextResponse> {
   const response = NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/login`);
 
   invalidateUserCache(); // Invalidate user cache on logout
-  response.cookies.delete("token");
+  response.cookies.delete(USER_AUTH_TOKEN_COOKIE);
   response.cookies.delete("spotify_session");
 
   return response;

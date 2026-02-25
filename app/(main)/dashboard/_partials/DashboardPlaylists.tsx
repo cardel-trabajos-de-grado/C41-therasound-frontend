@@ -1,11 +1,11 @@
+import { IPlaylistSummary } from "@/models/playlists/entities";
 import PlaylistRow from "@/ui/playlists/PlaylistRow";
 import { Action, Heading } from "@/ui/typography";
-import { PlaylistSummaryType } from "@/utils/schemas/playlist";
 import { ListMusicIcon } from "lucide-react";
 import Link from "next/link";
 
 interface IDashboardPlaylistsProps {
-  playlists: PlaylistSummaryType[];
+  playlists: IPlaylistSummary[];
 }
 export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsProps) {
   return (

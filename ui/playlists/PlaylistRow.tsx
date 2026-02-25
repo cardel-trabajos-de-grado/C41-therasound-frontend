@@ -1,5 +1,5 @@
+import { IPlaylistSummary } from "@/models/playlists/entities";
 import { formatPlaylistDate } from "@/utils/formatters/formatDate";
-import { PlaylistSummaryType } from "@/utils/schemas/playlist";
 import clsx from "clsx";
 import { ArrowRightIcon, ListMusicIcon, PlayIcon } from "lucide-react";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import EmotionBadge from "../emotion/EmotionBadge";
 import EmotionIcon from "../emotion/EmotionIcon";
 import { Badge } from "../typography/Badge";
 
-export default function PlaylistRow({ playlist }: { playlist: PlaylistSummaryType }) {
+export default function PlaylistRow({ playlist }: { playlist: IPlaylistSummary }) {
   const thumbnailBackground = {
     happy: "bg-emotion-happy/80 group-hover:bg-emotion-happy-complement",
     sad: "bg-emotion-sad/80 group-hover:bg-emotion-sad-complement",
@@ -46,8 +46,8 @@ export default function PlaylistRow({ playlist }: { playlist: PlaylistSummaryTyp
 
         <div className="hidden items-center gap-1.5 text-xs text-muted-foreground md:flex md:gap-2">
           <Badge variant="muted" size="sm">
-            <ListMusicIcon /> {playlist.songCount}{" "}
-            {playlist.songCount > 1 ? "canciones" : "canción"}
+            <ListMusicIcon /> {playlist.songsCount}{" "}
+            {playlist.songsCount > 1 ? "canciones" : "canción"}
           </Badge>
           •
           <EmotionBadge emotion={playlist.initialEmotion} />

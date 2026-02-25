@@ -1,41 +1,42 @@
-// app/api/login/route.ts
-import axios from "axios";
-import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { env } from "@/lib/env";
+import { setUserToken } from "@/lib/session";
+import { NextRequest, NextResponse } from "next/server";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    const response = await axios.post(`${API_URL}/auth/login`, body);
-    const { accessToken } = response.data;
-
-    const cookieStore = await cookies();
-
-    cookieStore.set("token", accessToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7,
-      path: "/",
+    const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
     });
 
-    return Response.json({
-      success: true,
-      redirectTo: "/dashboard", // ← Indica dónde redirigir
-    });
-  } catch (error: unknown) {
-    console.error("Error en login:", error);
-
-    if (axios.isAxiosError(error)) {
-      const status = error.response?.status || 500;
-      const message = error.response?.data?.message || "Error en el servidor";
-      return NextResponse.json({ success: false, message }, { status });
+    if (!response.ok) {
+      const errorData = await response.json();
+      return NextResponse.json(
+        { success: false, message: errorData.message || "Error en el servidor" },
+        { status: response.status }
+      );
     }
+
+    const data = await response.json();
+
+    await setUserToken(data.accessToken);
+
+    return NextResponse.json({ success: true, message: "Inicio de sesión exitoso" });
+  } catch (error: unknown) {
+    console.error("Login Request Failed: ", error);
     return NextResponse.json(
-      { success: false, message: "Error desconocido" },
+      {
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Error desconocido. Inténtalo de nuevo más tarde.",
+      },
       { status: 500 }
     );
   }

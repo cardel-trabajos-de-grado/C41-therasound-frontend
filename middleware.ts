@@ -31,28 +31,28 @@ export async function middleware(request: NextRequest) {
   }
 
   // Verificar preferencias para rutas del dashboard (excepto la ruta de configuración)
-  if (token && isProtectedRoute(pathname) && !isPreferencesRoute(pathname)) {
-    try {
-      const baseUrl = request.nextUrl.origin;
-      const response = await fetch(`${baseUrl}/api/auth/check-preferences`, {
-        headers: {
-          Cookie: `token=${token}`,
-        },
-      });
+  // if (token && isProtectedRoute(pathname) && !isPreferencesRoute(pathname)) {
+  //   try {
+  //     const baseUrl = request.nextUrl.origin;
+  //     const response = await fetch(`${baseUrl}/api/auth/check-preferences`, {
+  //       headers: {
+  //         Cookie: `token=${token}`,
+  //       },
+  //     });
 
-      if (response.ok) {
-        const data = await response.json();
+  //     if (response.ok) {
+  //       const data = await response.json();
 
-        // Si no tiene géneros configurados, redirigir a setup
-        if (!data.hasPreferences) {
-          return NextResponse.redirect(new URL(PREFERENCES_SETUP_ROUTE, request.url));
-        }
-      }
-    } catch (error) {
-      // Si falla la verificación, dejamos pasar (fail open)
-      console.error("Error checking preferences:", error);
-    }
-  }
+  //       // Si no tiene géneros configurados, redirigir a setup
+  //       if (!data.hasPreferences) {
+  //         return NextResponse.redirect(new URL(PREFERENCES_SETUP_ROUTE, request.url));
+  //       }
+  //     }
+  //   } catch (error) {
+  //     // Si falla la verificación, dejamos pasar (fail open)
+  //     console.error("Error checking preferences:", error);
+  //   }
+  // }
 
   return NextResponse.next();
 }

@@ -1,18 +1,18 @@
 "use client";
 
-import { IRegisterReq } from "@/models/requests/auth/register-req.interface";
+import { IRegisterReq } from "@/models/auth/requests/register-req.interface";
 import { Input } from "@/ui/forms";
 import FormFeedback from "@/ui/forms/FormFeedback";
 import { Action } from "@/ui/typography/Action";
 import { registerReqSchema } from "@/utils/schemas/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function RegisterForm() {
+  const router = useRouter();
   const [apiError, setApiError] = useState<string | null>(null);
   const { register, handleSubmit, formState } = useForm<IRegisterReq>({
     resolver: zodResolver(registerReqSchema),
@@ -20,20 +20,28 @@ export default function RegisterForm() {
   });
 
   const { errors, isValid, isSubmitting, isSubmitted } = formState;
-  const router = useRouter();
+
   const onSubmit = async (data: IRegisterReq) => {
     try {
-      await axios.post("/api/auth/register", data);
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Error en el servidor");
+      }
+
       setTimeout(() => router.push("/api/spotify/auth"), 1000);
     } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        setApiError(
-          error.response?.data?.message ||
-            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde."
-        );
-      } else {
-        setApiError("Un error inesperado ocurrió. Inténtalo de nuevo más tarde.");
-      }
+      console.error("Registration error:", error);
+      const message =
+        error instanceof Error ? error.message : "Error desconocido al registrarse.";
+      setApiError(message);
     }
   };
 
