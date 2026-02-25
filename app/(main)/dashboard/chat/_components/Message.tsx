@@ -31,5 +31,5 @@ export default function Message({
 
 function MessageIcon({ role }: { role: IChatMessage["role"] }) {
   const Icon = role === "user" ? User2Icon : BotIcon;
-  return <Icon className="mt-3 text-2xl text-foreground" />;
+  return <Icon className="mt-3 shrink-0 text-2xl text-foreground" />;
 }

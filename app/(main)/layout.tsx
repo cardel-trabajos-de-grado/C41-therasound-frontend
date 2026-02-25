@@ -12,7 +12,7 @@ export default async function DashboardLayout({
 
       <Sidebar />
 
-      <div className="flex h-screen w-full flex-col">{children}</div>
+      <div className="flex w-full flex-col md:h-[calc(100dvh-2rem)]">{children}</div>
     </div>
   );
 }
