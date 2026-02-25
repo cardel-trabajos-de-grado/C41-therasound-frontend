@@ -2,7 +2,6 @@ import { IProfileResponse } from "@/models/auth/responses";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { NextResponse } from "next/server";
 import { env } from "../env";
 
 export const USER_AUTH_TOKEN_COOKIE = "token";
@@ -22,7 +21,7 @@ export async function fetchUser(token: string): Promise<IProfileResponse> {
 
   if (!response.ok) {
     throw new Error(
-      `Error fetching user data: ${response.statusText}: ${await response.text()}`
+      `Failed to fetch user data: ${response.status} ${response.statusText}`
     );
   }
 
@@ -70,8 +69,9 @@ export async function getUserSession(): Promise<IProfileResponse> {
     );
 
     return await getCachedUser(token);
-  } catch {
-    redirect("/login");
+  } catch (error) {
+    console.error("Error fetching user session:", error);
+    redirect("/api/auth/logout");
   }
 }
 
@@ -126,20 +126,17 @@ export function invalidateUserCache() {
 }
 
 /**
- * Logs out the current user by clearing authentication cookies and redirecting to the login page.
+ * Logs out the current user by clearing authentication cookies.
  *
- * @returns {Promise<NextResponse>} A NextResponse object that redirects to the login page with cleared authentication cookies.
+ * @returns {Promise<void>}
  *
  * @remarks
- * This function removes both the "token" and "spotify_session" cookies from the response.
- * The redirect URL is determined by the NEXT_PUBLIC_APP_URL environment variable.
+ * This function removes both the "token" and "spotify_session" cookies and invalidates the user cache.
+ * The caller is responsible for handling redirects after logout.
  */
-export async function logOut(): Promise<NextResponse> {
-  const response = NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/login`);
+export async function logOut(): Promise<void> {
+  const cookieStore = await cookies();
 
-  invalidateUserCache(); // Invalidate user cache on logout
-  response.cookies.delete(USER_AUTH_TOKEN_COOKIE);
-  response.cookies.delete("spotify_session");
-
-  return response;
+  cookieStore.delete(USER_AUTH_TOKEN_COOKIE);
+  cookieStore.delete("spotify_session");
 }
