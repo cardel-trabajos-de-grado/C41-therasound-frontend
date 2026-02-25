@@ -14,9 +14,16 @@ export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsPro
         <Heading level={3} className="text-foreground">
           <ListMusicIcon /> Tus playlists
         </Heading>
-        <Action href="/dashboard/playlists" className="ml-auto" as="link" variant="ghost">
-          Ver todas
-        </Action>
+        {playlists.length > 0 && (
+          <Action
+            href="/dashboard/playlists"
+            className="ml-auto"
+            as="link"
+            variant="ghost"
+          >
+            Ver todas
+          </Action>
+        )}
       </header>
 
       {!playlists.length && (
@@ -32,7 +39,7 @@ export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsPro
         </p>
       )}
 
-      {playlists.length && (
+      {playlists.length > 0 && (
         <div>
           {playlists.map((playlist) => (
             <PlaylistRow key={playlist.id} playlist={playlist} />

@@ -10,14 +10,15 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  const { user, recentPlaylists, preferences } = await getUserSession();
+  const session = await getUserSession();
+  const { user, recentPlaylists, preferences } = session;
 
   return (
     <div className="flex flex-wrap gap-6 md:gap-8">
       <div className="flex-1 space-y-6 lg:space-y-8">
         <DashboardHero user={user} />
 
-        <DashboardWidgets userPreferences={preferences} />
+        <DashboardWidgets session={session} />
 
         <main className="space-y-8 rounded-lg bg-secondary/70 p-4 md:p-6">
           <DashboardPlaylists playlists={recentPlaylists} />
