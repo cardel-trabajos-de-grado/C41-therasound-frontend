@@ -14,6 +14,7 @@ export default function PlaylistRow({ playlist }: { playlist: IPlaylistSummary }
     calm: "bg-emotion-calm/80 group-hover:bg-emotion-calm-complement",
     energetic: "bg-emotion-energetic/80 group-hover:bg-emotion-energetic-complement",
   };
+
   return (
     <div className="group relative -mx-4 flex gap-2 rounded-lg px-4 py-2 transition-colors hover:bg-secondary/50 md:gap-4">
       <figure
@@ -46,8 +47,8 @@ export default function PlaylistRow({ playlist }: { playlist: IPlaylistSummary }
 
         <div className="hidden items-center gap-1.5 text-xs text-muted-foreground md:flex md:gap-2">
           <Badge variant="muted" size="sm">
-            <ListMusicIcon /> {playlist.songsCount}{" "}
-            {playlist.songsCount > 1 ? "canciones" : "canción"}
+            <ListMusicIcon /> {playlist.songCount}{" "}
+            {playlist.songCount > 1 ? "canciones" : "canción"}
           </Badge>
           •
           <EmotionBadge emotion={playlist.initialEmotion} />

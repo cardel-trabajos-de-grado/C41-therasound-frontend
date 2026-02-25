@@ -9,7 +9,7 @@ interface IDashboardPlaylistsProps {
 }
 export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsProps) {
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 md:space-y-6">
       <header className="flex flex-wrap items-center">
         <Heading level={3} className="text-foreground">
           <ListMusicIcon /> Tus playlists
