@@ -3,7 +3,7 @@
 import { useProgress, useSpotifySDK } from "@/ui/player/hooks";
 import { PlaylistType } from "@/utils/schemas/playlist";
 import { EmbeddedSongType } from "@/utils/schemas/song";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export interface PlayerContextType {
   loading: boolean;
@@ -31,6 +31,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
   const [playMode, setPlayMode] = useState<PlayerContextType["playMode"]>("off");
   const [positionMs, setPositionMs] = useState(0);
 
+  const lastPositionRef = useRef(0);
   const { player, isReady, deviceId } = useSpotifySDK(spotifyToken);
   const position = useProgress(isPlaying, positionMs);
 
@@ -56,44 +57,59 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
   useEffect(() => {
     if (!player) return;
 
+    const handleSongChange = async (trackId: string, completionRate: number) => {
+      if (completionRate <= 0) return; // Si no se ha completado al menos el 10%, no lo contamos como cambio de canción
+
+      try {
+        const response = await fetch("/api/statistics/listened-song", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ songId: trackId, completionRate }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to log listened song: ${response.statusText}`);
+        }
+      } catch (error: unknown) {
+        console.error("Error logging listened song:", error);
+      }
+    };
+
     player.addListener("player_state_changed", (state) => {
       if (!state) return;
 
       const currentTrack = state.track_window.current_track;
-      const isCurrentlyPlaying = !state.paused;
-      const position = state.position;
-      console.log("Player state changed:", {
-        currentTrack,
-        isCurrentlyPlaying,
-        state,
-      });
+      setIsPlaying(!state.paused);
+      setPositionMs(state.position);
 
-      setIsPlaying(isCurrentlyPlaying);
-      setPositionMs(position);
-
-      if (currentTrack) {
-        const songInPlaylist = currentPlaylist?.songs.find(
-          (s) =>
-            s.spotifyId === currentTrack.linked_from?.id ||
-            s.spotifyId === currentTrack.id
-        );
-
-        if (!songInPlaylist) {
-          setPlayingSong(null);
-          console.warn("Current track is not in the current playlist:", currentTrack);
-          return;
-        }
-
-        setPlayingSong(songInPlaylist);
+      if (!currentTrack) {
+        setPlayingSong(null);
         return;
       }
 
-      setPlayingSong(null);
+      const songInPlaylist = currentPlaylist?.songs.find(
+        (s) =>
+          s.spotifyId === currentTrack.linked_from?.id || s.spotifyId === currentTrack.id
+      );
+
+      if (!songInPlaylist) {
+        setPlayingSong(null);
+        return;
+      }
+
+      setPlayingSong((prev) => {
+        if (prev && songInPlaylist.id !== prev.id) {
+          // Canción cambió — usar última posición guardada
+          const completionRate = lastPositionRef.current / prev.durationMs;
+          handleSongChange(prev.id, completionRate);
+        }
+        // Actualizar posición aquí, dentro del setter
+        lastPositionRef.current = state.position;
+        return songInPlaylist;
+      });
     });
 
-    return () => {
-      player.removeListener("player_state_changed");
-    };
+    return () => player.removeListener("player_state_changed");
   }, [player, currentPlaylist]);
 
   return (

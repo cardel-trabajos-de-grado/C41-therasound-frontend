@@ -1,5 +1,5 @@
 import { IProfileResponse } from "@/models/auth/responses";
-import { revalidateTag, unstable_cache } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { env } from "../env";
@@ -123,6 +123,7 @@ export async function setUserToken(token: string): Promise<void> {
  */
 export function invalidateUserCache() {
   revalidateTag("user-data", "max");
+  revalidatePath("/dashboard");
 }
 
 /**
@@ -139,4 +140,5 @@ export async function logOut(): Promise<void> {
 
   cookieStore.delete(USER_AUTH_TOKEN_COOKIE);
   cookieStore.delete("spotify_session");
+  revalidatePath("/dashboard");
 }
