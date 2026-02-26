@@ -10,9 +10,13 @@ export function formatTotalListeningTime(durationMs: number): string {
   if (durationMs === 0) {
     return "0";
   }
-
   const totalSeconds = Math.floor(durationMs / 1000);
-  return `${Math.floor(totalSeconds / 3600)}`;
+
+  if (totalSeconds < 3600) {
+    const minutes = Math.ceil(totalSeconds / 60);
+    return `${minutes}m`;
+  }
+  return `${Math.ceil(totalSeconds / 3600)}h`;
 }
 
 export function formatListeningStreak(
@@ -27,7 +31,7 @@ export function formatListeningStreak(
   const activationDate = new Date(streakActivationDate);
 
   const diffTime = Math.abs(lastDate.getTime() - activationDate.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // +1 to include the activation day
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
   return `${diffDays}`;
 }

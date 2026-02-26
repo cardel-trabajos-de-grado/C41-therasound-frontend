@@ -24,7 +24,7 @@ export default function DashboardWidgets({ session }: IDashboardWidgetsProps) {
       />
 
       <DashboardWidget
-        description="Horas de escucha"
+        description="Tiempo de escucha"
         icon={HeadphonesIcon}
         value={formatTotalListeningTime(statistics.totalListeningTimeMs)}
         variant="happy"

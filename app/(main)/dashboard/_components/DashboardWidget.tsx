@@ -46,8 +46,13 @@ export default function DashboardWidget({
   };
 
   return (
-    <div className={clsx("rounded-lg p-4 md:px-6 md:py-8", bgStyles[variant])}>
-      <Heading level={3} size={2} className={clsx("mb-4", textStyles[variant])}>
+    <div
+      className={clsx(
+        "flex aspect-video flex-col rounded-lg p-4 md:px-6",
+        bgStyles[variant]
+      )}
+    >
+      <Heading level={3} size={2} className={clsx("my-auto", textStyles[variant])}>
         <Icon /> {value}
       </Heading>
       <p className="text-foreground/70 md:text-lg">{description}</p>
