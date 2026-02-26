@@ -3,6 +3,7 @@
 import EmotionBadge from "@/ui/emotion/EmotionBadge";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
+import { usePreferences } from "@/ui/preferences";
 import {
   StyledTable,
   TableBody,
@@ -14,7 +15,7 @@ import {
 import { formatDuration } from "@/utils/formatters/formatDuration";
 import { PlaylistType } from "@/utils/schemas/playlist";
 import clsx from "clsx";
-import { EllipsisIcon, HeartIcon, PlayIcon } from "lucide-react";
+import { HeartIcon, PlayIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -24,7 +25,7 @@ interface PlaylistTableProps {
 export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
   const { isPlaying, currentSong } = usePlayer();
   const { playSong } = usePlayerControls();
-
+  const { toggleLikedSong, likedSongs } = usePreferences();
   return (
     <StyledTable>
       <TableHeader>
@@ -97,17 +98,16 @@ export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
             <TableCell>
               <button
                 type="button"
-                className="cursor-pointer text-muted-foreground hover:bg-muted hover:text-foreground"
+                onClick={() => toggleLikedSong(song.id)}
+                className="relative z-10 cursor-pointer text-muted-foreground hover:bg-muted hover:text-foreground"
               >
-                <HeartIcon />
-              </button>
-            </TableCell>
-            <TableCell>
-              <button
-                type="button"
-                className="cursor-pointer text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                <EllipsisIcon />
+                <HeartIcon
+                  className={clsx({
+                    "fill-primary stroke-primary": likedSongs.some(
+                      (s) => s.id === song.id
+                    ),
+                  })}
+                />
               </button>
             </TableCell>
           </TableRow>

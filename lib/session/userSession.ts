@@ -140,5 +140,4 @@ export async function logOut(): Promise<void> {
 
   cookieStore.delete(USER_AUTH_TOKEN_COOKIE);
   cookieStore.delete("spotify_session");
-  revalidatePath("/dashboard");
 }

@@ -5,9 +5,11 @@ import { ButtonHTMLAttributes } from "react";
 interface PlayerButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   Icon: LucideIcon;
   fill?: boolean;
+  active?: boolean;
 }
 export default function PlayerButton({
   Icon,
+  active = false,
   fill = false,
   className = "",
   ...props
@@ -29,6 +31,7 @@ export default function PlayerButton({
         className={clsx("transition-colors", {
           "fill-primary-foreground stroke-0 group-hover:fill-foreground": fill,
           "group-hover:stroke-02 group-hover:fill-foreground": !fill,
+          "fill-primary stroke-primary": active,
         })}
       />
     </button>
