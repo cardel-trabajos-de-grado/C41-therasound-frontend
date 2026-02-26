@@ -48,13 +48,7 @@ export default function Sidebar() {
           "-z-1! opacity-0": !isOpen || !isMobile,
         })}
         onClick={() => isMobile && setIsOpen(false)}
-      >
-        {isMobile && (
-          <button type="button" className="absolute top-4 right-4 text-4xl text-white">
-            <XIcon />
-          </button>
-        )}
-      </div>
+      ></div>
 
       <aside
         className={clsx(
