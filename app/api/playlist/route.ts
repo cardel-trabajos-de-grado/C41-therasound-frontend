@@ -1,5 +1,6 @@
 import { env } from "@/lib/env";
-import { getUserToken } from "@/lib/session";
+import { getUserToken, invalidateUserCache } from "@/lib/session";
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -31,6 +32,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    revalidatePath("/dashboard");
+    invalidateUserCache();
     const data = await response.json();
     return NextResponse.json({ success: true, data });
   } catch (error) {
