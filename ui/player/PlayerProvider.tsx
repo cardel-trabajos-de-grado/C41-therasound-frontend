@@ -112,6 +112,12 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
     return () => player.removeListener("player_state_changed");
   }, [player, currentPlaylist]);
 
+  useEffect(() => {
+    if (currentPlaylist) {
+      setPlayingSong(currentPlaylist.songs[0] || null);
+    }
+  }, [currentPlaylist]);
+
   return (
     <PlayerContext.Provider
       value={{
