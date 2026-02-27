@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  redirects: async () => [
+    {
+      source: "/on-boarding",
+      destination: "/on-boarding/genres",
+      permanent: false,
+    },
+  ],
 };
 
 export default nextConfig;

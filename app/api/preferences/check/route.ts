@@ -1,6 +1,7 @@
 import { env } from "@/lib/env";
 import { getUserToken } from "@/lib/session";
-import axios from "axios";
+import { IProfileResponse } from "@/models/auth/responses";
+import { NextResponse } from "next/server";
 
 /**
  * API route ligera para verificar si el usuario tiene preferencias configuradas
@@ -11,26 +12,34 @@ export async function GET() {
     const token = await getUserToken();
 
     if (!token) {
-      return Response.json(
+      return NextResponse.json(
         { hasPreferences: false, error: "No autenticado" },
         { status: 401 }
       );
     }
 
     // Obtener datos del usuario de la API
-    const response = await axios.get(`${env.NEXT_PUBLIC_API_URL}/auth/me`, {
+    const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/auth/me`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-    const userData = response.data;
+
+    if (!response.ok) {
+      console.error("Error fetching user data:", response.statusText);
+      return NextResponse.json(
+        { hasPreferences: false, error: "Error al obtener datos del usuario" },
+        { status: 500 }
+      );
+    }
+
+    const userData: IProfileResponse = await response.json();
 
     // Verificar si tiene géneros configurados
     const hasPreferences =
-      userData?.userPreferences?.likedGenres &&
-      userData.userPreferences.likedGenres.length > 0;
+      userData.preferences?.likedGenres && userData.preferences.likedGenres.length > 0;
 
-    return Response.json(
+    return NextResponse.json(
       { hasPreferences },
       {
         status: 200,
@@ -43,6 +52,6 @@ export async function GET() {
   } catch (error) {
     console.error("Error checking preferences:", error);
     // En caso de error, asumimos que tiene preferencias (fail open)
-    return Response.json({ hasPreferences: true }, { status: 200 });
+    return NextResponse.json({ hasPreferences: true }, { status: 200 });
   }
 }

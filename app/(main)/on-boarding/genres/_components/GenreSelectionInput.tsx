@@ -68,6 +68,7 @@ export default function GenreSelectionInput({
       {/* Content */}
       <div className="relative z-10 space-y-1.5">
         <h3
+          lang="en"
           className={clsx(
             "text-base font-semibold capitalize transition-colors duration-300",
             selected ? "text-primary" : "text-foreground"
@@ -76,7 +77,8 @@ export default function GenreSelectionInput({
           {genre.name}
         </h3>
         <p className="text-sm text-muted-foreground">
-          {genre.songsCount} {genre.songsCount === 1 ? "canción" : "canciones"}
+          {genre.songsCount.toLocaleString("es-CO")}{" "}
+          {genre.songsCount === 1 ? "canción" : "canciones"}
         </p>
       </div>
     </button>

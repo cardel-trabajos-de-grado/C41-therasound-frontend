@@ -1,5 +1,5 @@
 import { IGenre } from "@/models/genres/genre.interface";
-import { IUserPreferences } from "@/models/responses/auth-response.interface";
+import { IUserPreferences } from "@/models/users/entities";
 import { useToast } from "@/ui/feedback/ToastProvider";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -9,14 +9,21 @@ export default function useGenreSelectionList(preferences: IUserPreferences) {
   const router = useRouter();
   const toast = useToast();
 
+  const [searchTerm, setSearchTerm] = useState("");
   const [genres, setGenres] = useState<IGenre[]>([]);
   const [page, setPage] = useState(1);
   const [genresPerPage, setGenresPerPage] = useState(12);
   const [selectedGenres, setSelectedGenres] = useState<string[]>(preferences.likedGenres);
   const [isUpdating, setIsUpdating] = useState(false);
 
+  const filteredGenres = useMemo(() => {
+    return genres.filter((genre) =>
+      genre.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [genres, searchTerm]);
+
   const sortedGenres = useMemo(() => {
-    const sorted = [...genres].sort((a, b) => {
+    const sorted = [...filteredGenres].sort((a, b) => {
       // Sort by selection first, then by songs count, then alphabetically
       if (selectedGenres.includes(a.name) && !selectedGenres.includes(b.name)) return -1;
       if (!selectedGenres.includes(a.name) && selectedGenres.includes(b.name)) return 1;
@@ -27,7 +34,7 @@ export default function useGenreSelectionList(preferences: IUserPreferences) {
       return a.name.localeCompare(b.name);
     });
     return sorted;
-  }, [genres, selectedGenres]);
+  }, [filteredGenres, selectedGenres]);
 
   const handleGenreChange = async (genreName: string) => {
     const isSelected = selectedGenres.includes(genreName);
@@ -89,16 +96,23 @@ export default function useGenreSelectionList(preferences: IUserPreferences) {
     fetchGenres();
   }, []);
 
+  useEffect(() => {
+    setPage(1);
+  }, [searchTerm]);
+
   const genresCount = genres.length;
 
   return {
+    searchTerm,
     genresPerPage,
+    filteredGenres,
     sortedGenres,
     page,
     genresCount,
     selectedGenres,
     isUpdating,
     setPage,
+    setSearchTerm,
     handleGenreChange,
   };
 }
