@@ -10,25 +10,21 @@ export type ModalSize = "sm" | "md" | "lg" | "xl" | "full";
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  title?: string;
   children: React.ReactNode;
-  footer?: React.ReactNode;
   size?: ModalSize;
   closeOnOverlayClick?: boolean;
   closeOnEscape?: boolean;
-  showCloseButton?: boolean;
 }
 
 export function Modal({
   isOpen,
   onClose,
-  title,
+
   children,
-  footer,
+
   size = "md",
   closeOnOverlayClick = true,
   closeOnEscape = true,
-  showCloseButton = true,
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -78,49 +74,18 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-background/80"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-background/60 backdrop-blur-xs"
       onClick={handleOverlayClick}
     >
       <div
         ref={modalRef}
         className={clsx(
-          "relative z-50 mx-4 w-full rounded-xl border-2 border-border bg-card shadow-2xl duration-300",
+          "relative z-50 mx-4 w-full rounded-xl bg-background shadow-2xl shadow-accent/10 duration-300",
           sizeStyles[size],
           size === "full" ? "overflow-auto" : ""
         )}
       >
-        {/* Header */}
-        {(title || showCloseButton) && (
-          <div className="flex items-center justify-between border-b border-border px-6 py-4">
-            {title && (
-              <h2 className="text-xl font-semibold text-foreground sm:text-2xl">
-                {title}
-              </h2>
-            )}
-            {showCloseButton && (
-              <button
-                onClick={onClose}
-                className={clsx(
-                  "rounded-lg p-2 transition-all duration-200",
-                  "text-muted-foreground hover:text-foreground",
-                  "hover:bg-muted focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card focus:outline-none",
-                  !title && "ml-auto"
-                )}
-                aria-label="Close modal"
-              >
-                <XIcon className="h-5 w-5" />
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Content */}
-        <div className="px-6 py-6">{children}</div>
-
-        {/* Footer */}
-        {footer && (
-          <div className="border-t border-border bg-muted/20 px-6 py-4">{footer}</div>
-        )}
+        {children}
       </div>
     </div>,
     document.body
@@ -130,12 +95,39 @@ export function Modal({
 // Modal subcomponents for better composition
 export function ModalHeader({
   children,
+  showCloseButton = true,
   className = "",
+  onClose,
 }: {
   children: React.ReactNode;
+  showCloseButton?: boolean;
   className?: string;
+  onClose: () => void;
 }) {
-  return <div className={clsx("mb-4", className)}>{children}</div>;
+  return (
+    <div
+      className={clsx(
+        "flex flex-wrap-reverse items-center justify-between border-b border-border p-6",
+        className
+      )}
+    >
+      {children}
+      {showCloseButton && (
+        <button
+          onClick={onClose}
+          className={clsx(
+            "rounded-lg p-2 transition-all duration-200",
+            "text-muted-foreground hover:text-foreground",
+            "hover:bg-muted focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card focus:outline-none",
+            "ml-auto"
+          )}
+          aria-label="Close modal"
+        >
+          <XIcon className="h-5 w-5" />
+        </button>
+      )}
+    </div>
+  );
 }
 
 export function ModalBody({
@@ -145,7 +137,9 @@ export function ModalBody({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={clsx("text-foreground/80", className)}>{children}</div>;
+  return (
+    <div className={clsx("px-6 py-8 text-foreground/80", className)}>{children}</div>
+  );
 }
 
 export function ModalFooter({
@@ -156,7 +150,13 @@ export function ModalFooter({
   className?: string;
 }) {
   return (
-    <div className={clsx("mt-6 flex items-center justify-end gap-3", className)}>
+    <div
+      className={clsx(
+        "mt-8 flex items-center justify-end gap-3",
+        "border-t border-border bg-muted/20 p-6",
+        className
+      )}
+    >
       {children}
     </div>
   );
