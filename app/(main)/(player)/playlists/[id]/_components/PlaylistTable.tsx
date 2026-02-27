@@ -54,9 +54,9 @@ export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
                   <button
                     type="button"
                     onClick={() => playSong(song.id)}
-                    className="cursor-pointer after:absolute after:inset-0"
+                    className="hidden cursor-pointer group-hover:inline after:absolute after:inset-0"
                   >
-                    <PlayIcon className="hidden fill-accent stroke-0 text-muted-foreground group-hover:inline" />
+                    <PlayIcon className="fill-accent stroke-0 text-muted-foreground" />
                   </button>
                 </>
               )}
