@@ -2,11 +2,11 @@
 
 import clsx from "clsx";
 import { Check } from "lucide-react";
-import { ComponentPropsWithoutRef, forwardRef, useId } from "react";
+import { ComponentPropsWithoutRef, forwardRef, ReactNode, useId } from "react";
 import { FieldError } from "react-hook-form";
 
 interface CheckboxProps extends Omit<ComponentPropsWithoutRef<"input">, "type"> {
-  label?: string;
+  label?: ReactNode;
   error?: FieldError | string;
   helperText?: string;
   description?: string;
@@ -46,7 +46,6 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               className
             )}
           >
-            {/* Check icon - ahora usa "group-has-[:checked]" en lugar de "peer-checked" */}
             <Check
               className={clsx(
                 "h-3.5 w-3.5 text-primary-foreground opacity-0 transition-opacity duration-200 group-has-checked:opacity-100"
@@ -62,10 +61,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 <label
                   htmlFor={checkboxId}
                   className={clsx(
-                    "cursor-pointer text-sm font-medium transition-colors",
+                    "cursor-pointer text-base transition-colors",
                     hasError
                       ? "text-destructive"
-                      : "text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+                      : "group-has-disabled:cursor-not-allowed group-has-disabled:opacity-50"
                   )}
                 >
                   {label}
