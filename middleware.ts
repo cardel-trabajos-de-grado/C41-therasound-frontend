@@ -42,7 +42,6 @@ export async function middleware(request: NextRequest) {
 
       if (response.ok) {
         const data = await response.json();
-        console.log("Preferences check:", data);
         // Si no tiene géneros configurados, redirigir a setup
         if (!data.hasPreferences) {
           return NextResponse.redirect(new URL(PREFERENCES_SETUP_ROUTE, request.url));
