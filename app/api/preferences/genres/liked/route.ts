@@ -1,49 +1,51 @@
 import { env } from "@/lib/env";
 import { getUserToken, invalidateUserCache } from "@/lib/session";
-import axios from "axios";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function PATCH(request: Request) {
+export async function PATCH(request: NextRequest) {
   const token = await getUserToken();
 
   if (!token) {
-    return new Response(JSON.stringify({ error: "No autenticado" }), { status: 401 });
+    return NextResponse.json({ error: "No autenticado" }, { status: 401 });
   }
   const body = await request.json();
   try {
-    const response = await axios.patch(
+    const response = await fetch(
       `${env.NEXT_PUBLIC_API_URL}/user/preferences/genres/liked`,
-      { genres: body.genres },
       {
+        method: "PATCH",
         headers: {
+          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
+        body: JSON.stringify(body),
       }
     );
 
-    // Limpiar el caché del usuario para forzar una recarga en la próxima petición
-    invalidateUserCache();
-
-    return new Response(JSON.stringify(response.data), { status: 200 });
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.error(
-        "Error updating liked genres:",
-        error.response?.data || error.message
-      );
-      return new Response(
-        JSON.stringify({ error: "Error al actualizar las preferencias de géneros" }),
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error("Error updating liked genres:", errorData);
+      return NextResponse.json(
         {
-          status: error.response?.status || 500,
-        }
-      );
-    } else {
-      console.error("Unexpected error:", error);
-      return new Response(
-        JSON.stringify({
-          error: "Error inesperado al actualizar las preferencias de géneros",
-        }),
-        { status: 500 }
+          error: `Error al actualizar las preferencias de géneros: ${errorData.message || "Error desconocido"}`,
+        },
+        { status: response.status }
       );
     }
+
+    const data = await response.json();
+
+    invalidateUserCache();
+
+    return NextResponse.json({ status: 200, success: true, data });
+  } catch (error) {
+    console.error("Unexpected error:", error);
+
+    const errorMessage =
+      error instanceof Error
+        ? error.message
+        : "Error inesperado al actualizar las preferencias de géneros";
+
+    return NextResponse.json({ error: errorMessage }, { status: 500 });
   }
 }
