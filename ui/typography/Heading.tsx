@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 import { ComponentPropsWithoutRef, ElementType, forwardRef } from "react";
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -30,15 +31,22 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
       6: "text-sm sm:text-base lg:text-lg",
     };
 
-    const gradientStyles = gradient
-      ? "bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent"
-      : "text-foreground/90";
-
-    const combinedClassName =
-      `${sizeStyles[size || level]} ${levelStyles[size || level]} ${gradientStyles} ${className}`.trim();
-
     return (
-      <Tag ref={ref} className={combinedClassName} {...props}>
+      <Tag
+        ref={ref}
+        className={cn(
+          "flex items-center gap-[0.25lh]",
+          sizeStyles[size || level],
+          levelStyles[size || level],
+          className,
+          {
+            "bg-linear-to-r from-primary via-accent to-primary bg-clip-text text-transparent":
+              gradient,
+            "text-foreground/90": !gradient,
+          }
+        )}
+        {...props}
+      >
         {children}
       </Tag>
     );
