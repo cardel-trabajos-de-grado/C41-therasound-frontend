@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { env } from "../env";
 
-export const USER_AUTH_TOKEN_COOKIE = "token";
+export const USER_TOKEN_KEY = "token";
 
 /**
  * Fetches the current user data from the authentication endpoint.
@@ -54,7 +54,7 @@ export async function fetchUser(token: string): Promise<IProfileResponse> {
 export async function getUserSession(): Promise<IProfileResponse> {
   try {
     const cookieStore = await cookies();
-    const token = cookieStore.get(USER_AUTH_TOKEN_COOKIE)?.value;
+    const token = cookieStore.get(USER_TOKEN_KEY)?.value;
 
     if (!token) redirect("/login");
 
@@ -89,7 +89,7 @@ export async function getUserSession(): Promise<IProfileResponse> {
  */
 export async function getUserToken(): Promise<string | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get(USER_AUTH_TOKEN_COOKIE)?.value;
+  const token = cookieStore.get(USER_TOKEN_KEY)?.value;
 
   return token || null;
 }
@@ -107,7 +107,7 @@ export async function getUserToken(): Promise<string | null> {
  */
 export async function setUserToken(token: string): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.set(USER_AUTH_TOKEN_COOKIE, token, {
+  cookieStore.set(USER_TOKEN_KEY, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -138,6 +138,6 @@ export function invalidateUserCache() {
 export async function logOut(): Promise<void> {
   const cookieStore = await cookies();
 
-  cookieStore.delete(USER_AUTH_TOKEN_COOKIE);
+  cookieStore.delete(USER_TOKEN_KEY);
   cookieStore.delete("spotify_session");
 }

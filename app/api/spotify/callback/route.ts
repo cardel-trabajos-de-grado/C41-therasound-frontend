@@ -1,5 +1,6 @@
 import { env } from "@/lib/env";
-import { SPOTIFY_STATE_KEY } from "@/lib/session";
+import { setSpotifySession, SPOTIFY_STATE_KEY } from "@/lib/session";
+import { ISpotifyProfileReq } from "@/models/spotify/requests";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextRequest } from "next/server";
@@ -48,7 +49,6 @@ export async function GET(req: NextRequest) {
   });
 
   const tokenData = await tokenResponse.json();
-  console.debug("Spotify token response:", tokenData);
 
   if (!tokenResponse.ok) {
     console.error("Error fetching Spotify token:", tokenData);
@@ -57,22 +57,32 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  const profileResponse = await fetch("https://api.spotify.com/v1/me", {
+    headers: {
+      Authorization: `Bearer ${tokenData.access_token}`,
+    },
+  });
+
+  if (!profileResponse.ok) {
+    console.error("Error fetching Spotify profile:", await profileResponse.text());
+    redirect(
+      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=profile_error&message=No%20se%20pudo%20obtener%20el%20perfil%20de%20Spotify`
+    );
+  }
+
+  const profileData: ISpotifyProfileReq = await profileResponse.json();
+
   const spotifySession = {
     access_token: tokenData.access_token,
     refresh_token: tokenData.refresh_token,
     expires_at: Date.now() + tokenData.expires_in * 1000,
+    profile: profileData,
   };
 
   // Eliminar el state temporal
   cookieStore.delete("spotify_auth_state");
 
-  // Guardar la sesión con el access token
-  cookieStore.set("spotify_session", JSON.stringify(spotifySession), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 30, // 30 días
-  });
+  await setSpotifySession(spotifySession);
 
   redirect(`${env.NEXT_PUBLIC_APP_URL}/dashboard`);
 }

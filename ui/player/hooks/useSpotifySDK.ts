@@ -13,6 +13,15 @@ export function useSpotifySDK(token: string | null) {
     script.async = true;
     document.body.appendChild(script);
 
+    fetch("https://api.spotify.com/v1/me", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => console.log("Spotify profile:", data))
+      .catch((error) => console.error("Error fetching Spotify profile:", error));
+
     window.onSpotifyWebPlaybackSDKReady = () => {
       const p = new window.Spotify.Player({
         name: "TheraSound Player",
@@ -26,6 +35,7 @@ export function useSpotifySDK(token: string | null) {
         setIsReady(true);
       });
       p.addListener("not_ready", () => setIsReady(false));
+      p.addListener("account_error", (e) => console.error("Spotify Account Error:", e));
       p.connect();
     };
 

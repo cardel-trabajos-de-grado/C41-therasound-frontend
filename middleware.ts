@@ -1,70 +1,84 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SPOTIFY_SESSION_KEY, USER_TOKEN_KEY } from "./lib/session";
+import { ISpotifySession } from "./models/spotify/spotify-session.interface";
 
-const PROTECTED_ROUTES = ["/dashboard", "/profile", "/settings", "/playlists"];
+const PUBLIC_ROUTES = ["/"];
 const AUTH_ROUTES = ["/login", "/register"];
-const PREFERENCES_SETUP_ROUTE = "/on-boarding";
+const ONBOARDING_ROUTE = "/on-boarding";
 
-function isProtectedRoute(pathname: string) {
-  return PROTECTED_ROUTES.some((route) => pathname.startsWith(route));
+// --- Helpers de ruta ---
+const isPublicRoute = (path: string) => PUBLIC_ROUTES.some((r) => path === r);
+const isAuthRoute = (path: string) => AUTH_ROUTES.includes(path);
+const isOnboarding = (path: string) => path.startsWith(ONBOARDING_ROUTE);
+const isProtectedRoute = (path: string) => !isPublicRoute(path) && !isAuthRoute(path);
+
+// --- Helpers de sesión ---
+function getSpotifySession(cookie: string | undefined): ISpotifySession | null {
+  try {
+    return cookie ? JSON.parse(cookie) : null;
+  } catch {
+    return null;
+  }
 }
 
-function isAuthRoute(pathname: string) {
-  return AUTH_ROUTES.includes(pathname);
+function isSpotifyPremium(session: ISpotifySession): boolean {
+  return !["free", "open"].includes(session.profile.product);
 }
 
-function isOnBoarding(pathname: string) {
-  return pathname.startsWith(PREFERENCES_SETUP_ROUTE);
+async function hasPreferencesConfigured(origin: string, token: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${origin}/api/preferences/check`, {
+      headers: { Cookie: `token=${token}` },
+    });
+    if (!response.ok) return true; // fail open
+    const data = await response.json();
+    return data.hasPreferences;
+  } catch {
+    return true; // fail open
+  }
 }
 
+// --- Middleware ---
 export async function middleware(request: NextRequest) {
-  const token = request.cookies.get("token")?.value;
   const { pathname } = request.nextUrl;
+  const token = request.cookies.get(USER_TOKEN_KEY)?.value;
+  const spotifySession = getSpotifySession(
+    request.cookies.get(SPOTIFY_SESSION_KEY)?.value
+  );
 
-  // Si tiene token y está intentando acceder a login/register, redirigir a dashboard
+  const redirect = (path: string) => NextResponse.redirect(new URL(path, request.url));
+
+  // 1. Usuario autenticado intentando acceder a login/register
   if (token && isAuthRoute(pathname)) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return redirect("/dashboard");
   }
 
-  // Si es ruta protegida y NO tiene token, redirigir a login
+  // 2. Ruta protegida sin token
   if (isProtectedRoute(pathname) && !token) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    return redirect("/login");
   }
 
-  // Verificar preferencias para rutas del dashboard (excepto la ruta de configuración)
-  if (token && isProtectedRoute(pathname) && !isOnBoarding(pathname)) {
-    try {
-      const baseUrl = request.nextUrl.origin;
-      const response = await fetch(`${baseUrl}/api/preferences/check`, {
-        headers: {
-          Cookie: `token=${token}`,
-        },
-      });
+  // 3. Ruta protegida sin sesión de Spotify
+  if (isProtectedRoute(pathname) && !spotifySession) {
+    return redirect("/api/spotify/auth");
+  }
 
-      if (response.ok) {
-        const data = await response.json();
-        // Si no tiene géneros configurados, redirigir a setup
-        if (!data.hasPreferences) {
-          return NextResponse.redirect(new URL(PREFERENCES_SETUP_ROUTE, request.url));
-        }
-      }
-    } catch (error) {
-      // Si falla la verificación, dejamos pasar (fail open)
-      console.error("Error checking preferences:", error);
-    }
+  // 4. Cuenta Spotify no premium
+  if (isProtectedRoute(pathname) && spotifySession && !isSpotifyPremium(spotifySession)) {
+    return redirect(
+      "/dashboard/spotify-error?error=not_premium&message=Tu%20cuenta%20debe%20ser%20Premium%20para%20usar%20TheraSound"
+    );
+  }
+
+  // 5. Preferencias no configuradas
+  if (token && isProtectedRoute(pathname) && !isOnboarding(pathname)) {
+    const hasPreferences = await hasPreferencesConfigured(request.nextUrl.origin, token);
+    if (!hasPreferences) return redirect(ONBOARDING_ROUTE);
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico|svg|images).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|svg|images).*)"],
 };

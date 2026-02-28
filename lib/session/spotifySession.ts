@@ -1,8 +1,9 @@
+import { ISpotifyProfileReq } from "@/models/spotify/requests";
 import { ISpotifySession } from "@/models/spotify/spotify-session.interface";
 import { cookies } from "next/headers";
 import { env } from "../env";
 
-const SPOTIFY_SESSION_KEY = "spotify_session";
+export const SPOTIFY_SESSION_KEY = "spotify_session";
 export const SPOTIFY_STATE_KEY = "spotify_auth_state";
 
 async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
@@ -36,10 +37,23 @@ async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
     );
   }
 
+  const profileResponse = await fetch("https://api.spotify.com/v1/me", {
+    headers: {
+      Authorization: `Bearer ${data.access_token}`,
+    },
+  });
+
+  if (!profileResponse.ok) {
+    throw new Error("Error fetching Spotify profile after token refresh");
+  }
+
+  const profileData: ISpotifyProfileReq = await profileResponse.json();
+
   return {
     access_token: data.access_token,
     refresh_token: data.refresh_token || token, // Si no se devuelve un nuevo refresh token, seguir usando el anterior
     expires_at: Date.now() + data.expires_in * 1000,
+    profile: profileData,
   };
 }
 
