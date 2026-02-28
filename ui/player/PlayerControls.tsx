@@ -27,7 +27,7 @@ export default function PlayerControls() {
 
   return (
     <>
-      <div className="mt-auto flex flex-col gap-2 rounded-b-lg bg-accent/40 p-8">
+      <div className="flex flex-col gap-2 rounded-b-lg bg-accent/40 p-8">
         <div className="flex items-center gap-4">
           <span>{formatDuration(position || 0)}</span>
           <div className="h-1 w-full rounded-full bg-muted-foreground">

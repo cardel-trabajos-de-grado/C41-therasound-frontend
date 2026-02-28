@@ -3,6 +3,7 @@
 import { Heading } from "@/ui/typography/Heading";
 import { ArrowRightIcon, Loader2Icon } from "lucide-react";
 import EmotionBadge from "../emotion/EmotionBadge";
+import { Badge } from "../typography/Badge";
 import PlayerControls from "./PlayerControls";
 import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
@@ -39,8 +40,8 @@ export default function Player() {
         </div>
       )}
 
-      <div className="mt-auto">
-        <figure className="mx-auto mb-4 flex aspect-square w-full max-w-xs items-center justify-center self-center overflow-hidden rounded-xl bg-linear-to-tr from-primary to-accent">
+      <div className="my-auto space-y-4">
+        <figure className="mx-auto flex aspect-square w-full max-w-xs items-center justify-center self-center overflow-hidden rounded-xl bg-linear-to-tr from-primary to-accent">
           <PlayerThumbnail currentSong={currentSong} currentPlaylist={currentPlaylist} />
         </figure>
 
@@ -51,6 +52,15 @@ export default function Player() {
         {currentSong && (
           <p className="text-center text-muted-foreground">{currentSong.artist}</p>
         )}
+
+        <div className="flex justify-around gap-2">
+          {currentSong &&
+            currentSong.genres.map((genre) => (
+              <Badge key={genre} variant="muted">
+                {genre}
+              </Badge>
+            ))}
+        </div>
       </div>
 
       <PlayerControls />
