@@ -13,7 +13,9 @@ export default function useGenreSelectionList(preferences: IUserPreferences) {
   const [genres, setGenres] = useState<IGenre[]>([]);
   const [page, setPage] = useState(1);
   const [genresPerPage, setGenresPerPage] = useState(12);
-  const [selectedGenres, setSelectedGenres] = useState<string[]>(preferences.likedGenres);
+  const [selectedGenres, setSelectedGenres] = useState<string[]>(
+    preferences.likes.genres
+  );
   const [isUpdating, setIsUpdating] = useState(false);
 
   const filteredGenres = useMemo(() => {
@@ -52,12 +54,18 @@ export default function useGenreSelectionList(preferences: IUserPreferences) {
 
     try {
       setIsUpdating(true);
-      await axios.patch("/api/preferences/genres/liked", {
-        genres: updatedGenres,
-      });
-      toast.success("Preferencias de géneros actualizadas", 2000);
+      const response = await fetch(
+        "/api/preferences/likes/genres/" + encodeURIComponent(genreName),
+        {
+          method: "PATCH",
+        }
+      );
 
-      // Invalidar el caché del servidor para que la próxima vez obtenga datos frescos
+      if (!response.ok) {
+        throw new Error("Failed to update preferences");
+      }
+
+      toast.success("Preferencias de géneros actualizadas", 2000);
       router.refresh();
     } catch (error) {
       setSelectedGenres(currentGenres);

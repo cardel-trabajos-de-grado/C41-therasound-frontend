@@ -37,7 +37,7 @@ export async function GET() {
 
     // Verificar si tiene géneros configurados
     const hasPreferences =
-      userData.preferences?.likedGenres && userData.preferences.likedGenres.length > 0;
+      userData.preferences?.likes.genres && userData.preferences.likes.genres.length > 0;
 
     return NextResponse.json(
       { hasPreferences },
