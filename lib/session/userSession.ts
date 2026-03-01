@@ -10,9 +10,8 @@ export const USER_TOKEN_KEY = "token";
  * Fetches the current user data from the authentication endpoint.
  * @param token - The bearer token for authentication
  * @returns A promise that resolves to the user data object
- * @throws {Error} If the API request fails, includes the response status and error message
  */
-export async function fetchUser(token: string): Promise<IProfileResponse> {
+export async function fetchUser(token: string): Promise<IProfileResponse | null> {
   const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/auth/me`, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -20,9 +19,8 @@ export async function fetchUser(token: string): Promise<IProfileResponse> {
   });
 
   if (!response.ok) {
-    throw new Error(
-      `Failed to fetch user data: ${response.status} ${response.statusText}`
-    );
+    console.error("Failed to fetch user data:", response.status, await response.text());
+    return null;
   }
 
   return response.json();
@@ -52,23 +50,28 @@ export async function fetchUser(token: string): Promise<IProfileResponse> {
  * ```
  */
 export async function getUserSession(): Promise<IProfileResponse> {
+  const token = await getUserToken();
+
+  if (!token) redirect("/login");
+
+  // Usar el sistema de caché de Next.js
+  const getCachedUser = unstable_cache(
+    fetchUser,
+    ["user", token], // cache key
+    {
+      revalidate: 3600, // 1 hora
+      tags: ["user-data"], // tag para invalidar
+    }
+  );
+
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(USER_TOKEN_KEY)?.value;
+    const session = await getCachedUser(token);
 
-    if (!token) redirect("/login");
+    if (!session) {
+      redirect("/login");
+    }
 
-    // Usar el sistema de caché de Next.js
-    const getCachedUser = unstable_cache(
-      fetchUser,
-      ["user", token], // cache key
-      {
-        revalidate: 3600, // 1 hora
-        tags: ["user-data"], // tag para invalidar
-      }
-    );
-
-    return await getCachedUser(token);
+    return session;
   } catch (error) {
     console.error("Error fetching user session:", error);
     redirect("/api/auth/logout");
@@ -124,6 +127,9 @@ export async function setUserToken(token: string): Promise<void> {
 export function invalidateUserCache() {
   revalidateTag("user-data", "max");
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/profile");
+  revalidatePath("/dashboard/profile/content-preferences");
+  revalidatePath("/on-boarding/genres");
 }
 
 /**
