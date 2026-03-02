@@ -129,6 +129,7 @@ export function invalidateUserCache() {
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/profile");
   revalidatePath("/dashboard/profile/content-preferences");
+  revalidatePath("/dashboard/profile/personal-info");
   revalidatePath("/on-boarding/genres");
 }
 

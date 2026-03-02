@@ -17,10 +17,13 @@ interface DateFieldsetProps {
 }
 
 export function DateFieldset({ value, onChange, error, label }: DateFieldsetProps) {
-  const monthLastDay = new Date(value.year, value.month, 0).getDate();
+  const monthLastDay = new Date(value.year, value.month - 1, 0).getDate();
 
-  const handleChange = (key: string, val: string) => {
-    onChange({ ...value, [key]: val });
+  const handleChange = (key: keyof DateValue, val: string) => {
+    const numValue = parseInt(val, 10);
+    if (!isNaN(numValue)) {
+      onChange({ ...value, [key]: numValue });
+    }
   };
 
   return (

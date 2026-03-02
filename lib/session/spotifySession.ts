@@ -6,7 +6,7 @@ import { env } from "../env";
 export const SPOTIFY_SESSION_KEY = "spotify_session";
 export const SPOTIFY_STATE_KEY = "spotify_auth_state";
 
-async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
+export async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
   const url = "https://accounts.spotify.com/api/token";
 
   const payload = {
@@ -65,22 +65,8 @@ export async function getSpotifySession() {
     console.error("No Spotify session cookie found");
     return null;
   }
-
-  try {
-    const sessionData = JSON.parse(spotifySession) as ISpotifySession;
-
-    if (sessionData.expires_at < Date.now()) {
-      const refreshedSession = await refreshSpotifySession(sessionData.refresh_token);
-      await setSpotifySession(refreshedSession);
-
-      return refreshedSession;
-    }
-
-    return sessionData;
-  } catch (error) {
-    console.error("Error processing Spotify session:", error);
-    return null;
-  }
+  const sessionData = JSON.parse(spotifySession) as ISpotifySession;
+  return sessionData;
 }
 
 export async function setSpotifySession(sessionData: ISpotifySession) {

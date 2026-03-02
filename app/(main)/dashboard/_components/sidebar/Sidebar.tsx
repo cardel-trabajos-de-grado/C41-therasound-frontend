@@ -38,7 +38,7 @@ export default function Sidebar() {
     { name: "Dashboard", href: "/dashboard", Icon: LayoutDashboard },
     { name: "TheraBot", href: "/dashboard/chat", Icon: Bot },
     { name: "Playlists", href: "/dashboard/playlists", Icon: ListMusic },
-    { name: "Perfil", href: "/profile", Icon: User },
+    { name: "Perfil", href: "/dashboard/profile", Icon: User },
   ];
 
   return (

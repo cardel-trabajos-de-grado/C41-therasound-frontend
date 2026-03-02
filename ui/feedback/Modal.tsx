@@ -80,7 +80,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={clsx(
-          "relative z-50 mx-4 w-full rounded-xl bg-background shadow-2xl shadow-accent/10 duration-300",
+          "relative z-50 mx-4 w-full rounded-xl border border-border bg-background shadow-2xl shadow-primary/25 duration-300",
           sizeStyles[size],
           size === "full" ? "overflow-auto" : ""
         )}
@@ -152,7 +152,7 @@ export function ModalFooter({
   return (
     <div
       className={clsx(
-        "mt-8 flex items-center justify-end gap-3",
+        "flex items-center justify-end gap-3",
         "border-t border-border bg-muted/20 p-6",
         className
       )}

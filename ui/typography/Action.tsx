@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 import { ComponentPropsWithoutRef, forwardRef, Ref } from "react";
 
@@ -85,7 +86,7 @@ export const Action = forwardRef<HTMLButtonElement | HTMLAnchorElement, ActionPr
       return (
         <Link
           ref={ref as Ref<HTMLAnchorElement>}
-          className={`${combinedClassName} ${underlineStyles}`.trim()}
+          className={cn(combinedClassName, underlineStyles)}
           {...linkProps}
         >
           {children}
@@ -98,7 +99,7 @@ export const Action = forwardRef<HTMLButtonElement | HTMLAnchorElement, ActionPr
     return (
       <button
         ref={ref as Ref<HTMLButtonElement>}
-        className={combinedClassName}
+        className={cn(combinedClassName)}
         {...buttonProps}
       >
         {children}

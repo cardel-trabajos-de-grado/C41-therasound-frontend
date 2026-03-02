@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SPOTIFY_SESSION_KEY, USER_TOKEN_KEY } from "./lib/session";
+import {
+  refreshSpotifySession,
+  SPOTIFY_SESSION_KEY,
+  USER_TOKEN_KEY,
+} from "./lib/session";
 import { ISpotifySession } from "./models/spotify/spotify-session.interface";
 
 const PUBLIC_ROUTES = ["/"];
@@ -42,9 +46,7 @@ async function hasPreferencesConfigured(origin: string, token: string): Promise<
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(USER_TOKEN_KEY)?.value;
-  const spotifySession = getSpotifySession(
-    request.cookies.get(SPOTIFY_SESSION_KEY)?.value
-  );
+  let spotifySession = getSpotifySession(request.cookies.get(SPOTIFY_SESSION_KEY)?.value);
 
   const redirect = (path: string) => NextResponse.redirect(new URL(path, request.url));
 
@@ -61,6 +63,15 @@ export async function middleware(request: NextRequest) {
   // 3. Ruta protegida sin sesión de Spotify
   if (isProtectedRoute(pathname) && !spotifySession) {
     return redirect("/api/spotify/auth");
+  }
+
+  if (spotifySession && spotifySession.expires_at < Date.now()) {
+    try {
+      spotifySession = await refreshSpotifySession(spotifySession.refresh_token);
+    } catch (error) {
+      console.error("Error refreshing Spotify session in middleware:", error);
+      return redirect("/api/spotify/auth");
+    }
   }
 
   // 4. Cuenta Spotify no premium
