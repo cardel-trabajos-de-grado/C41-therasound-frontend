@@ -1,7 +1,8 @@
 import { getUserSession } from "@/lib/session";
 import { Heading } from "@/ui/typography";
-import { UserIcon } from "lucide-react";
+import { LockIcon, UserIcon } from "lucide-react";
 import { Metadata } from "next";
+import { ChangePasswordForm } from "./_components/ChangePasswordForm";
 import { PersonalInfoForm } from "./_components/PersonalInfoForm";
 
 export const metadata: Metadata = {
@@ -11,12 +12,23 @@ export const metadata: Metadata = {
 export default async function PersonalInfoPage() {
   const { user } = await getUserSession();
   return (
-    <div className="space-y-4">
-      <Heading size={3}>
-        <UserIcon />
-        Información Personal
-      </Heading>
-      <PersonalInfoForm user={user} />
-    </div>
+    <>
+      <div className="mb-5 space-y-4">
+        <Heading size={3} level={2}>
+          <UserIcon />
+          Información Personal
+        </Heading>
+        <PersonalInfoForm user={user} />
+      </div>
+
+      <div className="mt-5 space-y-4">
+        <Heading size={3} level={2} id="change-password">
+          <LockIcon />
+          Cambiar Contraseña
+        </Heading>
+
+        <ChangePasswordForm />
+      </div>
+    </>
   );
 }

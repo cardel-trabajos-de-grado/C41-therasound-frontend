@@ -32,6 +32,7 @@ export default function useProfileInfo(user: IUser) {
           year: new Date(user.bornAt).getFullYear(),
         },
       },
+      mode: "onChange",
       resolver: zodResolver(schema),
     });
 

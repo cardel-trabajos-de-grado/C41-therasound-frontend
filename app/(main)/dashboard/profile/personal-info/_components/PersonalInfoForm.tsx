@@ -34,20 +34,23 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
         )}
       />
 
-      <div className="flex justify-end gap-4">
-        <Action as="button" type="submit" disabled={!isValid} variant="primary">
-          Guardar
-        </Action>
-        <Action
-          as="button"
-          type="reset"
-          disabled={!isDirty}
-          variant="secondary"
-          onClick={() => reset()}
-        >
-          Cancelar
-        </Action>
-      </div>
+      {isDirty && (
+        <div className="flex justify-end gap-4">
+          <Action as="button" type="submit" disabled={!isValid} variant="primary">
+            Guardar
+          </Action>
+
+          <Action
+            as="button"
+            type="reset"
+            disabled={!isDirty}
+            variant="secondary"
+            onClick={() => reset()}
+          >
+            Cancelar
+          </Action>
+        </div>
+      )}
     </form>
   );
 }

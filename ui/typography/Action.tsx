@@ -59,7 +59,7 @@ export const Action = forwardRef<HTMLButtonElement | HTMLAnchorElement, ActionPr
       destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
       outline:
         "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
-      ghost: "text-foreground hover:bg-muted hover:text-accent p-0!",
+      ghost: "text-foreground hover:bg-muted hover:text-accent",
       link: "text-primary hover:text-accent underline-offset-4 hover:underline",
       gradient:
         "bg-gradient-to-r from-primary via-accent to-primary text-white hover:brightness-110",

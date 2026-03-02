@@ -24,7 +24,7 @@ export default async function ProfilePage() {
     {
       icon: LockIcon,
       title: "Cambiar Contraseña",
-      url: "/dashboard/profile/change-password",
+      url: "/dashboard/profile/personal-info#change-password",
     },
     {
       icon: SettingsIcon,
@@ -86,7 +86,9 @@ export default async function ProfilePage() {
             href={`${section.url}`}
             className="flex items-center gap-4 border-b border-border px-6 py-3 text-foreground transition-colors last:border-0 hover:bg-secondary"
           >
-            <Icon className="h-5 w-5 text-muted-foreground" />
+            <span className="flex w-10 justify-center">
+              <Icon className="h-5 w-5 text-muted-foreground" />
+            </span>
             {section.title}
             <ChevronRightIcon className="ml-auto" />
           </Link>
