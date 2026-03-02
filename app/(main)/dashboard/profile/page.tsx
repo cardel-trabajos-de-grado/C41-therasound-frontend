@@ -9,7 +9,14 @@ import {
   Trash2Icon,
   UserIcon,
 } from "lucide-react";
+import { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Perfil",
+  description:
+    "Gestiona tu perfil de usuario en TheraSound. Actualiza tu información personal, ajusta tus preferencias de contenido y mantén tu cuenta segura. Personaliza tu experiencia musical y disfruta de recomendaciones adaptadas a tus gustos.",
+};
 
 export default async function ProfilePage() {
   const { user } = await getUserSession();

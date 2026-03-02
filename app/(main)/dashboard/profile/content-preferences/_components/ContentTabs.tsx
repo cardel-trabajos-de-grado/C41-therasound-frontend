@@ -1,5 +1,5 @@
+import { ContentType } from "@/models/users/entities";
 import { cn } from "@/utils/cn";
-import { ContentType } from "../../personal-info/_hooks/useContentPreferences";
 
 export interface IContentTab {
   key: ContentType;
