@@ -15,7 +15,7 @@ const isPublicRoute = (path: string) => PUBLIC_ROUTES.some((r) => path === r);
 const isAuthRoute = (path: string) => AUTH_ROUTES.includes(path);
 const isOnboarding = (path: string) => path.startsWith(ONBOARDING_ROUTE);
 const isProtectedRoute = (path: string) => !isPublicRoute(path) && !isAuthRoute(path);
-
+const isSpotifyErrorRoute = (path: string) => path.startsWith("/spotify-error");
 // --- Helpers de sesión ---
 function getSpotifySession(cookie: string | undefined): ISpotifySession | null {
   try {
@@ -61,7 +61,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // 3. Ruta protegida sin sesión de Spotify
-  if (isProtectedRoute(pathname) && !spotifySession) {
+  if (isProtectedRoute(pathname) && !isSpotifyErrorRoute(pathname) && !spotifySession) {
     return redirect("/api/spotify/auth");
   }
 
@@ -75,9 +75,14 @@ export async function middleware(request: NextRequest) {
   }
 
   // 4. Cuenta Spotify no premium
-  if (isProtectedRoute(pathname) && spotifySession && !isSpotifyPremium(spotifySession)) {
+  if (
+    isProtectedRoute(pathname) &&
+    !isSpotifyErrorRoute(pathname) &&
+    spotifySession &&
+    !isSpotifyPremium(spotifySession)
+  ) {
     return redirect(
-      "/dashboard/spotify-error?error=not_premium&message=Tu%20cuenta%20debe%20ser%20Premium%20para%20usar%20TheraSound"
+      "/spotify-error?error=not_premium&message=Tu%20cuenta%20debe%20ser%20Premium%20para%20usar%20TheraSound"
     );
   }
 

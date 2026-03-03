@@ -3,6 +3,7 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { env } from "../env";
+import { clearSpotifySession } from "./spotifySession";
 
 export const USER_TOKEN_KEY = "token";
 
@@ -146,5 +147,6 @@ export async function logOut(): Promise<void> {
   const cookieStore = await cookies();
 
   cookieStore.delete(USER_TOKEN_KEY);
-  cookieStore.delete("spotify_session");
+
+  await clearSpotifySession();
 }

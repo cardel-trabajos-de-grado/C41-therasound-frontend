@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   // Si Spotify devuelve un error (ej: usuario rechazó la autorización)
   if (error) {
     redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=${error}&message=${encodeURIComponent(searchParams.get("error_description") || "El usuario rechazó la autorización")}`
+      `${env.NEXT_PUBLIC_APP_URL}/spotify-error?error=${error}&message=${encodeURIComponent(searchParams.get("error_description") || "El usuario rechazó la autorización")}`
     );
   }
 
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   // Verificar que el state coincide
   if (!state || state !== storedState) {
     redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=state_mismatch&message=State%20no%20coincide`
+      `${env.NEXT_PUBLIC_APP_URL}/spotify-error?error=state_mismatch&message=State%20no%20coincide`
     );
   }
 
@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
   if (!tokenResponse.ok) {
     console.error("Error fetching Spotify token:", tokenData);
     redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=token_error&message=${encodeURIComponent(tokenData.error_description || "Error desconocido")}`
+      `${env.NEXT_PUBLIC_APP_URL}/spotify-error?error=token_error&message=${encodeURIComponent(tokenData.error_description || "Error desconocido")}`
     );
   }
 
@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
   if (!profileResponse.ok) {
     console.error("Error fetching Spotify profile:", await profileResponse.text());
     redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=profile_error&message=No%20se%20pudo%20obtener%20el%20perfil%20de%20Spotify`
+      `${env.NEXT_PUBLIC_APP_URL}/spotify-error?error=profile_error&message=No%20se%20pudo%20obtener%20el%20perfil%20de%20Spotify`
     );
   }
 

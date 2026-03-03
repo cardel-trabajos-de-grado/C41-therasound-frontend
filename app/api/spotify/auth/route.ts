@@ -25,6 +25,7 @@ export async function GET() {
   const response = NextResponse.redirect(
     "https://accounts.spotify.com/authorize/?" +
       new URLSearchParams({
+        show_dialog: "true",
         response_type: "code",
         client_id: process.env.SPOTIFY_CLIENT_ID!,
         scope,

@@ -79,3 +79,9 @@ export async function setSpotifySession(sessionData: ISpotifySession) {
     maxAge: 60 * 60 * 24 * 30,
   });
 }
+
+export async function clearSpotifySession() {
+  const cookieStore = await cookies();
+  cookieStore.delete(SPOTIFY_SESSION_KEY);
+  cookieStore.delete(SPOTIFY_STATE_KEY);
+}
