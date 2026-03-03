@@ -1,7 +1,5 @@
-import { validatedFetch } from "@/lib/api";
 import { env } from "@/lib/env";
 import { getUserToken } from "@/lib/session";
-import { PlaylistSchema } from "@/utils/schemas/playlist";
 import { notFound, unauthorized } from "next/navigation";
 import PlaylistHeader from "./_components/PlaylistHeader";
 import { PlaylistTable } from "./_components/PlaylistTable";
@@ -18,7 +16,7 @@ async function getPlaylist(id: string) {
     unauthorized();
   }
 
-  const res = await validatedFetch(`${baseUrl}/playlists/${id}`, PlaylistSchema, {
+  const res = await fetch(`${baseUrl}/playlists/${id}`, {
     cache: "no-store",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -33,7 +31,7 @@ async function getPlaylist(id: string) {
     throw new Error("Failed to fetch playlist: " + res.statusText);
   }
 
-  return res.data;
+  return res.json();
 }
 
 export default async function PlaylistViewPage({ params }: IPlaylistViewProps) {

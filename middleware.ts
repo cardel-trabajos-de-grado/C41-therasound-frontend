@@ -4,18 +4,22 @@ import {
   SPOTIFY_SESSION_KEY,
   USER_TOKEN_KEY,
 } from "./lib/session";
+import { spotifyErrorResponse } from "./lib/spotify-error";
 import { ISpotifySession } from "./models/spotify/spotify-session.interface";
 
 const PUBLIC_ROUTES = ["/"];
 const AUTH_ROUTES = ["/login", "/register"];
+const PREMIUM_REQUIRED_ROUTES = ["/playlists", "/songs", "/dashboard/chat"];
 const ONBOARDING_ROUTE = "/on-boarding";
-
+const SPOTIFY_ERROR_ROUTE = "/spotify-error";
 // --- Helpers de ruta ---
 const isPublicRoute = (path: string) => PUBLIC_ROUTES.some((r) => path === r);
 const isAuthRoute = (path: string) => AUTH_ROUTES.includes(path);
 const isOnboarding = (path: string) => path.startsWith(ONBOARDING_ROUTE);
 const isProtectedRoute = (path: string) => !isPublicRoute(path) && !isAuthRoute(path);
-const isSpotifyErrorRoute = (path: string) => path.startsWith("/spotify-error");
+const isSpotifyErrorRoute = (path: string) => path.includes(SPOTIFY_ERROR_ROUTE);
+const isPremiumRequiredRoute = (path: string) =>
+  PREMIUM_REQUIRED_ROUTES.some((r) => path.startsWith(r));
 // --- Helpers de sesión ---
 function getSpotifySession(cookie: string | undefined): ISpotifySession | null {
   try {
@@ -77,13 +81,12 @@ export async function middleware(request: NextRequest) {
   // 4. Cuenta Spotify no premium
   if (
     isProtectedRoute(pathname) &&
+    isPremiumRequiredRoute(pathname) &&
     !isSpotifyErrorRoute(pathname) &&
     spotifySession &&
     !isSpotifyPremium(spotifySession)
   ) {
-    return redirect(
-      "/spotify-error?error=not_premium&message=Tu%20cuenta%20debe%20ser%20Premium%20para%20usar%20TheraSound"
-    );
+    return spotifyErrorResponse("not_premium", request.url);
   }
 
   // 5. Preferencias no configuradas

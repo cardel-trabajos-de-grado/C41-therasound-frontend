@@ -25,7 +25,7 @@ interface PlaylistTableProps {
 export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
   const { isPlaying, currentSong } = usePlayer();
   const { playSong } = usePlayerControls();
-  const { toggleLikedSong, likedSongs } = usePreferences();
+  const { likes, togglePreference } = usePreferences();
   return (
     <StyledTable>
       <TableHeader>
@@ -98,12 +98,12 @@ export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
             <TableCell>
               <button
                 type="button"
-                onClick={() => toggleLikedSong(song.id)}
+                onClick={() => togglePreference("songs", "likes", song.id)}
                 className="relative z-10 cursor-pointer text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <HeartIcon
                   className={clsx({
-                    "fill-primary stroke-primary": likedSongs.some(
+                    "fill-primary stroke-primary": likes.songs.some(
                       (s) => s.id === song.id
                     ),
                   })}
