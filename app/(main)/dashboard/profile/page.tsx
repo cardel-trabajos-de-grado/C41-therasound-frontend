@@ -6,11 +6,11 @@ import {
   LockIcon,
   LogOutIcon,
   SettingsIcon,
-  Trash2Icon,
   UserIcon,
 } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { DeleteAccount } from "./_partials/DeleteAccount";
 
 export const metadata: Metadata = {
   title: "Perfil",
@@ -102,13 +102,7 @@ export default async function ProfilePage() {
         ))}
       </nav>
 
-      <button
-        type="button"
-        className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-transparent px-6 py-3 text-destructive/70 transition-colors hover:border-destructive hover:bg-destructive/10"
-      >
-        <Trash2Icon />
-        Eliminar Cuenta
-      </button>
+      <DeleteAccount />
     </div>
   );
 }

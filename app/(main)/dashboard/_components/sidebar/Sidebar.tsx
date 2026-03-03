@@ -44,7 +44,7 @@ export default function Sidebar() {
   return (
     <>
       <div
-        className={clsx("fixed inset-0 z-40 bg-background/60 transition-opacity", {
+        className={clsx("fixed inset-0 z-20 bg-background/60 transition-opacity", {
           "-z-1! opacity-0": !isOpen || !isMobile,
         })}
         onClick={() => isMobile && setIsOpen(false)}
@@ -52,7 +52,7 @@ export default function Sidebar() {
 
       <aside
         className={clsx(
-          "group fixed top-4 left-0 z-50 h-[calc(100dvh-2rem)] transition-transform md:sticky",
+          "group fixed top-4 left-0 z-30 h-[calc(100dvh-2rem)] transition-transform md:sticky",
           {
             "-translate-x-full": isMobile && !isOpen,
             "ml-4 translate-x-0": isMobile && isOpen,
@@ -73,7 +73,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile header */}
-      <header className="sticky top-4 z-40 -mx-1 flex w-full items-center justify-between rounded-lg bg-secondary/30 p-3 backdrop-blur-2xl md:hidden">
+      <header className="sticky top-4 z-10 -mx-1 flex w-full items-center justify-between rounded-lg bg-secondary/30 p-3 backdrop-blur-2xl md:hidden">
         <Link
           href="/"
           className="flex items-center gap-2 text-lg font-bold text-foreground"
@@ -84,7 +84,7 @@ export default function Sidebar() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="z-50 text-2xl leading-none"
+          className="z-30 text-2xl leading-none"
         >
           {!isOpen && <MenuIcon />}
           {isOpen && <XIcon />}

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/utils/cn";
 import clsx from "clsx";
 import { XIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -151,7 +152,7 @@ export function ModalFooter({
 }) {
   return (
     <div
-      className={clsx(
+      className={cn(
         "flex items-center justify-end gap-3",
         "border-t border-border bg-muted/20 p-6",
         className
