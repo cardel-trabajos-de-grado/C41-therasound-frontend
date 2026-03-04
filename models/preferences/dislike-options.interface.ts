@@ -1,5 +1,5 @@
 export interface IDislikeOptions {
   song: boolean;
-  artists: boolean;
+  artists: string[];
   genres: string[];
 }

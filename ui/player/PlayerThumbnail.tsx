@@ -1,5 +1,4 @@
-import { PlaylistType } from "@/utils/schemas/playlist";
-import { EmbeddedSongType } from "@/utils/schemas/song";
+import { Playlist, PlaylistSong } from "@/models/playlists";
 import clsx from "clsx";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -9,8 +8,8 @@ export default function PlayerThumbnail({
   currentSong,
   currentPlaylist,
 }: {
-  currentSong: EmbeddedSongType | null;
-  currentPlaylist: PlaylistType | null;
+  currentSong: PlaylistSong | null;
+  currentPlaylist: Playlist | null;
 }) {
   const [isLoading, setIsLoading] = useState(true);
 

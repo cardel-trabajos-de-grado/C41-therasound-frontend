@@ -1,5 +1,6 @@
 "use client";
 
+import { Playlist } from "@/models/playlists";
 import EmotionBadge from "@/ui/emotion/EmotionBadge";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
@@ -13,14 +14,13 @@ import {
   TableRow,
 } from "@/ui/Table";
 import { formatDuration } from "@/utils/formatters/formatDuration";
-import { PlaylistType } from "@/utils/schemas/playlist";
 import clsx from "clsx";
 import { HeartIcon, PlayIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 interface PlaylistTableProps {
-  playlist: PlaylistType;
+  playlist: Playlist;
 }
 export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
   const { isPlaying, currentSong } = usePlayer();
@@ -80,7 +80,12 @@ export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
                   >
                     {song.title}
                   </Link>
-                  <span className="text-sm text-muted-foreground">{song.artist}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {song.artists.reduce(
+                      (list, a) => `${list}${list ? ", " : ""}${a.name}`,
+                      ""
+                    )}
+                  </span>
                 </div>
               </div>
             </TableCell>

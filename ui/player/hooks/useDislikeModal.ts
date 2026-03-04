@@ -1,10 +1,10 @@
+import { PlaylistSong } from "@/models/playlists";
 import { IDislikeOptions } from "@/models/preferences";
 import { useToast } from "@/ui/feedback";
 import { usePreferences } from "@/ui/preferences";
-import { EmbeddedSongType } from "@/utils/schemas/song";
 import { useState } from "react";
 
-export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => void) {
+export function useDislikeModal(currentSong: PlaylistSong, onClose: () => void) {
   const toast = useToast();
 
   const { dislikes, togglePreference } = usePreferences();
@@ -12,12 +12,12 @@ export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => vo
   const [error, setError] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [values, setValues] = useState<IDislikeOptions>({
-    artists: false,
+    artists: [],
     genres: [],
     song: false,
   });
 
-  const isValid = values.artists || values.song || values.genres.length > 0;
+  const isValid = values.artists.length > 0 || values.song || values.genres.length > 0;
 
   const handleChange = (field: keyof IDislikeOptions, value: boolean | string[]) => {
     setValues((prev) => ({
@@ -32,6 +32,15 @@ export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => vo
         ? prev.genres.filter((g) => g !== genre)
         : [...prev.genres, genre];
       return { ...prev, genres };
+    });
+  };
+
+  const handleArtistChange = (artist: string) => {
+    setValues((prev) => {
+      const artists = prev.artists.includes(artist)
+        ? prev.artists.filter((a) => a !== artist)
+        : [...prev.artists, artist];
+      return { ...prev, artists };
     });
   };
 
@@ -54,11 +63,14 @@ export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => vo
     );
   };
 
-  const handleArtistDislike = async (artist: string) => {
-    if (dislikes.artists.includes(artist)) {
-      return;
-    }
-    await togglePreference("artists", "dislikes", artist);
+  const handleArtistDislike = async (artists: string[]) => {
+    const newArtists = artists.filter((artist) => !dislikes.artists.includes(artist));
+
+    if (newArtists.length === 0) return;
+
+    await Promise.all(
+      newArtists.map((artist) => togglePreference("artists", "dislikes", artist))
+    );
   };
 
   const onSubmit = async () => {
@@ -74,7 +86,7 @@ export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => vo
       }
 
       if (values.artists) {
-        promises.push(handleArtistDislike(currentSong.artist));
+        promises.push(handleArtistDislike(currentSong.artists.map((a) => a.name)));
       }
       console.log("Processing dislike preferences...", values);
 
@@ -97,6 +109,7 @@ export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => vo
     setShowModal,
     handleChange,
     handleGenreChange,
+    handleArtistChange,
     onSubmit,
   };
 }

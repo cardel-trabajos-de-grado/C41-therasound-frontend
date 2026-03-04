@@ -1,5 +1,6 @@
 import { env } from "@/lib/env";
 import { getUserToken } from "@/lib/session";
+import { Playlist } from "@/models/playlists";
 import { notFound, unauthorized } from "next/navigation";
 import PlaylistHeader from "./_components/PlaylistHeader";
 import { PlaylistTable } from "./_components/PlaylistTable";
@@ -8,7 +9,7 @@ interface IPlaylistViewProps {
   params: Promise<{ id: string }>;
 }
 
-async function getPlaylist(id: string) {
+async function getPlaylist(id: string): Promise<Playlist> {
   const baseUrl = env.NEXT_PUBLIC_API_URL;
   const token = await getUserToken();
 
@@ -23,11 +24,10 @@ async function getPlaylist(id: string) {
     },
   });
 
-  if (res.status === 404) {
-    notFound();
-  }
-
   if (!res.ok) {
+    if (res.status === 404 || res.status === 400) {
+      notFound();
+    }
     throw new Error("Failed to fetch playlist: " + res.statusText);
   }
 

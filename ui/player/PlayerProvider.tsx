@@ -1,15 +1,14 @@
 "use client";
 
+import { Playlist, PlaylistSong } from "@/models/playlists";
 import { useProgress, useSpotifySDK } from "@/ui/player/hooks";
-import { PlaylistType } from "@/utils/schemas/playlist";
-import { EmbeddedSongType } from "@/utils/schemas/song";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export interface PlayerContextType {
   loading: boolean;
   spotifyToken: string | null;
-  currentPlaylist: PlaylistType | null;
-  currentSong: EmbeddedSongType | null;
+  currentPlaylist: Playlist | null;
+  currentSong: PlaylistSong | null;
   player: Spotify.Player | null;
   isReady: boolean;
   deviceId: string | null;
@@ -17,7 +16,7 @@ export interface PlayerContextType {
   position: number;
   playMode: "context" | "off";
   setPlayMode: React.Dispatch<React.SetStateAction<PlayerContextType["playMode"]>>;
-  setCurrentPlaylist: React.Dispatch<React.SetStateAction<PlaylistType | null>>;
+  setCurrentPlaylist: React.Dispatch<React.SetStateAction<Playlist | null>>;
 }
 
 const PlayerContext = createContext<PlayerContextType | undefined>(undefined);
@@ -25,8 +24,8 @@ const PlayerContext = createContext<PlayerContextType | undefined>(undefined);
 export default function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [spotifyToken, setSpotifyToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [currentPlaylist, setCurrentPlaylist] = useState<PlaylistType | null>(null);
-  const [currentSong, setPlayingSong] = useState<EmbeddedSongType | null>(null);
+  const [currentPlaylist, setCurrentPlaylist] = useState<Playlist | null>(null);
+  const [currentSong, setPlayingSong] = useState<PlaylistSong | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playMode, setPlayMode] = useState<PlayerContextType["playMode"]>("off");
   const [positionMs, setPositionMs] = useState(0);

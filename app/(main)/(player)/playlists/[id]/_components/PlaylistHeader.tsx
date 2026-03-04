@@ -1,19 +1,19 @@
 "use client";
 
+import { Playlist } from "@/models/playlists";
 import EmotionIcon from "@/ui/emotion/EmotionIcon";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
 import { Action } from "@/ui/typography/Action";
 import { Heading } from "@/ui/typography/Heading";
 import { EmotionType } from "@/utils/schemas/emotion";
-import { PlaylistType } from "@/utils/schemas/playlist";
 import clsx from "clsx";
 import { PauseIcon, PlayIcon } from "lucide-react";
 import { useEffect } from "react";
 import { PlaylistDetails } from "./PlayListDetails";
 
 interface PlaylistHeaderProps {
-  playlist: PlaylistType;
+  playlist: Playlist;
 }
 
 export default function PlaylistHeader({ playlist }: PlaylistHeaderProps) {

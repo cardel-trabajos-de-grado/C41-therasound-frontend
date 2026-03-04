@@ -1,12 +1,12 @@
+import { PlaylistSong } from "@/models/playlists";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/ui/feedback";
 import { Checkbox } from "@/ui/forms/Checkbox";
 import { Heading } from "@/ui/typography";
 import { Action } from "@/ui/typography/Action";
-import { EmbeddedSongType } from "@/utils/schemas/song";
 import { useDislikeModal } from "../hooks";
 
 interface SongDislikeReasonModalProps {
-  currentSong: EmbeddedSongType;
+  currentSong: PlaylistSong;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -16,10 +16,14 @@ export function SongDislikeReasonModal({
   isOpen,
   onClose,
 }: SongDislikeReasonModalProps) {
-  const { values, isValid, handleChange, onSubmit } = useDislikeModal(
-    currentSong,
-    onClose
-  );
+  const {
+    values,
+    isValid,
+    handleChange,
+    handleArtistChange,
+    handleGenreChange,
+    onSubmit,
+  } = useDislikeModal(currentSong, onClose);
 
   return (
     <>
@@ -50,31 +54,26 @@ export function SongDislikeReasonModal({
               }
             />
 
-            <Checkbox
-              name="dislikeArtist"
-              checked={values.artists}
-              onChange={(e) => handleChange("artists", e.target.checked)}
-              label={
-                <>
-                  No me gusta el artista{" "}
-                  <strong className="underline">{currentSong.artist}</strong>
-                </>
-              }
-            />
+            {currentSong.artists.map((a, i) => (
+              <Checkbox
+                key={i}
+                name={`dislikeArtists-${i}`}
+                checked={values.artists.includes(a.name)}
+                onChange={() => handleArtistChange(a.name)}
+                label={
+                  <>
+                    No me gusta el artista <strong className="underline">{a.name}</strong>
+                  </>
+                }
+              />
+            ))}
 
             {currentSong.genres.map((g, i) => (
               <Checkbox
                 key={i}
                 name={`dislikeGenre-${i}`}
                 checked={values.genres.includes(g)}
-                onChange={(e) =>
-                  handleChange(
-                    "genres",
-                    e.target.checked
-                      ? [...values.genres, g]
-                      : values.genres.filter((genre) => genre !== g)
-                  )
-                }
+                onChange={() => handleGenreChange(g)}
                 label={
                   <>
                     No me gusta el género <strong className="underline">{g}</strong>

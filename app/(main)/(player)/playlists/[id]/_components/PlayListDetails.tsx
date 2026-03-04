@@ -1,12 +1,12 @@
+import { Playlist } from "@/models/playlists";
 import EmotionIcon from "@/ui/emotion/EmotionIcon";
 import { getEmotionLabel } from "@/utils/emotionLabel";
 import { formatPlaylistDate } from "@/utils/formatters/formatDate";
 import { formatDuration } from "@/utils/formatters/formatDuration";
-import { PlaylistType } from "@/utils/schemas/playlist";
 import { CalendarIcon, ListMusicIcon, TimerIcon } from "lucide-react";
 import { Fragment } from "react/jsx-runtime";
 
-export function PlaylistDetails({ playlist }: { playlist: PlaylistType }) {
+export function PlaylistDetails({ playlist }: { playlist: Playlist }) {
   const details = [
     {
       label: formatPlaylistDate(playlist.createdAt),
