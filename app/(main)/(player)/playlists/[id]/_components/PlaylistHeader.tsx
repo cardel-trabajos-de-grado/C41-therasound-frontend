@@ -34,7 +34,7 @@ export default function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
   return (
     <header
       className={clsx(
-        "sticky flex min-h-60 w-full flex-col space-y-2 overflow-hidden rounded-xl bg-linear-to-tr px-6 pt-3 pb-6 text-foreground",
+        "sticky flex min-h-60 w-full flex-col space-y-2 overflow-hidden rounded-xl bg-linear-to-tr p-4 text-foreground md:p-6",
         styles[playlist.targetEmotion]
       )}
     >
@@ -49,7 +49,7 @@ export default function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
 
       <Heading
         size={2}
-        className="mt-auto mb-4 max-w-full overflow-hidden text-ellipsis text-inherit"
+        className="mt-auto max-w-full overflow-hidden text-ellipsis text-inherit md:mb-4"
       >
         {playlist.title || "Playlist sin título"}
       </Heading>

@@ -5,11 +5,11 @@ import { notFound, unauthorized } from "next/navigation";
 import PlaylistHeader from "./_components/PlaylistHeader";
 import { PlaylistTable } from "./_components/PlaylistTable";
 
-interface IPlaylistViewProps {
+interface Props {
   params: Promise<{ id: string }>;
 }
 
-async function getPlaylist(id: string): Promise<Playlist> {
+async function fetchPlaylist(id: string): Promise<Playlist> {
   const baseUrl = env.NEXT_PUBLIC_API_URL;
   const token = await getUserToken();
 
@@ -34,14 +34,27 @@ async function getPlaylist(id: string): Promise<Playlist> {
   return res.json();
 }
 
-export default async function PlaylistViewPage({ params }: IPlaylistViewProps) {
-  const playlist = await getPlaylist((await params).id);
+export default async function PlaylistViewPage({ params }: Props) {
+  const { id } = await params;
+  const playlist = await fetchPlaylist(id);
   return (
     <div className="flex h-full flex-col gap-4">
       <PlaylistHeader playlist={playlist} />
-      <div className="flex-1 rounded-lg bg-secondary p-4">
+      <div className="flex-1 rounded-lg bg-secondary p-4 max-lg:rounded-b-none">
         <PlaylistTable playlist={playlist} />
       </div>
     </div>
   );
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { id } = await params;
+  const playlist = await fetchPlaylist(id);
+
+  if (!playlist) return { title: "Playlist no encontrada" };
+
+  return {
+    title: playlist.title,
+    description: `Playlist de ${playlist.initialEmotion} a ${playlist.targetEmotion}. Diseñada para reducir activación emocional y mejorar el estado de ánimo de forma gradual.`,
+  };
 }

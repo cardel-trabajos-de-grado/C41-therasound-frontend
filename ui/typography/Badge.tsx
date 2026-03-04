@@ -1,5 +1,5 @@
+import { cn } from "@/utils/cn";
 import { EmotionType } from "@/utils/schemas/emotion";
-import clsx from "clsx";
 
 type BadgeVariant = EmotionType | "primary" | "secondary" | "accent" | "muted";
 
@@ -35,7 +35,7 @@ export function Badge({
 
   return (
     <span
-      className={clsx(
+      className={cn(
         "inline-flex items-center gap-2 rounded-full font-medium",
         variantStyles[variant],
         badgeSizes[size],

@@ -26,7 +26,7 @@ export function PlaylistDetails({ playlist }: { playlist: Playlist }) {
     },
   ];
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2 text-secondary-foreground">
+    <div className="flex flex-wrap items-center gap-1.5 text-secondary-foreground md:justify-end md:gap-2">
       {details.map((detail, i) => {
         const Icon = detail.icon;
         return (

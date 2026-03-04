@@ -24,33 +24,38 @@ export default function Player() {
   }
 
   return (
-    <div className="flex h-full flex-col pt-8">
-      <span className="text-center text-sm font-semibold text-muted-foreground uppercase">
-        {currentPlaylist?.title || "Reproductor de Música"}
-      </span>
-      {currentPlaylist && (
-        <div className="mt-4 flex items-center justify-center gap-4">
-          <EmotionBadge emotion={currentPlaylist.initialEmotion} />
-          {currentPlaylist.initialEmotion !== currentPlaylist.targetEmotion && (
-            <>
-              <ArrowRightIcon className="text-sm font-medium text-foreground" />
-              <EmotionBadge emotion={currentPlaylist.targetEmotion} />
-            </>
-          )}
-        </div>
-      )}
+    <div className="flex h-full flex-col lg:pt-8">
+      <header className="space-y-4 text-center max-lg:hidden">
+        <span className="block text-center text-sm font-semibold text-muted-foreground uppercase">
+          {currentPlaylist?.title || "Reproductor de Música"}
+        </span>
 
-      <div className="my-auto space-y-4">
+        {currentPlaylist && (
+          <div className="flex items-center justify-center gap-4">
+            <EmotionBadge emotion={currentPlaylist.initialEmotion} />
+            {currentPlaylist.initialEmotion !== currentPlaylist.targetEmotion && (
+              <>
+                <ArrowRightIcon className="text-sm font-medium text-foreground" />
+                <EmotionBadge emotion={currentPlaylist.targetEmotion} />
+              </>
+            )}
+          </div>
+        )}
+      </header>
+
+      <div className="my-auto space-y-4 max-lg:hidden">
         <figure className="mx-auto flex aspect-square w-full max-w-xs items-center justify-center self-center overflow-hidden rounded-xl bg-linear-to-tr from-primary to-accent">
           <PlayerThumbnail currentSong={currentSong} currentPlaylist={currentPlaylist} />
         </figure>
 
-        <Heading level={3} size={4} className="text-center">
+        <Heading level={3} size={4} className="justify-center">
           {title}
         </Heading>
 
         {currentSong && (
-          <p className="text-center text-muted-foreground">{currentSong.artist}</p>
+          <p className="text-center text-muted-foreground">
+            {currentSong.artists.map((a) => a.name).join(", ")}
+          </p>
         )}
 
         <div className="flex justify-around gap-2">

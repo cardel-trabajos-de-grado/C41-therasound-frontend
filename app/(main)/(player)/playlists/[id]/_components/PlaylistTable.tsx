@@ -1,18 +1,11 @@
 "use client";
 
-import { Playlist } from "@/models/playlists";
+import { Playlist, PlaylistSong } from "@/models/playlists";
 import EmotionBadge from "@/ui/emotion/EmotionBadge";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
 import { usePreferences } from "@/ui/preferences";
-import {
-  StyledTable,
-  TableBody,
-  TableCell,
-  TableHeadCell,
-  TableHeader,
-  TableRow,
-} from "@/ui/Table";
+import { cn } from "@/utils/cn";
 import { formatDuration } from "@/utils/formatters/formatDuration";
 import clsx from "clsx";
 import { HeartIcon, PlayIcon } from "lucide-react";
@@ -27,98 +20,40 @@ export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
   const { playSong } = usePlayerControls();
   const { likes, togglePreference } = usePreferences();
   return (
-    <StyledTable>
-      <TableHeader>
-        <TableHeadCell>#</TableHeadCell>
-        <TableHeadCell>Título</TableHeadCell>
-        <TableHeadCell>Modo</TableHeadCell>
-        <TableHeadCell>Duración</TableHeadCell>
-        <TableHeadCell></TableHeadCell>
-        <TableHeadCell></TableHeadCell>
-      </TableHeader>
-      <TableBody>
-        {songs.map((song, index) => (
-          <TableRow
-            key={`table-row-${song.id}`}
-            className={clsx("group relative z-0 cursor-pointer", {
-              "bg-accent/10": currentSong?.id === song.id && isPlaying,
-            })}
-          >
-            <TableCell className="min-w-16">
-              {currentSong?.id === song.id && isPlaying && <PlayingIndicator />}
-              {(currentSong?.id !== song.id || !isPlaying) && (
-                <>
-                  <span className="text-muted-foreground group-hover:hidden">
-                    {index + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => playSong(song.id)}
-                    className="hidden cursor-pointer group-hover:inline after:absolute after:inset-0"
-                  >
-                    <PlayIcon className="fill-accent stroke-0 text-muted-foreground" />
-                  </button>
-                </>
-              )}
-            </TableCell>
+    <div>
+      <ListRow className="text-sm font-medium text-muted-foreground uppercase max-md:hidden">
+        <span>#</span>
+        <span>Título</span>
+        <span>Modo</span>
+        <span>Duración</span>
+      </ListRow>
 
-            <TableCell>
-              <div className="flex flex-1 items-center gap-4 self-stretch">
-                <figure>
-                  <Image
-                    src={song.imageUrl}
-                    alt={song.title}
-                    width={48}
-                    height={48}
-                    className="rounded"
-                  />
-                </figure>
-                <div className="flex flex-1 flex-col self-stretch">
-                  <Link
-                    href={`/song/${song.id}`}
-                    className="relative z-10 font-mono font-medium text-foreground hover:underline"
-                  >
-                    {song.title}
-                  </Link>
-                  <span className="text-sm text-muted-foreground">
-                    {song.artists.reduce(
-                      (list, a) => `${list}${list ? ", " : ""}${a.name}`,
-                      ""
-                    )}
-                  </span>
-                </div>
-              </div>
-            </TableCell>
+      {songs.map((song, index) => (
+        <ListRow
+          key={`table-row-${song.id}`}
+          active={currentSong?.id === song.id && isPlaying}
+          hover
+        >
+          <IndexCell
+            index={index}
+            active={currentSong?.id === song.id && isPlaying}
+            songId={song.id}
+            playSong={playSong}
+          />
 
-            <TableCell>
-              <EmotionBadge emotion={song.emotion} size="lg" showLabel={false} />
-            </TableCell>
+          <TitleCell song={song} active={currentSong?.id === song.id} />
 
-            <TableCell>
-              <span className="text-muted-foreground">
-                {formatDuration(song.durationMs)}
-              </span>
-            </TableCell>
+          <ModeCell emotion={song.emotion} />
 
-            <TableCell>
-              <button
-                type="button"
-                onClick={() => togglePreference("songs", "likes", song.id)}
-                className="relative z-10 cursor-pointer text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                <HeartIcon
-                  className={clsx({
-                    "fill-primary stroke-primary": likes.songs.some(
-                      (s) => s.id === song.id
-                    ),
-                  })}
-                />
-              </button>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </StyledTable>
+          <DurationCell durationMs={song.durationMs} />
+
+          <LikeCell
+            liked={likes.songs.some((s) => s.id === song.id)}
+            toggleLike={() => togglePreference("songs", "likes", song.id)}
+          />
+        </ListRow>
+      ))}
+    </div>
   );
 }
 
@@ -135,5 +70,126 @@ function PlayingIndicator() {
         style={{ animationDelay: "300ms" }}
       />
     </div>
+  );
+}
+
+interface ListRowProps {
+  children: React.ReactNode;
+  hover?: boolean;
+  active?: boolean;
+  className?: string;
+}
+
+function ListRow({ children, active, hover, className }: ListRowProps) {
+  return (
+    <div
+      className={cn(
+        "group relative z-0 flex gap-4 overflow-hidden md:grid",
+        "md:grid-cols-[48px_1fr_80px_80px_48px]",
+        "items-center justify-items-start px-2 py-2 lg:gap-8",
+        {
+          "bg-accent/10": active,
+          "cursor-pointer hover:bg-card": !active && hover,
+        },
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+interface IndexCellProps {
+  index: number;
+  active: boolean;
+  songId: string;
+  playSong: (songId: string) => void;
+}
+function IndexCell({ index, active, songId, playSong }: IndexCellProps) {
+  return (
+    <div className="hidden md:block lg:min-w-16">
+      {active && <PlayingIndicator />}
+      {!active && (
+        <>
+          <span className="text-muted-foreground group-hover:hidden">{index + 1}</span>
+          <button
+            type="button"
+            onClick={() => playSong(songId)}
+            className="hidden cursor-pointer group-hover:inline after:absolute after:inset-0"
+          >
+            <PlayIcon className="fill-accent stroke-0 text-muted-foreground" />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+interface TitleCellProps {
+  song: PlaylistSong;
+  active: boolean;
+}
+function TitleCell({ song, active }: TitleCellProps) {
+  return (
+    <div className="flex items-center gap-4">
+      <figure className="shrink-0">
+        <Image
+          src={song.imageUrl}
+          alt={song.title}
+          width={48}
+          height={48}
+          className="rounded"
+        />
+      </figure>
+
+      <div className="flex w-full flex-col self-stretch">
+        <Link
+          href={`/song/${song.id}`}
+          className={cn(
+            "relative z-10 font-mono font-medium text-foreground hover:underline",
+            {
+              "text-primary": active,
+            }
+          )}
+        >
+          {song.title}
+        </Link>
+        <span className="text-sm text-muted-foreground">
+          {song.artists.reduce((list, a) => `${list}${list ? ", " : ""}${a.name}`, "")}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function ModeCell({ emotion }: { emotion: PlaylistSong["emotion"] }) {
+  return (
+    <div className="flex items-center gap-2">
+      <EmotionBadge emotion={emotion} size="lg" showLabel={false} />
+    </div>
+  );
+}
+
+function DurationCell({ durationMs }: { durationMs: number }) {
+  return (
+    <span className="hidden text-muted-foreground md:block">
+      {formatDuration(durationMs)}
+    </span>
+  );
+}
+
+function LikeCell({ liked, toggleLike }: { liked: boolean; toggleLike: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => toggleLike()}
+      className="relative z-10 hidden cursor-pointer text-muted-foreground hover:bg-muted hover:text-foreground md:block"
+    >
+      <HeartIcon
+        className={clsx({
+          "fill-primary stroke-primary": liked,
+        })}
+      />
+    </button>
   );
 }
