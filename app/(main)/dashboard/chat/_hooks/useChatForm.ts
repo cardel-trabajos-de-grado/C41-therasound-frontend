@@ -93,7 +93,7 @@ export function useChatForm({ user }: IUseChatFormProps) {
   const handleGeneratePlaylist = async () => {
     setIsGeneratingPlaylist(true);
     try {
-      const response = await fetch("/api/playlist", {
+      const response = await fetch("/api/playlists", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
