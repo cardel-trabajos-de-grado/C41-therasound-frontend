@@ -11,7 +11,7 @@ export default async function DashboardLayout({
   const { preferences } = await getUserSession();
   return (
     <UserPreferencesProvider preferences={preferences}>
-      <div className="flex p-4 max-md:flex-wrap md:gap-6 lg:gap-8">
+      <div className="flex gap-4 p-4 max-md:flex-wrap md:gap-6 lg:gap-8">
         <BackgroundShapes />
 
         <Sidebar />
