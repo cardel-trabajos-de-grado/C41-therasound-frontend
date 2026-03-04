@@ -8,7 +8,7 @@ import PlayerControls from "./PlayerControls";
 import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
 
-export default function Player() {
+export function Player() {
   const { loading, currentSong, currentPlaylist, isReady } = usePlayer();
 
   const title = currentSong ? currentSong.title : "Reproductor de música";

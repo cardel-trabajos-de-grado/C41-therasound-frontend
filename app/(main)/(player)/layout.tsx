@@ -1,4 +1,4 @@
-import Player from "@/ui/player/Player";
+import { Player } from "@/ui/player/Player";
 import PlayerProvider from "@/ui/player/PlayerProvider";
 
 export default function PlayerLayout({ children }: { children: React.ReactNode }) {
