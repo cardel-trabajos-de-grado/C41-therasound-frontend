@@ -1,7 +1,7 @@
 "use client";
 
 import { Heading } from "@/ui/typography/Heading";
-import { ArrowRightIcon, Loader2Icon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import EmotionBadge from "../emotion/EmotionBadge";
 import { Badge } from "../typography/Badge";
 import PlayerControls from "./PlayerControls";
@@ -14,13 +14,7 @@ export function Player() {
   const title = currentSong ? currentSong.title : "Reproductor de música";
 
   if (loading || !isReady) {
-    return (
-      <div className="flex h-full items-center justify-center rounded-lg bg-linear-to-b from-accent/30 to-primary/10 p-4">
-        <span className="animate-spin text-5xl text-muted-foreground">
-          <Loader2Icon className="animate-pulse text-muted-foreground" />
-        </span>
-      </div>
-    );
+    return <PlayerSkeleton />;
   }
 
   return (
@@ -69,6 +63,56 @@ export function Player() {
       </div>
 
       <PlayerControls />
+    </div>
+  );
+}
+
+export function PlayerSkeleton() {
+  return (
+    <div className="flex h-full flex-col lg:pt-8">
+      <header className="space-y-4 text-center max-lg:hidden">
+        <div className="mx-auto h-2 max-w-25 animate-pulse rounded-full bg-muted-foreground/10"></div>
+
+        <div className="flex items-center justify-center gap-4">
+          <span className="h-2 w-6 animate-pulse rounded-full bg-muted-foreground/10"></span>
+          <ArrowRightIcon className="text-sm font-medium text-foreground" />
+          <span className="h-2 w-6 animate-pulse rounded-full bg-muted-foreground/10"></span>
+        </div>
+      </header>
+
+      <div className="my-auto space-y-4 max-lg:hidden">
+        <figure className="mx-auto flex aspect-square w-full max-w-xs animate-pulse self-center rounded-xl bg-foreground/10"></figure>
+
+        <div className="mx-auto h-6 w-full max-w-96 animate-pulse rounded-full bg-muted-foreground/10"></div>
+
+        <div className="mx-auto h-4 w-full max-w-72 animate-pulse rounded-full bg-muted-foreground/10"></div>
+      </div>
+
+      <div className="flex flex-col gap-2 rounded-b-lg bg-accent/40 p-8">
+        <div className="flex items-center gap-4">
+          <div className="h-2 w-3 animate-pulse rounded-full bg-foreground/10"></div>
+
+          <div className="h-1 w-full animate-pulse rounded-full bg-foreground/10"></div>
+
+          <div className="h-2 w-3 animate-pulse rounded-full bg-foreground/10"></div>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="flex gap-4">
+            <div className="h-4 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+            <div className="h-4 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+          </div>
+          <div className="flex items-center justify-center gap-4">
+            <div className="h-4 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+            <div className="h-12 w-12 animate-pulse rounded-full bg-foreground/10"></div>
+            <div className="h-4 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+          </div>
+          <div className="flex gap-4">
+            <div className="h-4 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+            <div className="h-4 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

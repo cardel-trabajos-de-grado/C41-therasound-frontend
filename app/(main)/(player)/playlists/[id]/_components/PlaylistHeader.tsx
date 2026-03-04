@@ -16,7 +16,7 @@ interface PlaylistHeaderProps {
   playlist: Playlist;
 }
 
-export default function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
+export function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
   const { isPlaying, setCurrentPlaylist } = usePlayer();
   const { togglePlay } = usePlayerControls();
 
@@ -73,6 +73,17 @@ export default function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
           </>
         )}
       </Action>
+    </header>
+  );
+}
+
+export function PlaylistHeaderSkeleton() {
+  return (
+    <header className="sticky flex min-h-60 w-full flex-col space-y-2 overflow-hidden rounded-xl bg-muted p-4 text-foreground md:p-6">
+      <div className="h-4 w-1/3 animate-pulse rounded bg-muted-foreground/10"></div>
+      <div className="mt-auto h-10 w-full animate-pulse rounded bg-muted-foreground/10"></div>
+      <div className="h-4 w-2/3 animate-pulse rounded bg-muted-foreground/10"></div>
+      <div className="h-8 w-50 animate-pulse rounded bg-muted-foreground/10"></div>
     </header>
   );
 }

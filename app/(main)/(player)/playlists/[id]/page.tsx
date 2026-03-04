@@ -2,7 +2,7 @@ import { env } from "@/lib/env";
 import { getUserToken } from "@/lib/session";
 import { Playlist } from "@/models/playlists";
 import { notFound, unauthorized } from "next/navigation";
-import PlaylistHeader from "./_components/PlaylistHeader";
+import { PlaylistHeader } from "./_components/PlaylistHeader";
 import { PlaylistTable } from "./_components/PlaylistTable";
 
 interface Props {
@@ -36,7 +36,9 @@ async function fetchPlaylist(id: string): Promise<Playlist> {
 
 export default async function PlaylistViewPage({ params }: Props) {
   const { id } = await params;
+
   const playlist = await fetchPlaylist(id);
+
   return (
     <div className="flex h-full flex-col gap-4">
       <PlaylistHeader playlist={playlist} />

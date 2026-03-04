@@ -193,3 +193,31 @@ function LikeCell({ liked, toggleLike }: { liked: boolean; toggleLike: () => voi
     </button>
   );
 }
+
+export function PlaylistTableSkeleton() {
+  return (
+    <div className="h-full w-full">
+      <ListRow className="text-sm font-medium text-muted-foreground uppercase max-md:hidden">
+        <div className="h-2 w-4 animate-pulse rounded-full bg-foreground/10"></div>
+        <div className="h-2 w-full animate-pulse rounded-full bg-foreground/10"></div>
+        <div className="h-2 w-3 animate-pulse rounded-full bg-foreground/10"></div>
+        <div className="h-2 w-2 animate-pulse rounded-full bg-foreground/10"></div>
+      </ListRow>
+
+      {[...Array(5)].map((_, index) => (
+        <ListRow key={`table-row-skeleton-${index}`} hover>
+          <div className="h-4 w-4 animate-pulse rounded bg-muted-foreground/10" />
+
+          <div className="flex items-center gap-4">
+            <div className="h-12 w-12 animate-pulse rounded bg-muted-foreground/10" />
+            <div className="h-12 w-50 animate-pulse rounded bg-muted-foreground/10" />
+          </div>
+
+          <div className="h-4 w-16 animate-pulse rounded bg-muted-foreground/10" />
+
+          <div className="h-4 w-12 animate-pulse rounded bg-muted-foreground/10" />
+        </ListRow>
+      ))}
+    </div>
+  );
+}
