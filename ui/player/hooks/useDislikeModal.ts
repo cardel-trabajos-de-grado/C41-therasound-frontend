@@ -7,14 +7,7 @@ import { useState } from "react";
 export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => void) {
   const toast = useToast();
 
-  const {
-    dislikedSongs,
-    dislikedArtists,
-    dislikedGenres,
-    toggleDislikedSong,
-    updateDislikedGenres,
-    updateDislikedArtists,
-  } = usePreferences();
+  const { dislikes, togglePreference } = usePreferences();
 
   const [error, setError] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -43,25 +36,29 @@ export function useDislikeModal(currentSong: EmbeddedSongType, onClose: () => vo
   };
 
   const handleDislikedSong = async (): Promise<void> => {
-    if (dislikedSongs.some((s) => s.id === currentSong.id)) {
+    if (dislikes.songs.some((s) => s.id === currentSong.id)) {
       return;
     }
-    await toggleDislikedSong(currentSong.id);
+
+    await togglePreference("songs", "dislikes", currentSong.id);
   };
 
   const handleGenreDislike = async (genres: string[]) => {
-    const newGenres = genres.filter((genre) => !dislikedGenres.includes(genre));
+    const newGenres = genres.filter((genre) => !dislikes.genres.includes(genre));
     if (newGenres.length === 0) {
       return;
     }
-    await updateDislikedGenres([...dislikedGenres, ...newGenres]);
+
+    await Promise.all(
+      newGenres.map((genre) => togglePreference("genres", "dislikes", genre))
+    );
   };
 
   const handleArtistDislike = async (artist: string) => {
-    if (dislikedArtists.includes(artist)) {
+    if (dislikes.artists.includes(artist)) {
       return;
     }
-    await updateDislikedArtists([...dislikedArtists, artist]);
+    await togglePreference("artists", "dislikes", artist);
   };
 
   const onSubmit = async () => {

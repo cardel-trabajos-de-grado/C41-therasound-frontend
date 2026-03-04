@@ -10,6 +10,7 @@ import {
   Volume2Icon,
 } from "lucide-react";
 import { useState } from "react";
+import { useToast } from "../feedback";
 import { usePreferences } from "../preferences";
 import { SongDislikeReasonModal } from "./components/DislikeModal";
 import { usePlayerControls } from "./hooks";
@@ -17,13 +18,32 @@ import PlayerButton from "./PlayerButton";
 import { usePlayer } from "./PlayerProvider";
 
 export default function PlayerControls() {
+  const toast = useToast();
+
   const { currentSong, currentPlaylist, isPlaying, position, playMode } = usePlayer();
   const { canPlayNext, canPlayPrevious, togglePlay, toggleLoop, playNext, playPrevious } =
     usePlayerControls();
 
-  const { likedSongs, dislikedSongs, toggleLikedSong } = usePreferences();
+  const { likes, dislikes, togglePreference } = usePreferences();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const toggleLikedSong = async (songId: string) => {
+    try {
+      await togglePreference("songs", "likes", songId);
+
+      toast.success(
+        likes.songs.some((song) => song.id === songId)
+          ? "Canción eliminada de tus favoritos."
+          : "Canción añadida a tus favoritos."
+      );
+    } catch (error) {
+      console.error("Error updating like status:", error);
+      toast.error(
+        "Error al actualizar el estado de me gusta. Por favor, inténtalo de nuevo."
+      );
+    }
+  };
 
   return (
     <>
@@ -45,13 +65,13 @@ export default function PlayerControls() {
             <PlayerButton
               Icon={HeartIcon}
               disabled={!currentSong}
-              active={likedSongs.some((song) => song.id === currentSong?.id)}
+              active={likes.songs.some((song) => song.id === currentSong?.id)}
               onClick={() => currentSong && toggleLikedSong(currentSong.id)}
             />
             <PlayerButton
               Icon={HeartMinusIcon}
               disabled={!currentSong}
-              active={dislikedSongs.some((song) => song.id === currentSong?.id)}
+              active={dislikes.songs.some((song) => song.id === currentSong?.id)}
               onClick={() => currentSong && setIsModalOpen(true)}
             />
           </div>
