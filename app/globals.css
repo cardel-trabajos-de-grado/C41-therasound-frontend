@@ -54,7 +54,7 @@
   }
 
   .lucide {
-    display: inline-block !important;
+    display: inline-block;
     width: 1em;
     height: 1em;
     @apply text-inherit;

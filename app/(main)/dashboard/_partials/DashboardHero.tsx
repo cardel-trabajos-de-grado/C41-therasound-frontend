@@ -1,4 +1,4 @@
-import { IUser } from "@/models/responses/auth-response.interface";
+import { IUser } from "@/models/users/entities";
 import { Action, Heading } from "@/ui/typography";
 import { BotIcon, TriangleIcon } from "lucide-react";
 
@@ -11,8 +11,8 @@ export default function DashboardHero({ user }: DashboardHeroProps) {
       <BotIcon className="mb-0 h-auto w-52 text-foreground max-lg:hidden" />
 
       <div className="relative w-full rounded-xl bg-secondary p-4 shadow-2xl shadow-primary-foreground/50 md:p-6 lg:w-fit lg:p-8">
-        <Heading level={2} className="mb-2 text-foreground">
-          <BotIcon className="inline text-xl text-foreground lg:hidden" /> Hola{" "}
+        <Heading level={2} className="mb-2 block text-foreground">
+          <BotIcon className="inline text-xl text-foreground lg:hidden!" /> Hola{" "}
           <span className="bg-linear-to-r from-primary via-accent to-primary bg-clip-text text-transparent capitalize">
             {user.name.split(" ")[0]}
           </span>
