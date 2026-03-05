@@ -5,6 +5,7 @@ export interface IPlaylistSummary {
   title: string;
   initialEmotion: Emotion;
   targetEmotion: Emotion;
+  durationMs: number;
   songCount: number;
   createdAt: string;
 }

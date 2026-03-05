@@ -1,4 +1,4 @@
-import { IPlaylistSummary } from "@/models/playlists/entities";
+import { IPlaylistSummary } from "@/models/playlists";
 import { formatPlaylistDate } from "@/utils/formatters/formatDate";
 import clsx from "clsx";
 import { ArrowRightIcon, ListMusicIcon, PlayIcon } from "lucide-react";

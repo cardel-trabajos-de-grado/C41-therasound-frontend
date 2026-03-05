@@ -37,7 +37,7 @@ export default function Sidebar() {
   const routes = [
     { name: "Dashboard", href: "/dashboard", Icon: LayoutDashboard },
     { name: "TheraBot", href: "/dashboard/chat", Icon: Bot },
-    { name: "Playlists", href: "/dashboard/playlists", Icon: ListMusic },
+    { name: "Playlists", href: "/dashboard/my-playlists", Icon: ListMusic },
     { name: "Perfil", href: "/dashboard/profile", Icon: User },
   ];
 

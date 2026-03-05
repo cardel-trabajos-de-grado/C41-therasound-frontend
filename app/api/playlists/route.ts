@@ -2,6 +2,38 @@ import { env } from "@/lib/env";
 import { getUserToken, invalidateUserCache } from "@/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 
+export async function GET(request: NextRequest) {
+  const token = await getUserToken();
+  console.log("User token:", request.cookies.get("token")?.value);
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const playlists = await fetch(`${env.NEXT_PUBLIC_API_URL}/playlists`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    console.log("Playlists API Response:", playlists);
+
+    if (playlists.ok) {
+      const playlistsData = await playlists.json();
+      return NextResponse.json(playlistsData);
+    }
+
+    console.error("Error fetching playlists:", playlists.statusText);
+    return NextResponse.json(
+      { error: "Failed to fetch playlists" },
+      { status: playlists.status }
+    );
+  } catch (error) {
+    console.error("Error fetching playlists:", error);
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+  }
+}
+
 export async function POST(request: NextRequest) {
   const token = await getUserToken();
 

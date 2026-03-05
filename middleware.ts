@@ -9,9 +9,10 @@ import { ISpotifySession } from "./models/spotify/spotify-session.interface";
 
 const PUBLIC_ROUTES = ["/"];
 const AUTH_ROUTES = ["/login", "/register"];
-const PREMIUM_REQUIRED_ROUTES = ["/playlists", "/songs", "/dashboard/chat"];
+const PREMIUM_REQUIRED_ROUTES = ["/songs", "/dashboard/chat"];
 const ONBOARDING_ROUTE = "/on-boarding";
 const SPOTIFY_ERROR_ROUTE = "/spotify-error";
+
 // --- Helpers de ruta ---
 const isPublicRoute = (path: string) => PUBLIC_ROUTES.some((r) => path === r);
 const isAuthRoute = (path: string) => AUTH_ROUTES.includes(path);
