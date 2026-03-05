@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, ReactNode, useContext, useState } from "react";
 import { createPortal } from "react-dom";
 import { Toast, ToastType } from "./Toast";
 
@@ -22,12 +22,7 @@ interface ToastContextType {
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [isClient, setIsClient] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const showToast = (type: ToastType, message: string, duration = 5000) => {
     const id = Math.random().toString(36).substring(2, 9);
@@ -49,23 +44,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={contextValue}>
       {children}
-      {isClient &&
-        createPortal(
-          <div className="pointer-events-none fixed top-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2">
-            {toasts.map((toast) => (
-              <div key={toast.id} className="pointer-events-auto">
-                <Toast
-                  id={toast.id}
-                  type={toast.type}
-                  message={toast.message}
-                  duration={toast.duration}
-                  onClose={removeToast}
-                />
-              </div>
-            ))}
-          </div>,
-          document.body
-        )}
+      {createPortal(
+        <div className="pointer-events-none fixed right-1/2 bottom-4 z-50 flex w-full max-w-sm translate-x-1/2 flex-col gap-2">
+          {toasts.map((toast) => (
+            <div key={toast.id} className="pointer-events-auto">
+              <Toast
+                id={toast.id}
+                type={toast.type}
+                message={toast.message}
+                duration={toast.duration}
+                onClose={removeToast}
+              />
+            </div>
+          ))}
+        </div>,
+        document.body
+      )}
     </ToastContext.Provider>
   );
 }
