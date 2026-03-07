@@ -42,7 +42,7 @@ export function Player() {
           <PlayerThumbnail currentSong={currentSong} currentPlaylist={currentPlaylist} />
         </figure>
 
-        <Heading level={3} size={4} className="justify-center">
+        <Heading level={3} size={4} className="text-center">
           {title}
         </Heading>
 
@@ -52,7 +52,7 @@ export function Player() {
           </p>
         )}
 
-        <div className="flex justify-around gap-2">
+        <div className="flex justify-center gap-2">
           {currentSong &&
             currentSong.genres.map((genre) => (
               <Badge key={genre} variant="muted">
