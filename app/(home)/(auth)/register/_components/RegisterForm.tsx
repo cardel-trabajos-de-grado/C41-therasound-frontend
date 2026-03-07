@@ -47,7 +47,7 @@ export default function RegisterForm() {
 
   return (
     <>
-      <form className="min-w-sm space-y-4" onSubmit={handleSubmit(onSubmit)}>
+      <form className="space-y-4 md:min-w-sm" onSubmit={handleSubmit(onSubmit)}>
         <Input
           label="Nombre Completo"
           type="text"

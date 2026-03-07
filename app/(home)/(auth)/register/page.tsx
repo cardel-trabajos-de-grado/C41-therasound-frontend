@@ -1,4 +1,5 @@
 import { Heading } from "@/ui/typography/Heading";
+import { Metadata } from "next";
 import RegisterForm from "./_components/RegisterForm";
 
 export default function RegisterPage() {
@@ -15,3 +16,8 @@ export default function RegisterPage() {
     </section>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Registrarse",
+  description: "Página de registro de TheraSound",
+};
