@@ -1,3 +1,4 @@
+import Background from "@/ui/Background";
 import { ToastProvider } from "@/ui/feedback";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="es">
       <body className="bg-background">
         <ToastProvider>{children}</ToastProvider>
+        <Background />
       </body>
     </html>
   );
