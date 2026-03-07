@@ -2,7 +2,7 @@ import { Action } from "@/ui/typography/Action";
 
 export default function HomePage() {
   return (
-    <section className="w-full space-y-6 lg:max-w-2xl">
+    <section className="w-full space-y-6 max-lg:text-center lg:max-w-2xl">
       <h1 className="font-mono text-4xl font-bold text-foreground drop-shadow-lg sm:text-5xl lg:text-6xl xl:text-7xl">
         Donde la{" "}
         <span className="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">
@@ -23,7 +23,7 @@ export default function HomePage() {
         , en cada momento.
       </p>
 
-      <div className="mt-4 flex gap-4">
+      <div className="mt-4 flex gap-4 max-lg:justify-center">
         <Action as="link" href="/login">
           Iniciar Sesión
         </Action>
