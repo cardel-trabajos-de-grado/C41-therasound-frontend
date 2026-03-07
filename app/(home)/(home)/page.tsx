@@ -34,3 +34,8 @@ export default function HomePage() {
     </section>
   );
 }
+
+export const metadata = {
+  title: "Inicio",
+  description: "Página de inicio de TheraSound",
+};
