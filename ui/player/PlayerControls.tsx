@@ -49,7 +49,7 @@ export default function PlayerControls() {
     <>
       <div className="flex flex-col gap-2 rounded-b-lg bg-accent/40 p-8">
         <div className="flex items-center gap-4">
-          <span>{formatDuration(position || 0)}</span>
+          <span>{formatDuration(position || 0, false)}</span>
           <div className="h-1 w-full rounded-full bg-muted-foreground">
             <div
               className="h-1 rounded-full bg-primary"
@@ -58,7 +58,7 @@ export default function PlayerControls() {
               }}
             ></div>
           </div>
-          <span>{formatDuration(currentSong?.durationMs || 0)}</span>
+          <span>{formatDuration(currentSong?.durationMs || 0, false)}</span>
         </div>
         <div className="flex items-center justify-between">
           <div className="flex gap-4">
