@@ -1,49 +1,17 @@
 "use client";
 
-import { IRegisterReq } from "@/models/auth/requests/register-req.interface";
-import { Input } from "@/ui/forms";
+import { DateFieldset, Input } from "@/ui/forms";
 import FormFeedback from "@/ui/forms/FormFeedback";
 import { Action } from "@/ui/typography/Action";
-import { registerReqSchema } from "@/utils/schemas/auth";
-import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller } from "react-hook-form";
+import { useRegister } from "./_hooks/useRegister";
 
 export default function RegisterForm() {
-  const router = useRouter();
-  const [apiError, setApiError] = useState<string | null>(null);
-  const { register, handleSubmit, formState } = useForm<IRegisterReq>({
-    resolver: zodResolver(registerReqSchema),
-    mode: "onBlur",
-  });
+  const { formState, apiError, control, register, handleSubmit, onSubmit } =
+    useRegister();
 
   const { errors, isValid, isSubmitting, isSubmitted } = formState;
-
-  const onSubmit = async (data: IRegisterReq) => {
-    try {
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Error en el servidor");
-      }
-
-      setTimeout(() => router.push("/api/spotify/auth"), 1000);
-    } catch (error: unknown) {
-      console.error("Registration error:", error);
-      const message =
-        error instanceof Error ? error.message : "Error desconocido al registrarse.";
-      setApiError(message);
-    }
-  };
 
   return (
     <>
@@ -68,13 +36,17 @@ export default function RegisterForm() {
           error={errors.email}
         />
 
-        <Input
-          label="Fecha de Nacimiento"
-          type="date"
-          required
-          fullWidth
-          {...register("bornAt")}
-          error={errors.bornAt}
+        <Controller
+          name="bornAt"
+          control={control}
+          render={({ field, fieldState }) => (
+            <DateFieldset
+              label="Fecha de Nacimiento"
+              value={field.value}
+              onChange={field.onChange}
+              error={fieldState.error}
+            />
+          )}
         />
 
         <Input
@@ -86,6 +58,7 @@ export default function RegisterForm() {
           {...register("password")}
           error={errors.password}
         />
+
         <FormFeedback
           successMessage="Registro exitoso, redirigiendo al dashboard..."
           errorMessage={apiError}
