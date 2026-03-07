@@ -1,17 +1,30 @@
-import { EmbeddedGenre } from "@/models/genres/genre.interface";
+"use client";
+
+import { useToast } from "@/ui/feedback";
+import { PreferenceItem, usePreferences } from "@/ui/preferences";
 import { Heading } from "@/ui/typography";
-import { Badge } from "@/ui/typography/Badge";
 import { EditIcon, UserStarIcon } from "lucide-react";
 import Link from "next/link";
-import ArtistEdit from "../_components/ArtistEdit";
 
-interface DashboardArtistsProps {
-  artists: EmbeddedGenre[];
-}
-export function DashboardArtists({ artists }: DashboardArtistsProps) {
+export function DashboardArtists() {
+  const toast = useToast();
+  const {
+    likes: { artists },
+    togglePreference,
+  } = usePreferences();
+
+  const handleRemove = async (artist: string) => {
+    try {
+      await togglePreference("artists", "likes", artist);
+    } catch (error) {
+      console.error(error);
+      toast.error("Error al eliminar el artista favorito");
+    }
+  };
+
   return (
     <section className="space-y-4">
-      <Heading level={3} className="text-foreground">
+      <Heading level={4} className="text-foreground">
         <UserStarIcon /> Tus Artistas Favoritos
       </Heading>
 
@@ -23,17 +36,24 @@ export function DashboardArtists({ artists }: DashboardArtistsProps) {
       )}
 
       {artists.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {artists.slice(0, 10).map((artist, index) => (
-            <ArtistEdit key={index} artist={artist} />
+        <div className="flex min-h-32 flex-col gap-3">
+          {artists.slice(0, 5).map((artist, index) => (
+            <PreferenceItem
+              key={`dashboard-artist-${index}`}
+              item={artist}
+              type="likes"
+              variant="artists"
+              onRemove={() => handleRemove(artist)}
+            />
           ))}
 
-          {artists.length > 10 && (
-            <Link href="/dashboard/preferences">
-              <Badge variant="muted" size="lg">
-                <EditIcon />
-                Ver todos
-              </Badge>
+          {artists.length > 3 && (
+            <Link
+              href="/dashboard/profile/content-preferences"
+              className="ml-auto flex w-fit items-center gap-1 text-sm text-primary hover:underline"
+            >
+              <EditIcon />
+              Ver todos
             </Link>
           )}
         </div>

@@ -25,10 +25,10 @@ export default async function DashboardPage() {
         </main>
       </div>
 
-      <aside className="space-y-8 rounded-lg bg-secondary/70 p-4 md:p-6 lg:w-3/10 lg:shrink-0">
-        <DashboardGenres genres={preferences.likes.genres} />
+      <aside className="max-w-sm space-y-8 rounded-lg border border-border p-4 md:p-6 lg:w-3/10 lg:shrink-0">
+        <DashboardGenres />
 
-        <DashboardArtists artists={preferences.likes.artists} />
+        <DashboardArtists />
       </aside>
     </div>
   );

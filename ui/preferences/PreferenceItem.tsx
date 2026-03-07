@@ -1,3 +1,5 @@
+"use client";
+
 import { ISong } from "@/models/songs/song.interface";
 import { ContentType, PreferenceType } from "@/models/users/entities";
 import { useState } from "react";

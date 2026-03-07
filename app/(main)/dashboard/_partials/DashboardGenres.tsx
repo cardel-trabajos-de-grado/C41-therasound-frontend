@@ -1,17 +1,30 @@
-import { EmbeddedGenre } from "@/models/genres/genre.interface";
+"use client";
+
+import { useToast } from "@/ui/feedback";
+import { PreferenceItem, usePreferences } from "@/ui/preferences";
 import { Heading } from "@/ui/typography";
-import { Badge } from "@/ui/typography/Badge";
 import { EditIcon, LibraryIcon } from "lucide-react";
 import Link from "next/link";
-import GenreEdit from "../_components/GenreEdit";
 
-interface DashboardGenresProps {
-  genres: EmbeddedGenre[];
-}
-export function DashboardGenres({ genres }: DashboardGenresProps) {
+export function DashboardGenres() {
+  const toast = useToast();
+  const {
+    togglePreference,
+    likes: { genres },
+  } = usePreferences();
+
+  const handleRemove = async (genre: string) => {
+    try {
+      await togglePreference("genres", "likes", genre);
+    } catch (error) {
+      console.error(error);
+      toast.error("Error al eliminar el género favorito");
+    }
+  };
+
   return (
     <section className="space-y-4">
-      <Heading level={3} className="text-foreground">
+      <Heading level={4} className="text-foreground">
         <LibraryIcon /> Tus Géneros Favoritos
       </Heading>
 
@@ -23,17 +36,24 @@ export function DashboardGenres({ genres }: DashboardGenresProps) {
       )}
 
       {genres.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {genres.slice(0, 10).map((genre, index) => (
-            <GenreEdit key={index} genre={genre} />
+        <div className="flex min-h-32 flex-col gap-3">
+          {genres.slice(0, 5).map((genre, index) => (
+            <PreferenceItem
+              key={`dashboard-genre-${index}`}
+              item={genre}
+              type="likes"
+              variant="genres"
+              onRemove={() => handleRemove(genre)}
+            />
           ))}
 
-          {genres.length > 10 && (
-            <Link href="/dashboard/preferences">
-              <Badge variant="muted" size="lg">
-                <EditIcon />
-                Ver todos
-              </Badge>
+          {genres.length > 3 && (
+            <Link
+              href="/dashboard/profile/content-preferences"
+              className="ml-auto flex w-fit items-center gap-1 text-sm text-primary hover:underline"
+            >
+              <EditIcon />
+              Ver todos
             </Link>
           )}
         </div>
