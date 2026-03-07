@@ -11,9 +11,10 @@ export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsPro
   return (
     <section className="space-y-4 md:space-y-6">
       <header className="flex flex-wrap items-center">
-        <Heading level={3} className="text-foreground">
-          <ListMusicIcon /> Tus playlists
+        <Heading level={3} className="text-foreground" icon={ListMusicIcon}>
+          Tus playlists
         </Heading>
+
         {playlists.length > 0 && (
           <Action
             href="/dashboard/my-playlists"

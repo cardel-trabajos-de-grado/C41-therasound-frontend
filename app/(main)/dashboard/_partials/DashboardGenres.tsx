@@ -24,8 +24,8 @@ export function DashboardGenres() {
 
   return (
     <section className="space-y-4">
-      <Heading level={4} className="text-foreground">
-        <LibraryIcon /> Tus Géneros Favoritos
+      <Heading level={4} className="text-foreground" icon={LibraryIcon}>
+        Tus Géneros Favoritos
       </Heading>
 
       {!genres.length && (

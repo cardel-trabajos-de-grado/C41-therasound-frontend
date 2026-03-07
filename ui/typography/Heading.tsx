@@ -1,16 +1,31 @@
 import { cn } from "@/utils/cn";
+import { LucideIcon } from "lucide-react";
 import { ComponentPropsWithoutRef, ElementType, forwardRef } from "react";
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 interface HeadingProps extends ComponentPropsWithoutRef<"h1"> {
+  icon?: LucideIcon;
+  iconClassName?: string;
   level?: HeadingLevel;
   size?: HeadingLevel;
   gradient?: boolean;
 }
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
-  ({ level = 1, size, gradient = false, className = "", children, ...props }, ref) => {
+  (
+    {
+      level = 1,
+      size,
+      gradient = false,
+      className = "",
+      children,
+      icon,
+      iconClassName = "",
+      ...props
+    },
+    ref
+  ) => {
     const Tag = `h${level}` as ElementType;
 
     const levelStyles: Record<HeadingLevel, string> = {
@@ -31,11 +46,12 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
       6: "text-sm sm:text-base lg:text-lg",
     };
 
+    const Icon = icon;
+
     return (
       <Tag
         ref={ref}
         className={cn(
-          "flex items-center gap-[0.25lh]",
           sizeStyles[size || level],
           levelStyles[size || level],
           className,
@@ -43,10 +59,14 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
             "bg-linear-to-r from-primary via-accent to-primary bg-clip-text text-transparent":
               gradient,
             "text-foreground/90": !gradient,
+          },
+          {
+            "flex items-center gap-2": Icon,
           }
         )}
         {...props}
       >
+        {Icon && <Icon className={cn("text-primary", iconClassName)} />}
         {children}
       </Tag>
     );

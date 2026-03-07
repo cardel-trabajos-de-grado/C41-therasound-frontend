@@ -24,8 +24,8 @@ export function DashboardArtists() {
 
   return (
     <section className="space-y-4">
-      <Heading level={4} className="text-foreground">
-        <UserStarIcon /> Tus Artistas Favoritos
+      <Heading level={4} className="text-foreground" icon={UserStarIcon}>
+        Tus Artistas Favoritos
       </Heading>
 
       {!artists.length && (

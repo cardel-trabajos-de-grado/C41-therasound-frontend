@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function DashboardPage() {
   const session = await getUserSession();
-  const { user, recentPlaylists, preferences } = session;
+  const { user, recentPlaylists } = session;
 
   return (
     <div className="flex flex-wrap gap-6 md:gap-8">
@@ -20,12 +20,12 @@ export default async function DashboardPage() {
 
         <DashboardWidgets session={session} />
 
-        <main className="space-y-8 rounded-lg bg-secondary/70 p-4 md:p-6">
+        <main className="space-y-8 rounded-2xl border border-border bg-secondary/30 p-4 backdrop-blur-2xl md:p-6">
           <DashboardPlaylists playlists={recentPlaylists} />
         </main>
       </div>
 
-      <aside className="max-w-sm space-y-8 rounded-lg border border-border p-4 md:p-6 lg:w-3/10 lg:shrink-0">
+      <aside className="max-w-sm space-y-8 rounded-2xl border border-border bg-secondary/30 p-4 backdrop-blur-2xl md:p-6 lg:w-3/10 lg:shrink-0">
         <DashboardGenres />
 
         <DashboardArtists />
