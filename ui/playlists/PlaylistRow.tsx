@@ -8,19 +8,19 @@ import EmotionIcon from "../emotion/EmotionIcon";
 import { Badge } from "../typography/Badge";
 
 export default function PlaylistRow({ playlist }: { playlist: IPlaylistSummary }) {
-  const thumbnailBackground = {
-    happy: "bg-emotion-happy/80 group-hover:bg-emotion-happy-complement",
-    sad: "bg-emotion-sad/80 group-hover:bg-emotion-sad-complement",
-    calm: "bg-emotion-calm/80 group-hover:bg-emotion-calm-complement",
-    energetic: "bg-emotion-energetic/80 group-hover:bg-emotion-energetic-complement",
+  const thumbnailText = {
+    happy: "bg-emotion-happy/30 text-emotion-happy",
+    sad: "bg-emotion-sad/30 text-emotion-sad",
+    calm: "bg-emotion-calm/30 text-emotion-calm",
+    energetic: "bg-emotion-energetic/30 text-emotion-energetic",
   };
 
   return (
     <div className="group relative -mx-4 flex gap-2 rounded-lg px-4 py-2 transition-colors hover:bg-secondary/50 md:gap-4">
       <figure
         className={clsx(
-          "flex aspect-square h-12 items-center justify-center rounded p-3 text-foreground transition-colors lg:h-16 lg:text-2xl",
-          thumbnailBackground[playlist.targetEmotion]
+          "flex aspect-square h-12 items-center justify-center rounded-2xl p-3 backdrop-blur-2xl transition-colors lg:h-16 lg:text-3xl",
+          thumbnailText[playlist.targetEmotion]
         )}
       >
         <EmotionIcon
@@ -31,7 +31,7 @@ export default function PlaylistRow({ playlist }: { playlist: IPlaylistSummary }
         <PlayIcon className="absolute fill-foreground stroke-0 opacity-0 transition-opacity group-hover:opacity-100" />
       </figure>
 
-      <div className="flex flex-col justify-center gap-1 md:justify-end">
+      <div className="flex flex-col justify-center gap-2 md:justify-end">
         <time
           dateTime={playlist.createdAt}
           className="w-full text-xs leading-none text-muted-foreground md:hidden"
@@ -40,7 +40,7 @@ export default function PlaylistRow({ playlist }: { playlist: IPlaylistSummary }
         </time>
         <Link
           href={`/playlists/${playlist.id}`}
-          className="leading-none font-normal after:absolute after:inset-0 md:text-xl"
+          className="leading-none font-medium after:absolute after:inset-0 md:text-xl"
         >
           {playlist.title || "Playlist sin título"}
         </Link>

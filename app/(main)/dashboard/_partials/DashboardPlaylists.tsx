@@ -1,6 +1,6 @@
 import { IPlaylistSummary } from "@/models/playlists";
 import PlaylistRow from "@/ui/playlists/PlaylistRow";
-import { Action, Heading } from "@/ui/typography";
+import { Heading } from "@/ui/typography";
 import { ListMusicIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -16,14 +16,12 @@ export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsPro
         </Heading>
 
         {playlists.length > 0 && (
-          <Action
+          <Link
             href="/dashboard/my-playlists"
-            className="ml-auto"
-            as="link"
-            variant="ghost"
+            className="ml-auto font-medium transition-colors hover:text-primary"
           >
             Ver todas
-          </Action>
+          </Link>
         )}
       </header>
 
