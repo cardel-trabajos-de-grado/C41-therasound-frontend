@@ -8,9 +8,10 @@ interface NavLinkProps {
   name: string;
   href: string;
   Icon: LucideIcon;
+  active?: boolean;
   size?: "sm" | "md" | "lg";
 }
-export default function NavLink({ name, href, Icon, size = "md" }: NavLinkProps) {
+export default function NavLink({ name, href, Icon, active, size = "md" }: NavLinkProps) {
   const pathname = usePathname();
 
   const sizeStyle = {
@@ -30,7 +31,7 @@ export default function NavLink({ name, href, Icon, size = "md" }: NavLinkProps)
         }
       )}
     >
-      <Icon className="h-auto w-6 shrink-0" />
+      <Icon className={clsx("h-auto w-6 shrink-0", { "text-primary": active })} />
       {name}
     </Link>
   );

@@ -59,8 +59,8 @@ export default function Sidebar() {
           }
         )}
       >
-        <div className="flex h-full flex-col justify-between rounded-lg bg-secondary/70 px-3 py-4">
-          <NavLink name="Therasound" href="/" Icon={AudioWaveformIcon} />
+        <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-secondary/40 px-3 py-4 backdrop-blur-sm">
+          <NavLink name="Therasound" href="/" Icon={AudioWaveformIcon} active />
 
           <nav className="flex flex-col gap-6">
             {routes.map(({ name, href, Icon }) => (
@@ -78,7 +78,7 @@ export default function Sidebar() {
           href="/"
           className="flex items-center gap-2 text-lg font-bold text-foreground"
         >
-          <AudioWaveformIcon className="h-auto w-8" />
+          <AudioWaveformIcon className="h-auto w-8 text-primary" />
           Therasound
         </Link>
         <button

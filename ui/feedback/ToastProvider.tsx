@@ -44,22 +44,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={contextValue}>
       {children}
-      {createPortal(
-        <div className="pointer-events-none fixed right-1/2 bottom-4 z-50 flex w-full max-w-sm translate-x-1/2 flex-col gap-2">
-          {toasts.map((toast) => (
-            <div key={toast.id} className="pointer-events-auto">
-              <Toast
-                id={toast.id}
-                type={toast.type}
-                message={toast.message}
-                duration={toast.duration}
-                onClose={removeToast}
-              />
-            </div>
-          ))}
-        </div>,
-        document.body
-      )}
+      {document !== undefined &&
+        createPortal(
+          <div className="pointer-events-none fixed right-1/2 bottom-4 z-50 flex w-full max-w-sm translate-x-1/2 flex-col gap-2">
+            {toasts.map((toast) => (
+              <div key={toast.id} className="pointer-events-auto">
+                <Toast
+                  id={toast.id}
+                  type={toast.type}
+                  message={toast.message}
+                  duration={toast.duration}
+                  onClose={removeToast}
+                />
+              </div>
+            ))}
+          </div>,
+          document.body
+        )}
     </ToastContext.Provider>
   );
 }
