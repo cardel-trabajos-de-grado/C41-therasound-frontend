@@ -1,5 +1,77 @@
 @import "tailwindcss";
 
+@property --emotion-happy {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #facc15;
+}
+
+@property --emotion-happy-complement {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f97316;
+}
+
+@property --emotion-happy-foreground {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #1a1230;
+}
+
+@property --emotion-energetic {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f97316;
+}
+
+@property --emotion-energetic-complement {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fbbf24;
+}
+
+@property --emotion-energetic-foreground {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fff7ed;
+}
+
+@property --emotion-sad {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #3b82f6;
+}
+
+@property --emotion-sad-complement {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #8b5cf6;
+}
+
+@property --emotion-sad-foreground {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #eff6ff;
+}
+
+@property --emotion-calm {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #10b981;
+}
+
+@property --emotion-calm-complement {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #06b6d4;
+}
+
+@property --emotion-calm-foreground {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #ecfdf5;
+}
+
 @theme inline {
   --font-sans: var(--geist-sans);
   --font-mono: var(--geist-mono);
@@ -32,21 +104,21 @@
   --color-modal: #1d1d1d;
 
   /* Emotion palette */
-  --color-emotion-happy: #facc15;
-  --color-emotion-happy-complement: #f97316;
-  --color-emotion-happy-foreground: #1a1230;
+  --color-emotion-happy: var(--emotion-happy);
+  --color-emotion-happy-complement: var(--emotion-happy-complement);
+  --color-emotion-happy-foreground: var(--emotion-happy-foreground);
 
-  --color-emotion-energetic: #f97316;
-  --color-emotion-energetic-complement: #fbbf24;
-  --color-emotion-energetic-foreground: #fff7ed;
+  --color-emotion-energetic: var(--emotion-energetic);
+  --color-emotion-energetic-complement: var(--emotion-energetic-complement);
+  --color-emotion-energetic-foreground: var(--emotion-energetic-foreground);
 
-  --color-emotion-sad: #3b82f6;
-  --color-emotion-sad-complement: #8b5cf6;
-  --color-emotion-sad-foreground: #eff6ff;
+  --color-emotion-sad: var(--emotion-sad);
+  --color-emotion-sad-complement: var(--emotion-sad-complement);
+  --color-emotion-sad-foreground: var(--emotion-sad-foreground);
 
-  --color-emotion-calm: #10b981;
-  --color-emotion-calm-complement: #06b6d4;
-  --color-emotion-calm-foreground: #ecfdf5;
+  --color-emotion-calm: var(--emotion-calm);
+  --color-emotion-calm-complement: var(--emotion-calm-complement);
+  --color-emotion-calm-foreground: var(--emotion-calm-foreground);
 }
 
 @layer base {

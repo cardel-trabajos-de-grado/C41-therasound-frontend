@@ -42,7 +42,7 @@ export default async function PlaylistViewPage({ params }: Props) {
   return (
     <div className="flex h-full flex-col gap-4">
       <PlaylistHeader playlist={playlist} />
-      <div className="flex-1 rounded-lg bg-secondary p-4 max-lg:rounded-b-none">
+      <div className="flex-1 rounded-lg border border-border bg-secondary/70 p-4 pt-6 backdrop-blur-2xl max-lg:rounded-b-none">
         <PlaylistTable playlist={playlist} />
       </div>
     </div>

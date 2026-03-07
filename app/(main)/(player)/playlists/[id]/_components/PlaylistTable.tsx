@@ -8,20 +8,40 @@ import { usePreferences } from "@/ui/preferences";
 import { cn } from "@/utils/cn";
 import { formatDuration } from "@/utils/formatters/formatDuration";
 import clsx from "clsx";
-import { HeartIcon, PlayIcon } from "lucide-react";
+import { BarChart2Icon, HeartIcon, PlayIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { PlaylistCharts } from "./PlaylistCharts";
 
 interface PlaylistTableProps {
   playlist: Playlist;
 }
-export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
+export function PlaylistTable({ playlist }: PlaylistTableProps) {
+  const { songs } = playlist;
+
+  const [showCharts, setShowCharts] = useState(false);
+
+  const { likes, togglePreference } = usePreferences();
   const { isPlaying, currentSong } = usePlayer();
   const { playSong } = usePlayerControls();
-  const { likes, togglePreference } = usePreferences();
   return (
-    <div>
-      <ListRow className="text-sm font-medium text-muted-foreground uppercase max-md:hidden">
+    <>
+      <div className="mb-4 flex items-center justify-between px-2">
+        <span className="text-sm text-muted-foreground">
+          {songs.length} {songs.length === 1 ? "canción" : "canciones"}
+        </span>
+
+        <button
+          className="flex cursor-pointer items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          onClick={() => setShowCharts(true)}
+        >
+          <BarChart2Icon className="h-4 w-4" />
+          Ver distribución emocional
+        </button>
+      </div>
+
+      <ListRow className="text-xs font-medium text-muted-foreground uppercase max-md:hidden">
         <span>#</span>
         <span>Título</span>
         <span>Modo</span>
@@ -53,7 +73,13 @@ export function PlaylistTable({ playlist: { songs } }: PlaylistTableProps) {
           />
         </ListRow>
       ))}
-    </div>
+
+      <PlaylistCharts
+        isOpen={showCharts}
+        onClose={() => setShowCharts(false)}
+        playlist={playlist}
+      />
+    </>
   );
 }
 
