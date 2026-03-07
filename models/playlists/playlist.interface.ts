@@ -1,4 +1,6 @@
-import { Emotion } from "../emotion";
+import { Artist } from "../artists/artist.interface";
+import { Emotion } from "../emotion/emotion";
+import { EmotionProbabilities } from "../emotion/emotion-probalitites.interface";
 
 export interface Playlist {
   id: string;
@@ -23,16 +25,4 @@ export interface PlaylistSong {
   genres: string[];
   imageUrl: string;
   releaseDate: string;
-}
-
-export interface Artist {
-  id: string;
-  name: string;
-}
-
-export interface EmotionProbabilities {
-  sad: number;
-  happy: number;
-  energetic: number;
-  calm: number;
 }

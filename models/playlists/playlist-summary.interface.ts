@@ -1,4 +1,4 @@
-import { Emotion } from "@/models/emotion";
+import { Emotion } from "@/models/emotion/emotion";
 
 export interface IPlaylistSummary {
   id: string;

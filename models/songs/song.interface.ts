@@ -1,22 +1,23 @@
-export interface ISong {
+import { Artist } from "../artists/artist.interface";
+import { EmotionProbabilities } from "../emotion/emotion-probalitites.interface";
+
+export interface Song {
   id: string;
   spotifyId: string;
   title: string;
-  artist: string;
+  artists: Artist[];
   emotion: string;
   durationMs: number;
   spotifyUrl: string;
   genres: string[];
   imageUrl: string;
-  releaseDate: string;
-  audioFeatures: IAudioFeatures;
-  emotionConfidence: number;
-  emotionProbabilities: IEmotionProbabilities;
-  reccobeatsId: string;
+  releaseDate: Date;
+  audioFeatures: AudioFeatures;
+  emotionProbabilities: EmotionProbabilities;
   likesCount: number;
 }
 
-export interface IAudioFeatures {
+export interface AudioFeatures {
   acousticness: number;
   danceability: number;
   energy: number;
@@ -26,11 +27,4 @@ export interface IAudioFeatures {
   speechiness: number;
   tempo: number;
   valence: number;
-}
-
-export interface IEmotionProbabilities {
-  calm: number;
-  energetic: number;
-  happy: number;
-  sad: number;
 }
