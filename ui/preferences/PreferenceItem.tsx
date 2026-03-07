@@ -11,9 +11,16 @@ interface PreferenceItemProps {
   item: string | ISong;
   variant: ContentType;
   type: PreferenceType;
+  size?: "default" | "compact";
   onRemove?: () => void;
 }
-export function PreferenceItem({ item, variant, type, onRemove }: PreferenceItemProps) {
+export function PreferenceItem({
+  item,
+  variant,
+  type,
+  size,
+  onRemove,
+}: PreferenceItemProps) {
   const title = typeof item === "string" ? item : item.title;
   const subtitle = typeof item === "string" ? undefined : item.artist;
   const section = type === "likes" ? "Me Gusta" : "No me Gusta";
@@ -27,6 +34,7 @@ export function PreferenceItem({ item, variant, type, onRemove }: PreferenceItem
         type={type}
         variant={variant}
         onClick={() => setShowModal(true)}
+        size={size}
         selected
       />
 

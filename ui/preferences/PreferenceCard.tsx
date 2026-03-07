@@ -11,6 +11,7 @@ interface IPreferenceCardProps {
   type?: PreferenceType;
   className?: string;
   count?: number;
+  size?: "default" | "compact";
   onClick?: () => void;
 }
 
@@ -22,6 +23,7 @@ export function PreferenceCard({
   count,
   className,
   type = "likes",
+  size = "default",
   showSelectedIndicator = true,
   onClick,
 }: IPreferenceCardProps) {
@@ -31,10 +33,49 @@ export function PreferenceCard({
     songs: MusicIcon,
   }[variant];
 
+  if (size === "compact") {
+    return (
+      <button
+        type="button"
+        onClick={() => onClick?.()}
+        className={cn(
+          className,
+          "group relative cursor-pointer overflow-hidden rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-300",
+          "border outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          {
+            "border-primary bg-primary/15 text-primary hover:bg-primary/30":
+              selected && type === "likes",
+            "border-destructive bg-destructive/15 text-destructive hover:bg-destructive/30":
+              selected && type === "dislikes",
+            "border-border bg-card/50 text-muted-foreground hover:border-muted-foreground/40":
+              !selected,
+          }
+        )}
+      >
+        <span className="flex items-center gap-1.5">
+          <Icon className="h-3 w-3 shrink-0" strokeWidth={2} />
+          <span className="truncate">{title}</span>
+          {selected && (
+            <>
+              <CheckIcon
+                className="h-3 w-3 shrink-0 transition-opacity group-hover:opacity-0"
+                strokeWidth={2.5}
+              />
+              <Trash2
+                className="absolute right-3 h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
+                strokeWidth={2.5}
+              />
+            </>
+          )}
+        </span>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
-      onClick={() => onClick && onClick()}
+      onClick={() => onClick?.()}
       className={cn(
         className,
         "group relative cursor-pointer overflow-hidden rounded-2xl p-5 text-left transition-all duration-300",
@@ -52,7 +93,7 @@ export function PreferenceCard({
     >
       <Icon
         className={cn(
-          "- pointer-events-none absolute top-0 right-0 h-full w-auto scale-150 transition-all duration-300",
+          "pointer-events-none absolute top-0 right-0 h-full w-auto scale-150 transition-all duration-300",
           {
             "text-primary/20": selected && type === "likes",
             "text-destructive/20": selected && type === "dislikes",
@@ -62,7 +103,6 @@ export function PreferenceCard({
         strokeWidth={1}
       />
 
-      {/* Selected indicator dot */}
       {showSelectedIndicator && (
         <div
           className={cn(
@@ -89,17 +129,10 @@ export function PreferenceCard({
         </div>
       )}
 
-      {/* Content */}
       <div className="relative z-10 space-y-1.5">
-        <h3
-          lang="en"
-          className={cn(
-            "max-h-lh truncate overflow-hidden text-base font-semibold text-foreground capitalize transition-colors duration-300"
-          )}
-        >
+        <h3 className="max-h-lh truncate overflow-hidden text-base font-semibold text-foreground capitalize transition-colors duration-300">
           {title}
         </h3>
-
         {subtitle && (
           <p
             className={cn(
@@ -113,11 +146,9 @@ export function PreferenceCard({
             {subtitle}
           </p>
         )}
-
         {count && (
           <p className="text-sm text-muted-foreground">
-            {count ? count.toLocaleString("es-CO") : 0}{" "}
-            {count === 1 ? "canción" : "canciones"}
+            {count.toLocaleString("es-CO")} {count === 1 ? "canción" : "canciones"}
           </p>
         )}
       </div>
