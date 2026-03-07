@@ -1,30 +1,15 @@
 import { IPlaylistSummary } from "@/models/playlists";
 import PlaylistRow from "@/ui/playlists/PlaylistRow";
-import { Heading } from "@/ui/typography";
 import { ListMusicIcon } from "lucide-react";
 import Link from "next/link";
+import { DashboardSection } from "../_components/DashboardSection";
 
 interface IDashboardPlaylistsProps {
   playlists: IPlaylistSummary[];
 }
 export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsProps) {
   return (
-    <section className="space-y-4 md:space-y-6">
-      <header className="flex flex-wrap items-center">
-        <Heading level={3} className="text-foreground" icon={ListMusicIcon}>
-          Tus playlists
-        </Heading>
-
-        {playlists.length > 0 && (
-          <Link
-            href="/dashboard/my-playlists"
-            className="ml-auto font-medium transition-colors hover:text-primary"
-          >
-            Ver todas
-          </Link>
-        )}
-      </header>
-
+    <DashboardSection title="Tus playlists" icon={ListMusicIcon}>
       {!playlists.length && (
         <p>
           No tienes playlists creadas aún.{" "}
@@ -45,6 +30,6 @@ export default function DashboardPlaylists({ playlists }: IDashboardPlaylistsPro
           ))}
         </div>
       )}
-    </section>
+    </DashboardSection>
   );
 }

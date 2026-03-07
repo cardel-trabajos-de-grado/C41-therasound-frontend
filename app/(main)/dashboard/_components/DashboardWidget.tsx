@@ -38,7 +38,7 @@ export default function DashboardWidget({
   return (
     <div
       className={clsx(
-        "flex aspect-video flex-col rounded-4xl border border-border bg-secondary/30 p-4 backdrop-blur-2xl md:px-6 lg:py-6"
+        "flex flex-col gap-4 rounded-4xl border border-border bg-secondary/30 px-4 py-6 backdrop-blur-2xl md:px-6 xl:aspect-video"
       )}
     >
       <div className={cn("my-auto flex items-center gap-2", textStyles[variant])}>

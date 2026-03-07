@@ -26,7 +26,7 @@ export default async function DashboardLayout({
           alt="Decorative layered waves"
           width={1920}
           height={150}
-          className="pointer-events-none absolute bottom-0 left-0 z-0 opacity-20 select-none"
+          className="pointer-events-none fixed bottom-0 left-0 z-0 opacity-20 select-none"
         />
       </div>
     </UserPreferencesProvider>

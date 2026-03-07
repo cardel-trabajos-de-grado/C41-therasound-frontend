@@ -1,32 +1,38 @@
 import { IUser } from "@/models/users/entities";
+import { RobotMascot } from "@/ui/icons/RobotMascot";
 import { Action, Heading } from "@/ui/typography";
-import { BotIcon, TriangleIcon } from "lucide-react";
+import { BotIcon } from "lucide-react";
 
 interface DashboardHeroProps {
   user: IUser;
 }
 export default function DashboardHero({ user }: DashboardHeroProps) {
   return (
-    <header className="relative flex items-center gap-8 space-y-4 lg:py-12">
-      <BotIcon className="mb-0 h-auto w-52 text-foreground max-lg:hidden" />
+    <header className="relative overflow-hidden rounded-2xl border border-border bg-card/40 p-6 backdrop-blur-sm lg:p-8">
+      <div className="flex flex-col items-center gap-6 md:flex-row">
+        <div className="h-36 w-32 shrink-0 md:h-44 md:w-40">
+          <div className="relative h-full w-full">
+            <RobotMascot />
+          </div>
+        </div>
 
-      <div className="relative w-full rounded-xl bg-secondary p-4 shadow-2xl shadow-primary-foreground/50 md:p-6 lg:w-fit lg:p-8">
-        <Heading level={2} className="mb-2 block text-foreground">
-          <BotIcon className="inline text-xl text-foreground lg:hidden!" /> Hola{" "}
-          <span className="bg-linear-to-r from-primary via-accent to-primary bg-clip-text text-transparent capitalize">
-            {user.name.split(" ")[0]}
-          </span>
-          ,<br />
-          ¿Cómo te sientes hoy?
-        </Heading>
-        <p className="text-lg">
-          Cuéntanos cómo te sientes y te ayudaremos a encontrar la música perfecta para
-          ti.
-        </p>
-        <Action href="/dashboard/chat" className="mt-4" as="link">
-          Comenzar conversación
-        </Action>
-        <TriangleIcon className="absolute top-8 left-0 ml-3 hidden -translate-x-full -rotate-90 fill-secondary stroke-secondary text-5xl lg:block" />
+        <div className="space-y-3 text-center md:text-left">
+          <Heading level={2} className="mb-2 block text-foreground">
+            <BotIcon className="inline text-xl text-foreground lg:hidden!" /> Hola{" "}
+            <span className="bg-linear-to-r from-primary via-accent to-primary bg-clip-text text-transparent capitalize">
+              {user.name.split(" ")[0]}
+            </span>
+            ,<br />
+            ¿Cómo te sientes hoy?
+          </Heading>
+          <p className="text-lg">
+            Cuéntanos cómo te sientes y te ayudaremos a encontrar la música perfecta para
+            ti.
+          </p>
+          <Action href="/dashboard/chat" className="mt-4" as="link">
+            Comenzar conversación
+          </Action>
+        </div>
       </div>
     </header>
   );

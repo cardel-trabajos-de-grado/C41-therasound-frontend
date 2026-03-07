@@ -1,8 +1,8 @@
 import { getUserSession } from "@/lib/session";
 import { Metadata } from "next";
-import { DashboardArtists, DashboardGenres } from "./_partials";
 import DashboardHero from "./_partials/DashboardHero";
 import DashboardPlaylists from "./_partials/DashboardPlaylists";
+import { DashboardPreferences } from "./_partials/DashboardPreferences";
 import DashboardWidgets from "./_partials/DashboardWidgets";
 
 export const metadata: Metadata = {
@@ -14,22 +14,14 @@ export default async function DashboardPage() {
   const { user, recentPlaylists } = session;
 
   return (
-    <div className="flex flex-wrap gap-6 md:gap-8">
-      <div className="flex-1 space-y-6 lg:space-y-8">
-        <DashboardHero user={user} />
+    <div className="mx-auto flex max-w-6xl flex-1 flex-col flex-wrap gap-6 lg:gap-8">
+      <DashboardHero user={user} />
 
-        <DashboardWidgets session={session} />
+      <DashboardWidgets session={session} />
 
-        <main className="space-y-8 rounded-2xl border border-border bg-secondary/30 p-4 backdrop-blur-2xl md:p-6">
-          <DashboardPlaylists playlists={recentPlaylists} />
-        </main>
-      </div>
+      <DashboardPlaylists playlists={recentPlaylists} />
 
-      <aside className="max-w-sm space-y-8 rounded-2xl border border-border bg-secondary/30 p-4 backdrop-blur-2xl md:p-6 lg:w-3/10 lg:shrink-0">
-        <DashboardGenres />
-
-        <DashboardArtists />
-      </aside>
+      <DashboardPreferences />
     </div>
   );
 }
