@@ -1,4 +1,5 @@
 import { Heading } from "@/ui/typography/Heading";
+import { Metadata } from "next";
 import LoginForm from "./_components/LoginForm";
 
 export default function LoginPage() {
@@ -14,3 +15,8 @@ export default function LoginPage() {
     </section>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Iniciar Sesión",
+  description: "Página de inicio de sesión de TheraSound",
+};

@@ -16,7 +16,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      <div className="relative flex flex-1 items-center justify-center px-4 py-12 sm:py-16 lg:py-20">
+      <div className="relative flex flex-1 items-center justify-center py-12 sm:py-16 lg:py-20">
         <div className="container">
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row lg:gap-12">
             {/* Content Section */}
