@@ -9,8 +9,8 @@ export default async function ChatPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 lg:gap-8">
-      <Heading size={2}>
-        <BotIcon /> TheraBot
+      <Heading size={2} icon={BotIcon}>
+        TheraBot
       </Heading>
       <ToastProvider>
         <ChatForm user={user} />

@@ -43,8 +43,7 @@ export function ContentPreferences() {
   return (
     <>
       <div className="space-y-4">
-        <Heading size={3}>
-          <LibraryIcon />
+        <Heading size={3} icon={LibraryIcon}>
           Preferencias de Contenido
           <ReturnProfile />
         </Heading>

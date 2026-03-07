@@ -15,8 +15,7 @@ export default async function PersonalInfoPage() {
   return (
     <>
       <div className="mb-5 space-y-4">
-        <Heading size={3} level={2}>
-          <UserIcon />
+        <Heading size={3} level={2} icon={UserIcon}>
           Información Personal
           <ReturnProfile />
         </Heading>
@@ -24,8 +23,7 @@ export default async function PersonalInfoPage() {
       </div>
 
       <div className="mt-5 space-y-4">
-        <Heading size={3} level={2} id="change-password">
-          <LockIcon />
+        <Heading size={3} level={2} id="change-password" icon={LockIcon}>
           Cambiar Contraseña
         </Heading>
 

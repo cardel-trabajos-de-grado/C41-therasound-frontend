@@ -49,8 +49,8 @@ export default async function PlaylistsPage() {
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 lg:gap-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-2">
-          <Heading size={2}>
-            <ListMusicIcon /> Mis listas de reproducción
+          <Heading size={2} icon={ListMusicIcon}>
+            Mis listas de reproducción
           </Heading>
           <p className="text-muted-foreground">
             Aquí puedes ver todas tus listas de reproducción.
