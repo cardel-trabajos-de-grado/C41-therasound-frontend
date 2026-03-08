@@ -1,9 +1,10 @@
 "use client";
 
-import { ISong } from "@/models/songs/song.interface";
+import { PlaylistSong } from "@/models/playlists";
 import { ContentType, PreferenceType } from "@/models/users/entities";
 import { usePreferences } from "@/ui/preferences";
 import PreferenceList from "@/ui/preferences/PreferenceList";
+import { ReturnButton } from "@/ui/ReturnButton";
 import { Heading } from "@/ui/typography";
 import {
   BanIcon,
@@ -14,7 +15,6 @@ import {
   MusicIcon,
 } from "lucide-react";
 import { useState } from "react";
-import { ReturnProfile } from "../../_components/ReturnProfile";
 import { ContentTabs } from "./ContentTabs";
 import { ContentSection } from "./types";
 
@@ -33,7 +33,7 @@ export function ContentPreferences() {
   const currentDisliked = dislikes[currentSection];
 
   const handleRemovePreference = async (
-    item: string | ISong,
+    item: string | PlaylistSong,
     type: PreferenceType,
     content: ContentType
   ) => {
@@ -45,7 +45,7 @@ export function ContentPreferences() {
       <div className="space-y-4">
         <Heading size={3} icon={LibraryIcon}>
           Preferencias de Contenido
-          <ReturnProfile />
+          <ReturnButton label="Regresar al Perfil" />
         </Heading>
 
         <ContentTabs

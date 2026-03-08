@@ -1,8 +1,8 @@
 import { getUserSession } from "@/lib/session";
+import { ReturnButton } from "@/ui/ReturnButton";
 import { Heading } from "@/ui/typography";
 import { LockIcon, UserIcon } from "lucide-react";
 import { Metadata } from "next";
-import { ReturnProfile } from "../_components/ReturnProfile";
 import { ChangePasswordForm } from "./_components/ChangePasswordForm";
 import { PersonalInfoForm } from "./_components/PersonalInfoForm";
 
@@ -17,7 +17,7 @@ export default async function PersonalInfoPage() {
       <div className="mb-5 space-y-4">
         <Heading size={3} level={2} icon={UserIcon}>
           Información Personal
-          <ReturnProfile />
+          <ReturnButton label="Regresar al Perfil" />
         </Heading>
         <PersonalInfoForm user={user} />
       </div>
