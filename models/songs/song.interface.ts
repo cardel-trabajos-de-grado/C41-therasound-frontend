@@ -1,4 +1,5 @@
 import { Artist } from "../artists/artist.interface";
+import { Emotion } from "../emotion/emotion";
 import { EmotionProbabilities } from "../emotion/emotion-probalitites.interface";
 
 export interface Song {
@@ -6,12 +7,12 @@ export interface Song {
   spotifyId: string;
   title: string;
   artists: Artist[];
-  emotion: string;
+  emotion: Emotion;
   durationMs: number;
   spotifyUrl: string;
   genres: string[];
   imageUrl: string;
-  releaseDate: Date;
+  releaseDate: string;
   audioFeatures: AudioFeatures;
   emotionProbabilities: EmotionProbabilities;
   likesCount: number;
