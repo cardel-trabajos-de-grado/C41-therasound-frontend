@@ -4,7 +4,7 @@ import {
   formatTotalListeningTime,
 } from "@/utils/formatters/formatDuration";
 import { HeadphonesIcon, ListMusicIcon, Music3Icon, ZapIcon } from "lucide-react";
-import DashboardWidget from "../_components/DashboardWidget";
+import Widget from "../../../../ui/Widget";
 
 interface IDashboardWidgetsProps {
   session: IProfileResponse;
@@ -13,7 +13,7 @@ export default function DashboardWidgets({ session }: IDashboardWidgetsProps) {
   const { statistics } = session;
   return (
     <div className="grid w-full grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-      <DashboardWidget
+      <Widget
         description="Días de racha"
         icon={ZapIcon}
         value={formatListeningStreak(
@@ -23,21 +23,21 @@ export default function DashboardWidgets({ session }: IDashboardWidgetsProps) {
         variant="energetic"
       />
 
-      <DashboardWidget
+      <Widget
         description="Tiempo de escucha"
         icon={HeadphonesIcon}
         value={formatTotalListeningTime(statistics.totalListeningTimeMs)}
         variant="happy"
       />
 
-      <DashboardWidget
+      <Widget
         description="Canciones escuchadas"
         icon={Music3Icon}
         value={statistics.totalSongsListened}
         variant="sad"
       />
 
-      <DashboardWidget
+      <Widget
         description="Playlists creadas"
         icon={ListMusicIcon}
         value={statistics.totalPlaylists}

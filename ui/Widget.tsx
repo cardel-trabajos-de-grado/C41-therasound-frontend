@@ -2,7 +2,7 @@ import { cn } from "@/utils/cn";
 import clsx from "clsx";
 import { LucideIcon } from "lucide-react";
 
-type DashboardWidgetVariant =
+type WidgetVariant =
   | "primary"
   | "secondary"
   | "accent"
@@ -11,21 +11,21 @@ type DashboardWidgetVariant =
   | "energetic"
   | "calm";
 
-type DashboardWidgetStyles = Record<DashboardWidgetVariant, string>;
+type WidgetStyles = Record<WidgetVariant, string>;
 
-export interface DashboardWidgetProps {
-  description: string;
+export interface WidgetProps {
+  description?: string;
   icon: LucideIcon;
   value: string | number;
-  variant?: DashboardWidgetVariant;
+  variant?: WidgetVariant;
 }
-export default function DashboardWidget({
+export default function Widget({
   description,
   icon: Icon,
   value,
   variant = "primary",
-}: DashboardWidgetProps) {
-  const textStyles: DashboardWidgetStyles = {
+}: WidgetProps) {
+  const textStyles: WidgetStyles = {
     primary: "text-primary",
     secondary: "text-secondary",
     accent: "text-emotion-accent",
@@ -45,7 +45,7 @@ export default function DashboardWidget({
         <Icon className="text-2xl xl:text-4xl" />{" "}
         <span className="text-3xl font-bold lg:text-4xl xl:text-5xl">{value}</span>
       </div>
-      <p className="text-foreground/70 md:text-lg">{description}</p>
+      {description && <p className="text-foreground/70 md:text-lg">{description}</p>}
     </div>
   );
 }
