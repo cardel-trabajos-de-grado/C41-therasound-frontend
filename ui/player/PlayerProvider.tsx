@@ -2,6 +2,7 @@
 
 import { Playlist, PlaylistSong } from "@/models/playlists";
 import { useProgress, useSpotifySDK } from "@/ui/player/hooks";
+import { useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export interface PlayerContextType {
@@ -15,6 +16,7 @@ export interface PlayerContextType {
   isPlaying: boolean;
   position: number;
   playMode: "context" | "off";
+  sessionId?: string;
   setPlayMode: React.Dispatch<React.SetStateAction<PlayerContextType["playMode"]>>;
   setCurrentPlaylist: React.Dispatch<React.SetStateAction<Playlist | null>>;
 }
@@ -22,6 +24,8 @@ export interface PlayerContextType {
 const PlayerContext = createContext<PlayerContextType | undefined>(undefined);
 
 export default function PlayerProvider({ children }: { children: React.ReactNode }) {
+  const searchParams = useSearchParams();
+
   const [spotifyToken, setSpotifyToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentPlaylist, setCurrentPlaylist] = useState<Playlist | null>(null);
@@ -29,6 +33,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
   const [isPlaying, setIsPlaying] = useState(false);
   const [playMode, setPlayMode] = useState<PlayerContextType["playMode"]>("off");
   const [positionMs, setPositionMs] = useState(0);
+  const sessionId = searchParams.get("sessionId") ?? undefined;
 
   const lastPositionRef = useRef(0);
   const { player, isReady, deviceId } = useSpotifySDK(spotifyToken);
@@ -130,6 +135,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
         player,
         isReady,
         deviceId,
+        sessionId,
         setPlayMode,
         setCurrentPlaylist,
       }}

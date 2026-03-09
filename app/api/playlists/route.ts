@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
 
     invalidateUserCache();
     const data = await response.json();
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json(data, { status: 200 });
   } catch (error) {
     console.error("Login Request Failed: ", error);
     return NextResponse.json(

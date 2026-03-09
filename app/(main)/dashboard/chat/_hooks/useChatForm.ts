@@ -1,4 +1,5 @@
 import { IChatMessage } from "@/models/chat/message.interface";
+import { GeneratePlaylistResponse } from "@/models/playlists";
 import { IUser } from "@/models/users/entities";
 import { useToast } from "@/ui/feedback";
 import axios from "axios";
@@ -107,8 +108,9 @@ export function useChatForm({ user }: IUseChatFormProps) {
         throw new Error("Error al generar la playlist");
       }
 
-      const { data } = await response.json();
-      router.push(`/playlists/${data.id}`);
+      const data: GeneratePlaylistResponse = await response.json();
+
+      router.push(`/playlists/${data.playlist.id}?sessionId=${data.sessionId}`);
     } catch (error) {
       console.error("Error generating playlist:", error);
       toast.error("Error al generar la playlist. Por favor, intenta de nuevo.");

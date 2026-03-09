@@ -26,3 +26,8 @@ export interface PlaylistSong {
   imageUrl: string;
   releaseDate: string;
 }
+
+export interface GeneratePlaylistResponse {
+  playlist: Playlist;
+  sessionId: string;
+}
