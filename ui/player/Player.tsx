@@ -2,8 +2,10 @@
 
 import { Heading } from "@/ui/typography/Heading";
 import { ArrowRightIcon } from "lucide-react";
+import { useState } from "react";
 import EmotionBadge from "../emotion/EmotionBadge";
 import { Badge } from "../typography/Badge";
+import { AnxietyTest } from "./components/AnxietyTest";
 import PlayerControls from "./PlayerControls";
 import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
@@ -12,6 +14,7 @@ export function Player() {
   const { currentSong, currentPlaylist, isReady, sessionId } = usePlayer();
 
   const title = currentSong ? currentSong.title : "Reproductor de música";
+  const [showTest, setShowTest] = useState<boolean>(true);
 
   if (!isReady) {
     return <PlayerSkeleton />;
@@ -63,6 +66,13 @@ export function Player() {
       </div>
 
       <PlayerControls />
+      {sessionId && (
+        <AnxietyTest
+          showModal={showTest}
+          sessionId={sessionId}
+          onClose={() => setShowTest(false)}
+        />
+      )}
     </div>
   );
 }

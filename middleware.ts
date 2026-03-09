@@ -52,6 +52,7 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(USER_TOKEN_KEY)?.value;
   let spotifySession = getSpotifySession(request.cookies.get(SPOTIFY_SESSION_KEY)?.value);
+  let refreshedSession: ISpotifySession | null = null;
 
   const redirect = (path: string) => NextResponse.redirect(new URL(path, request.url));
 
@@ -73,6 +74,7 @@ export async function middleware(request: NextRequest) {
   if (spotifySession && spotifySession.expires_at < Date.now()) {
     try {
       spotifySession = await refreshSpotifySession(spotifySession.refresh_token);
+      refreshedSession = spotifySession;
     } catch (error) {
       console.error("Error refreshing Spotify session in middleware:", error);
       return redirect("/api/spotify/auth");
@@ -96,7 +98,18 @@ export async function middleware(request: NextRequest) {
     if (!hasPreferences) return redirect(ONBOARDING_ROUTE);
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+
+  if (refreshedSession) {
+    response.cookies.set(SPOTIFY_SESSION_KEY, JSON.stringify(refreshedSession), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  }
+
+  return response;
 }
 
 export const config = {
