@@ -1,13 +1,12 @@
 "use client";
 
 import { Playlist, PlaylistSong } from "@/models/playlists";
+import { ISpotifySession } from "@/models/spotify/spotify-session.interface";
 import { useProgress, useSpotifySDK } from "@/ui/player/hooks";
 import { useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export interface PlayerContextType {
-  loading: boolean;
-  spotifyToken: string | null;
   currentPlaylist: Playlist | null;
   currentSong: PlaylistSong | null;
   player: Spotify.Player | null;
@@ -23,11 +22,16 @@ export interface PlayerContextType {
 
 const PlayerContext = createContext<PlayerContextType | undefined>(undefined);
 
-export default function PlayerProvider({ children }: { children: React.ReactNode }) {
+export default function PlayerProvider({
+  children,
+  spotifySession,
+}: {
+  children: React.ReactNode;
+  spotifySession?: ISpotifySession;
+}) {
   const searchParams = useSearchParams();
 
-  const [spotifyToken, setSpotifyToken] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const spotifyToken = spotifySession?.access_token || null;
   const [currentPlaylist, setCurrentPlaylist] = useState<Playlist | null>(null);
   const [currentSong, setPlayingSong] = useState<PlaylistSong | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -38,25 +42,6 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
   const lastPositionRef = useRef(0);
   const { player, isReady, deviceId } = useSpotifySDK(spotifyToken);
   const position = useProgress(isPlaying, positionMs);
-
-  useEffect(() => {
-    async function fetchSpotifyToken() {
-      try {
-        const response = await fetch("/api/spotify/session");
-        if (!response.ok) {
-          throw new Error(`Failed to fetch Spotify token: ${response.statusText}`);
-        }
-        const data = await response.json();
-        setSpotifyToken(data.access_token);
-      } catch (error) {
-        console.error("Error fetching Spotify token:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchSpotifyToken();
-  }, []);
 
   useEffect(() => {
     if (!player) return;
@@ -125,8 +110,6 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
   return (
     <PlayerContext.Provider
       value={{
-        loading,
-        spotifyToken,
         currentPlaylist,
         currentSong,
         isPlaying,

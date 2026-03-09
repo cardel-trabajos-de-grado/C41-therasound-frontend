@@ -65,8 +65,36 @@ export async function getSpotifySession() {
     console.error("No Spotify session cookie found");
     return null;
   }
-  const sessionData = JSON.parse(spotifySession) as ISpotifySession;
-  return sessionData;
+
+  try {
+    const sessionData = JSON.parse(spotifySession) as ISpotifySession;
+    return sessionData;
+  } catch (error) {
+    console.error("Invalid Spotify session cookie:", error);
+    return null;
+  }
+}
+
+export async function getValidSpotifySession() {
+  const session = await getSpotifySession();
+
+  if (!session) {
+    return null;
+  }
+
+  if (session.expires_at > Date.now()) {
+    return session;
+  }
+
+  try {
+    const refreshedSession = await refreshSpotifySession(session.refresh_token);
+    await setSpotifySession(refreshedSession);
+    return refreshedSession;
+  } catch (error) {
+    console.error("Error refreshing expired Spotify session:", error);
+    await clearSpotifySession();
+    return null;
+  }
 }
 
 export async function setSpotifySession(sessionData: ISpotifySession) {

@@ -9,11 +9,11 @@ import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
 
 export function Player() {
-  const { loading, currentSong, currentPlaylist, isReady } = usePlayer();
+  const { currentSong, currentPlaylist, isReady, sessionId } = usePlayer();
 
   const title = currentSong ? currentSong.title : "Reproductor de música";
 
-  if (loading || !isReady) {
+  if (!isReady) {
     return <PlayerSkeleton />;
   }
 
