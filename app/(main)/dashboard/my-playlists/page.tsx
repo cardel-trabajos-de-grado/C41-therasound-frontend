@@ -75,7 +75,7 @@ export default async function PlaylistsPage() {
       )}
 
       {playlists && playlists.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {playlists.map((playlist) => (
             <PlaylistCard key={playlist.id} playlist={playlist} />
           ))}
@@ -86,34 +86,45 @@ export default async function PlaylistsPage() {
 }
 
 function PlaylistCard({ playlist }: { playlist: IPlaylistSummary }) {
-  const thumbnailBackground = {
-    happy:
-      "from-emotion-happy-complement to-emotion-happy group-hover:to-emotion-happy-complement",
-    sad: "from-emotion-sad-complement to-emotion-sad group-hover:to-emotion-sad-complement",
-    calm: "from-emotion-calm-complement to-emotion-calm group-hover:to-emotion-calm-complement",
-    energetic:
-      "from-emotion-energetic-complement to-emotion-energetic group-hover:to-emotion-energetic-complement",
+  const iconColors = {
+    happy: "text-emotion-happy",
+    sad: "text-emotion-sad",
+    calm: "text-emotion-calm",
+    energetic: "text-emotion-energetic",
+  };
+
+  const backgroundColors = {
+    happy: "bg-emotion-happy/10 group-hover:bg-emotion-happy/60",
+    sad: "bg-emotion-sad/10 group-hover:bg-emotion-sad/60",
+    calm: "bg-emotion-calm/10 group-hover:bg-emotion-calm/60",
+    energetic: "bg-emotion-energetic/10 group-hover:bg-emotion-energetic/60",
   };
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-border bg-card">
+    <div className="group relative overflow-hidden rounded-xl border border-border">
       <div
         className={cn(
-          "flex h-32 w-full items-center justify-center bg-linear-to-tr p-4 text-7xl text-foreground transition-colors",
-          thumbnailBackground[playlist.targetEmotion]
+          "flex aspect-video w-full items-center justify-center gap-6 p-4 text-5xl text-foreground backdrop-blur-2xl transition-colors",
+          backgroundColors[playlist.initialEmotion]
         )}
       >
-        <EmotionIcon emotion={playlist.initialEmotion} />
+        <EmotionIcon
+          emotion={playlist.initialEmotion}
+          className={iconColors[playlist.initialEmotion]}
+        />
         {playlist.initialEmotion !== playlist.targetEmotion && (
           <>
-            <ArrowRightIcon />
-            <EmotionIcon emotion={playlist.targetEmotion} />
+            <ArrowRightIcon className="text-3xl" />
+            <EmotionIcon
+              emotion={playlist.targetEmotion}
+              className={iconColors[playlist.targetEmotion]}
+            />
           </>
         )}
       </div>
-      <div className="p-4">
+      <div className="bg-secondary/30 p-4 transition-colors group-hover:bg-secondary/50">
         <Link
           href={`/playlists/${playlist.id}`}
-          className="font-medium after:absolute after:inset-0"
+          className="font-medium transition-colors group-hover:text-primary after:absolute after:inset-0 after:z-10"
         >
           {playlist.title}
         </Link>
