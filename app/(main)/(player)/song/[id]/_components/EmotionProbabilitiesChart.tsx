@@ -128,11 +128,13 @@ export function EmotionProbabilitiesChart({
               })}
             >
               <EmotionIcon
-                emotion={emotion}
+                emotion={emotion as Emotion}
                 className="h-3 w-3"
                 style={{ color: `var(--emotion-${emotion})` }}
               />
-              <span className="text-muted-foreground">{getEmotionLabel(emotion)}</span>
+              <span className="text-muted-foreground">
+                {getEmotionLabel(emotion as Emotion)}
+              </span>
               <span
                 className="font-semibold"
                 style={{ color: `var(--emotion-${emotion})` }}

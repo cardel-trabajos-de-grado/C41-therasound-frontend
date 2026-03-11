@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, ReactNode, useContext, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Toast, ToastType } from "./Toast";
 
@@ -23,6 +23,7 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [mounted, setMounted] = useState(false);
 
   const showToast = (type: ToastType, message: string, duration = 5000) => {
     const id = Math.random().toString(36).substring(2, 9);
@@ -41,10 +42,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     info: (message, duration) => showToast("info", message, duration),
   };
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
   return (
     <ToastContext.Provider value={contextValue}>
       {children}
-      {document !== undefined &&
+      {mounted &&
         createPortal(
           <div className="pointer-events-none fixed right-1/2 bottom-4 z-50 flex w-full max-w-sm translate-x-1/2 flex-col gap-2">
             {toasts.map((toast) => (

@@ -1,6 +1,5 @@
 "use client";
 
-import { ContentType } from "@/models/users/entities";
 import { Heading } from "@/ui/typography/Heading";
 import { ArrowRightIcon } from "lucide-react";
 import EmotionBadge from "../emotion/EmotionBadge";
@@ -26,7 +25,7 @@ export function Player() {
 
   const title = currentSong ? currentSong.title : "Reproductor de música";
 
-  const handleToggleLike = async (content: ContentType, item: string) => {
+  const handleToggleLike = async (content: "artists" | "genres", item: string) => {
     const selected = likes[content]?.includes(item);
     try {
       await togglePreference(content, "likes", item);
