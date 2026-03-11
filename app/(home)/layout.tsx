@@ -1,10 +1,11 @@
+import Footer from "@/ui/Footer";
 import { AudioWaveformIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       <header>
         <div className="container py-4">
           <Link
@@ -36,6 +37,10 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="container pb-4 sm:pb-6">
+        <Footer />
       </div>
     </div>
   );

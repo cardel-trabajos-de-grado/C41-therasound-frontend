@@ -1,4 +1,5 @@
 import { getUserSession } from "@/lib/session";
+import Footer from "@/ui/Footer";
 import UserPreferencesProvider from "@/ui/preferences/UserPreferencesProvider";
 import Sidebar from "./dashboard/_components/sidebar/Sidebar";
 
@@ -14,7 +15,8 @@ export default async function DashboardLayout({
         <Sidebar />
 
         <div className="relative z-10 flex w-full flex-col md:min-h-[calc(100dvh-2rem)]">
-          {children}
+          <div className="flex-1">{children}</div>
+          <Footer className="mt-4" />
         </div>
       </div>
     </UserPreferencesProvider>
