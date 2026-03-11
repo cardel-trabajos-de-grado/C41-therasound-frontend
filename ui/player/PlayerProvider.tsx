@@ -16,6 +16,9 @@ export interface PlayerContextType {
   position: number;
   playMode: "context" | "off";
   sessionId?: string;
+  showAnxietyTest: boolean;
+  playlistCompletionRate: number;
+  hideAnxietyTest: () => void;
   setPlayMode: React.Dispatch<React.SetStateAction<PlayerContextType["playMode"]>>;
   setCurrentPlaylist: React.Dispatch<React.SetStateAction<Playlist | null>>;
 }
@@ -37,17 +40,29 @@ export default function PlayerProvider({
   const [isPlaying, setIsPlaying] = useState(false);
   const [playMode, setPlayMode] = useState<PlayerContextType["playMode"]>("off");
   const [positionMs, setPositionMs] = useState(0);
+  const [showAnxietyTest, setShowAnxietyTest] = useState(false);
+  const [completedSongs, setCompletedSongs] = useState<Set<string>>(new Set());
+
   const sessionId = searchParams.get("sessionId") ?? undefined;
+  const playlistCompletionRate = currentPlaylist
+    ? completedSongs.size / currentPlaylist.songs.length
+    : 0;
 
   const lastPositionRef = useRef(0);
   const { player, isReady, deviceId } = useSpotifySDK(spotifyToken);
   const position = useProgress(isPlaying, positionMs);
+
+  const hideAnxietyTest = () => setShowAnxietyTest(false);
 
   useEffect(() => {
     if (!player) return;
 
     const handleSongChange = async (trackId: string, completionRate: number) => {
       if (completionRate <= 0) return; // Si no se ha completado al menos el 10%, no lo contamos como cambio de canción
+
+      if (completionRate >= 0.9) {
+        setCompletedSongs((prev) => new Set(prev).add(trackId));
+      }
 
       try {
         const response = await fetch("/api/statistics/listened-song", {
@@ -96,16 +111,22 @@ export default function PlayerProvider({
         lastPositionRef.current = state.position;
         return songInPlaylist;
       });
+
+      const playlistEnded =
+        state.paused &&
+        state.position === 0 &&
+        state.track_window.next_tracks.length === 0;
+
+      const listenedEnough =
+        completedSongs.size >= Math.ceil((currentPlaylist?.songs.length ?? 0) * 0.5);
+
+      if (playlistEnded && sessionId && listenedEnough) {
+        setShowAnxietyTest(true);
+      }
     });
 
     return () => player.removeListener("player_state_changed");
-  }, [player, currentPlaylist]);
-
-  useEffect(() => {
-    if (currentPlaylist) {
-      setPlayingSong(currentPlaylist.songs[0] || null);
-    }
-  }, [currentPlaylist]);
+  }, [player, currentPlaylist, completedSongs.size, sessionId]);
 
   return (
     <PlayerContext.Provider
@@ -119,8 +140,11 @@ export default function PlayerProvider({
         isReady,
         deviceId,
         sessionId,
+        showAnxietyTest,
+        playlistCompletionRate: playlistCompletionRate,
         setPlayMode,
         setCurrentPlaylist,
+        hideAnxietyTest,
       }}
     >
       {children}

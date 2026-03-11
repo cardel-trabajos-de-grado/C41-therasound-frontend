@@ -2,7 +2,6 @@
 
 import { Heading } from "@/ui/typography/Heading";
 import { ArrowRightIcon } from "lucide-react";
-import { useState } from "react";
 import EmotionBadge from "../emotion/EmotionBadge";
 import { Badge } from "../typography/Badge";
 import { AnxietyTest } from "./components/AnxietyTest";
@@ -11,10 +10,16 @@ import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
 
 export function Player() {
-  const { currentSong, currentPlaylist, isReady, sessionId } = usePlayer();
+  const {
+    currentSong,
+    currentPlaylist,
+    isReady,
+    sessionId,
+    showAnxietyTest,
+    hideAnxietyTest,
+  } = usePlayer();
 
   const title = currentSong ? currentSong.title : "Reproductor de música";
-  const [showTest, setShowTest] = useState<boolean>(true);
 
   if (!isReady) {
     return <PlayerSkeleton />;
@@ -68,9 +73,9 @@ export function Player() {
       <PlayerControls />
       {sessionId && (
         <AnxietyTest
-          showModal={showTest}
+          showModal={showAnxietyTest}
           sessionId={sessionId}
-          onClose={() => setShowTest(false)}
+          onClose={hideAnxietyTest}
         />
       )}
     </div>

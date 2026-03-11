@@ -1,5 +1,6 @@
 import { useToast } from "@/ui/feedback";
 import { useState } from "react";
+import { usePlayer } from "../PlayerProvider";
 
 const STAI_QUESTIONS = [
   { id: 1, text: "Me siento calmado", inverted: false },
@@ -26,6 +27,7 @@ function calculateScore(answers: Answers): number {
 
 export function useAnxietyTest(sessionId: string) {
   const toast = useToast();
+  const { playlistCompletionRate } = usePlayer();
 
   const [answers, setAnswers] = useState<Answers>({});
   const [submitting, setSubmitting] = useState(false);
@@ -44,9 +46,9 @@ export function useAnxietyTest(sessionId: string) {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          completionRate: 1,
+          completionRate: playlistCompletionRate,
           finalAnxietyLevel: calculateScore(answers),
-          abandoned: false,
+          abandoned: playlistCompletionRate < 0.3,
         }),
       });
 
