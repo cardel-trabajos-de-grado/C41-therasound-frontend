@@ -14,12 +14,10 @@ export default function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "relative z-10 mt-6 overflow-hidden rounded-3xl border border-border bg-secondary/35 px-5 py-5 backdrop-blur-2xl sm:px-6 sm:py-6",
+        "relative z-10 mt-6 rounded-3xl border border-border bg-secondary/35 px-5 py-5 backdrop-blur-2xl sm:px-6 sm:py-6",
         className
       )}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/70 to-transparent" />
-
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-3">
           <Link
@@ -36,7 +34,7 @@ export default function Footer({ className }: FooterProps) {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 text-sm text-foreground/65 sm:items-end">
+        <div className="flex flex-col items-start gap-3 text-sm text-foreground/65 lg:items-end">
           <Link
             href={githubProfileUrl}
             target="_blank"
