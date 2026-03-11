@@ -1,4 +1,4 @@
-import { IPlaylistSummary } from "@/models/playlists/entities";
+import { IPlaylistSummary } from "@/models/playlists";
 import { IUser, IUserPreferences, IUserStatistics } from "@/models/users/entities";
 
 export interface IProfileResponse {
