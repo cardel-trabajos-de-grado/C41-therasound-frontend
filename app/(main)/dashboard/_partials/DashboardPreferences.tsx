@@ -1,6 +1,6 @@
 "use client";
 
-import { ISong } from "@/models/songs/song.interface";
+import { Song } from "@/models/songs/song.interface";
 import { ContentType, PreferenceType } from "@/models/users/entities";
 import { usePreferences } from "@/ui/preferences";
 import PreferenceList from "@/ui/preferences/PreferenceList";
@@ -14,7 +14,7 @@ export function DashboardPreferences() {
   } = usePreferences();
 
   const handleRemovePreference = async (
-    item: string | ISong,
+    item: string | Song,
     type: PreferenceType,
     content: ContentType
   ) => {

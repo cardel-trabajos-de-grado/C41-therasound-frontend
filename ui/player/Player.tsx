@@ -1,15 +1,18 @@
 "use client";
 
+import { ContentType } from "@/models/users/entities";
 import { Heading } from "@/ui/typography/Heading";
 import { ArrowRightIcon } from "lucide-react";
 import EmotionBadge from "../emotion/EmotionBadge";
-import { Badge } from "../typography/Badge";
+import { useToast } from "../feedback";
+import { PreferenceItem, usePreferences } from "../preferences";
 import { AnxietyTest } from "./components/AnxietyTest";
 import PlayerControls from "./PlayerControls";
 import { usePlayer } from "./PlayerProvider";
 import PlayerThumbnail from "./PlayerThumbnail";
 
 export function Player() {
+  const toast = useToast();
   const {
     currentSong,
     currentPlaylist,
@@ -19,7 +22,20 @@ export function Player() {
     hideAnxietyTest,
   } = usePlayer();
 
+  const { likes, togglePreference } = usePreferences();
+
   const title = currentSong ? currentSong.title : "Reproductor de música";
+
+  const handleToggleLike = async (content: ContentType, item: string) => {
+    const selected = likes[content]?.includes(item);
+    try {
+      await togglePreference(content, "likes", item);
+      toast.success(`${selected ? "eliminado de" : "agregado a"} tus preferencias`);
+    } catch (error) {
+      console.error("Error al actualizar la preferencia:", error);
+      toast.error("Error al actualizar la preferencia");
+    }
+  };
 
   if (!isReady) {
     return <PlayerSkeleton />;
@@ -54,18 +70,37 @@ export function Player() {
           {title}
         </Heading>
 
-        {currentSong && (
-          <p className="text-center text-muted-foreground">
-            {currentSong.artists.map((a) => a.name).join(", ")}
-          </p>
-        )}
+        <div className="mx-auto flex max-w-lg flex-wrap justify-center gap-2">
+          {currentSong &&
+            currentSong.artists.map((artist) => (
+              <PreferenceItem
+                key={artist.id}
+                variant="artists"
+                type="likes"
+                size="compact"
+                item={artist.name}
+                selected={likes.artists.includes(artist.name)}
+                onConfirm={() => {
+                  handleToggleLike("artists", artist.name);
+                }}
+              />
+            ))}
+        </div>
 
-        <div className="flex justify-center gap-2">
+        <div className="mx-auto flex max-w-lg flex-wrap justify-center gap-2">
           {currentSong &&
             currentSong.genres.map((genre) => (
-              <Badge key={genre} variant="muted">
-                {genre}
-              </Badge>
+              <PreferenceItem
+                key={genre}
+                variant="genres"
+                type="likes"
+                size="compact"
+                item={genre}
+                selected={likes.genres.includes(genre)}
+                onConfirm={() => {
+                  handleToggleLike("genres", genre);
+                }}
+              />
             ))}
         </div>
       </div>

@@ -1,14 +1,14 @@
-import { ISong } from "@/models/songs/song.interface";
+import { Song } from "@/models/songs/song.interface";
 import { ContentType, PreferenceType } from "@/models/users/entities";
 import { cn } from "@/utils/cn";
 import { PreferenceItem } from "./PreferenceItem";
 
 interface PreferenceCardProps {
-  items: string[] | ISong[];
+  items: string[] | Song[];
   variant: ContentType;
   type: PreferenceType;
   size?: "default" | "compact";
-  onRemove: (item: string | ISong, type: PreferenceType, content: ContentType) => void;
+  onRemove: (item: string | Song, type: PreferenceType, content: ContentType) => void;
 }
 
 export default function PreferenceList({
@@ -39,7 +39,8 @@ export default function PreferenceList({
           variant={variant}
           type={type}
           size={size}
-          onRemove={() => onRemove(item, type, variant)}
+          onConfirm={() => onRemove(item, type, variant)}
+          selected
         />
       ))}
     </div>
