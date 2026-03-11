@@ -110,9 +110,9 @@ function ListRow({ children, active, hover, className }: ListRowProps) {
   return (
     <div
       className={cn(
-        "group relative z-0 flex gap-4 overflow-hidden md:grid",
+        "group relative z-0 flex gap-4 overflow-hidden rounded-3xl md:grid",
         "md:grid-cols-[48px_1fr_80px_80px_48px]",
-        "items-center justify-items-start px-2 py-2 lg:gap-8",
+        "items-center justify-items-start px-2 py-2 lg:gap-8 lg:px-4",
         {
           "bg-accent/10": active,
           "cursor-pointer hover:bg-card": !active && hover,

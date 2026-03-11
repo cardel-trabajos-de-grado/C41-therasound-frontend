@@ -7,7 +7,6 @@ import {
   RepeatIcon,
   SkipBackIcon,
   SkipForwardIcon,
-  Volume2Icon,
 } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "../feedback";
@@ -100,7 +99,6 @@ export default function PlayerControls() {
               onClick={toggleLoop}
               className={playMode === "off" ? "opacity-50" : ""}
             />
-            <PlayerButton Icon={Volume2Icon} disabled={!currentSong} />
           </div>
         </div>
       </div>
