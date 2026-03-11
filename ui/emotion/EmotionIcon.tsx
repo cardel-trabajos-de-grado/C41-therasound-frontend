@@ -1,4 +1,4 @@
-import { EmotionType } from "@/utils/schemas/emotion";
+import { Emotion } from "@/models/emotion/emotion";
 import {
   BugIcon,
   CloudIcon,
@@ -9,7 +9,7 @@ import {
   ZapIcon,
 } from "lucide-react";
 
-const emotionIcons: Record<EmotionType, LucideIcon> = {
+const emotionIcons: Record<Emotion, LucideIcon> = {
   happy: SunIcon,
   sad: CloudIcon,
   calm: LeafIcon,
@@ -17,7 +17,7 @@ const emotionIcons: Record<EmotionType, LucideIcon> = {
 };
 
 export interface EmotionIconProps extends LucideProps {
-  emotion: EmotionType;
+  emotion: Emotion;
 }
 
 export default function EmotionIcon({ emotion, ...props }: EmotionIconProps) {

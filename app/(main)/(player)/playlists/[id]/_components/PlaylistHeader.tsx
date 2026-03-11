@@ -1,12 +1,12 @@
 "use client";
 
+import { Emotion } from "@/models/emotion/emotion";
 import { Playlist } from "@/models/playlists";
 import EmotionIcon from "@/ui/emotion/EmotionIcon";
 import { usePlayerControls } from "@/ui/player/hooks/usePlayerControls";
 import { usePlayer } from "@/ui/player/PlayerProvider";
 import { Action } from "@/ui/typography/Action";
 import { Heading } from "@/ui/typography/Heading";
-import { EmotionType } from "@/utils/schemas/emotion";
 import clsx from "clsx";
 import { PauseIcon, PlayIcon } from "lucide-react";
 import { useEffect } from "react";
@@ -20,7 +20,7 @@ export function PlaylistHeader({ playlist }: PlaylistHeaderProps) {
   const { isPlaying, setCurrentPlaylist } = usePlayer();
   const { togglePlay } = usePlayerControls();
 
-  const styles: Record<EmotionType, string> = {
+  const styles: Record<Emotion, string> = {
     happy: "from-emotion-happy-complement to-emotion-happy",
     sad: "from-emotion-sad-complement to-emotion-sad",
     calm: "from-emotion-calm-complement to-emotion-calm",

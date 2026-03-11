@@ -1,7 +1,7 @@
+import { Emotion } from "@/models/emotion/emotion";
 import { cn } from "@/utils/cn";
-import { EmotionType } from "@/utils/schemas/emotion";
 
-type BadgeVariant = EmotionType | "primary" | "secondary" | "accent" | "muted";
+type BadgeVariant = Emotion | "primary" | "secondary" | "accent" | "muted";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
