@@ -1,10 +1,10 @@
+import { Emotion } from "@/models/emotion/emotion";
 import { getEmotionLabel } from "@/utils/emotionLabel";
-import { EmotionType } from "@/utils/schemas/emotion";
 import { Badge, BadgeProps } from "../typography/Badge";
 import EmotionIcon from "./EmotionIcon";
 
 interface EmotionBadgeProps extends Omit<BadgeProps, "variant" | "children"> {
-  emotion: EmotionType;
+  emotion: Emotion;
   showLabel?: boolean;
   showIcon?: boolean;
 }
