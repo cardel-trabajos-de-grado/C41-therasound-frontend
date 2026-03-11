@@ -14,9 +14,11 @@ export default async function DashboardLayout({
       <div className="flex gap-4 p-4 max-md:flex-wrap md:gap-6 lg:gap-8">
         <Sidebar />
 
-        <div className="relative z-10 flex w-full flex-col md:min-h-[calc(100dvh-2rem)]">
-          <div className="flex-1">{children}</div>
-          <Footer className="mt-4" />
+        <div className="relative z-10 flex w-full flex-col gap-8">
+          <div className="flex h-full flex-col md:min-h-[calc(100dvh-2rem)]">
+            {children}
+          </div>
+          <Footer />
         </div>
       </div>
     </UserPreferencesProvider>
