@@ -1,5 +1,7 @@
 import { env } from "@/lib/env";
-import { SPOTIFY_STATE_KEY } from "@/lib/session";
+import { setSpotifySession, SPOTIFY_STATE_KEY } from "@/lib/session";
+import { spotifyError } from "@/lib/spotify-error";
+import { ISpotifyProfileReq } from "@/models/spotify/requests";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextRequest } from "next/server";
@@ -12,9 +14,7 @@ export async function GET(req: NextRequest) {
 
   // Si Spotify devuelve un error (ej: usuario rechazó la autorización)
   if (error) {
-    redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=${error}&message=${encodeURIComponent(searchParams.get("error_description") || "El usuario rechazó la autorización")}`
-    );
+    spotifyError(error === "access_denied" ? "access_denied" : "unknown");
   }
 
   const cookieStore = await cookies();
@@ -24,9 +24,7 @@ export async function GET(req: NextRequest) {
 
   // Verificar que el state coincide
   if (!state || state !== storedState) {
-    redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=state_mismatch&message=State%20no%20coincide`
-    );
+    spotifyError("state_mismatch");
   }
 
   // Intercambiar el code por un access token
@@ -48,31 +46,36 @@ export async function GET(req: NextRequest) {
   });
 
   const tokenData = await tokenResponse.json();
-  console.debug("Spotify token response:", tokenData);
 
   if (!tokenResponse.ok) {
     console.error("Error fetching Spotify token:", tokenData);
-    redirect(
-      `${env.NEXT_PUBLIC_APP_URL}/dashboard/spotify-error?error=token_error&message=${encodeURIComponent(tokenData.error_description || "Error desconocido")}`
-    );
+    spotifyError("token_error");
   }
+
+  const profileResponse = await fetch("https://api.spotify.com/v1/me", {
+    headers: {
+      Authorization: `Bearer ${tokenData.access_token}`,
+    },
+  });
+
+  if (!profileResponse.ok) {
+    console.error("Error fetching Spotify profile:", await profileResponse.text());
+    spotifyError("profile_error");
+  }
+
+  const profileData: ISpotifyProfileReq = await profileResponse.json();
 
   const spotifySession = {
     access_token: tokenData.access_token,
     refresh_token: tokenData.refresh_token,
     expires_at: Date.now() + tokenData.expires_in * 1000,
+    profile: profileData,
   };
 
   // Eliminar el state temporal
   cookieStore.delete("spotify_auth_state");
 
-  // Guardar la sesión con el access token
-  cookieStore.set("spotify_session", JSON.stringify(spotifySession), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 30, // 30 días
-  });
+  await setSpotifySession(spotifySession);
 
   redirect(`${env.NEXT_PUBLIC_APP_URL}/dashboard`);
 }

@@ -1,51 +1,102 @@
+/* ...existing code... */
 @import "tailwindcss";
+
+/* Core semantic colors */
+:root {
+  --background: #0f0a1f;
+  --foreground: #f4f0ff;
+  --card: #1a1230;
+  --card-foreground: #f4f0ff;
+  --popover: #1a1230;
+  --popover-foreground: #f4f0ff;
+  --primary: #a855f7;
+  --primary-foreground: #0f0a1f;
+  --secondary: #2d1f4d;
+  --secondary-foreground: #f4f0ff;
+  --muted: #251a3d;
+  --muted-foreground: #a89ec4;
+  --accent: #7c3aed;
+  --accent-foreground: #f4f0ff;
+  --destructive: #ef4444;
+  --destructive-foreground: #fef2f2;
+  --border: #3d2a6b;
+  --input: #2d1f4d;
+  --ring: #a855f7;
+  --radius: 0.75rem;
+  --sidebar: #1a1230;
+  --sidebar-foreground: #f4f0ff;
+  --sidebar-primary: #a855f7;
+  --sidebar-primary-foreground: #0f0a1f;
+  --sidebar-accent: #2d1f4d;
+  --sidebar-accent-foreground: #f4f0ff;
+  --sidebar-border: #3d2a6b;
+  --sidebar-ring: #a855f7;
+  --emotion-happy: #fbbf24;
+  --emotion-happy-complement: #f59e0b;
+  --emotion-happy-foreground: #0f0a1f;
+  --emotion-energetic: #f97316;
+  --emotion-energetic-complement: #ea580c;
+  --emotion-energetic-foreground: #f4f0ff;
+  --emotion-sad: #3b82f6;
+  --emotion-sad-complement: #2563eb;
+  --emotion-sad-foreground: #f4f0ff;
+  --emotion-calm: #10b981;
+  --emotion-calm-complement: #059669;
+  --emotion-calm-foreground: #f4f0ff;
+}
 
 @theme inline {
   --font-sans: var(--geist-sans);
   --font-mono: var(--geist-mono);
 
-  --color-background: #0f0a1f;
-  --color-foreground: #f4f0ff;
-  --color-primary: #a855f7;
-  --color-primary-foreground: #0f0a1f;
-  --color-secondary: #2d1f4d;
-  --color-secondary-foreground: #f4f0ff;
-  --color-accent: #7c3aed;
-  --color-accent-foreground: #f4f0ff;
-  --color-muted: #251a3d;
-  --color-muted-foreground: #a89ec4;
-  --color-accent: #7c3aed;
-  --color-accent-foreground: #f4f0ff;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #fef2f2;
-  --color-success: #22c55e;
-  --color-success-foreground: #166534;
-  --color-border: #3d2a6b;
-  --color-input: #2d1f4d;
-  --color-ring: #a855f7;
-  --color-chart-1: #a855f7;
-  --color-chart-2: #7c3aed;
-  --color-chart-3: #c084fc;
-  --color-chart-4: #6366f1;
-  --color-chart-5: #ec4899;
-  --color-card: #251a3d;
-
-  /* Emotion palette */
-  --color-emotion-happy: #facc15;
-  --color-emotion-happy-complement: #f97316;
-  --color-emotion-happy-foreground: #1a1230;
-
-  --color-emotion-energetic: #ef4444;
-  --color-emotion-energetic-complement: #f97316;
-  --color-emotion-energetic-foreground: #fff1f2;
-
-  --color-emotion-sad: #3b82f6;
-  --color-emotion-sad-complement: #8b5cf6;
-  --color-emotion-sad-foreground: #eff6ff;
-
-  --color-emotion-calm: #10b981;
-  --color-emotion-calm-complement: #06b6d4;
-  --color-emotion-calm-foreground: #ecfdf5;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-emotion-happy: var(--emotion-happy);
+  --color-emotion-happy-complement: var(--emotion-happy-complement);
+  --color-emotion-happy-foreground: var(--emotion-happy-foreground);
+  --color-emotion-energetic: var(--emotion-energetic);
+  --color-emotion-energetic-complement: var(--emotion-energetic-complement);
+  --color-emotion-energetic-foreground: var(--emotion-energetic-foreground);
+  --color-emotion-sad: var(--emotion-sad);
+  --color-emotion-sad-complement: var(--emotion-sad-complement);
+  --color-emotion-sad-foreground: var(--emotion-sad-foreground);
+  --color-emotion-calm: var(--emotion-calm);
+  --color-emotion-calm-complement: var(--emotion-calm-complement);
+  --color-emotion-calm-foreground: var(--emotion-calm-foreground);
 }
 
 @layer base {
@@ -54,6 +105,7 @@
   }
 
   .lucide {
+    display: inline-block;
     width: 1em;
     height: 1em;
     @apply text-inherit;

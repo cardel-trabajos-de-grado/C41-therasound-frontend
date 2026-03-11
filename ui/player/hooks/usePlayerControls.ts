@@ -4,6 +4,10 @@ import { usePlayer } from "../PlayerProvider";
 export function usePlayerControls() {
   const toast = useToast();
 
+  const redirectToSpotifyAuth = () => {
+    window.location.assign("/api/spotify/auth");
+  };
+
   const {
     currentSong,
     currentPlaylist,
@@ -57,11 +61,13 @@ export function usePlayerControls() {
 
     if (!response.ok) {
       console.error("Failed to start playback:", response.statusText);
-      toast.error(
-        response.status === 401
-          ? "Spotify session expired. Please log in again."
-          : "Failed to start playback"
-      );
+      if (response.status === 401) {
+        toast.error("Spotify session expired. Redirecting to Spotify login...");
+        redirectToSpotifyAuth();
+        return;
+      }
+
+      toast.error("Failed to start playback");
     }
   };
 
@@ -76,6 +82,12 @@ export function usePlayerControls() {
 
     if (!response.ok) {
       console.error("Failed to toggle loop mode:", response.statusText);
+      if (response.status === 401) {
+        toast.error("Spotify session expired. Redirecting to Spotify login...");
+        redirectToSpotifyAuth();
+        return;
+      }
+
       toast.error("Failed to toggle loop mode");
       return;
     }

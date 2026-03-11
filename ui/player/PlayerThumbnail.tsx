@@ -1,16 +1,15 @@
-import { PlaylistType } from "@/utils/schemas/playlist";
-import { EmbeddedSongType } from "@/utils/schemas/song";
+import { Playlist, PlaylistSong } from "@/models/playlists";
 import clsx from "clsx";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import EmotionIcon from "../EmotionIcon";
+import EmotionIcon from "../emotion/EmotionIcon";
 
 export default function PlayerThumbnail({
   currentSong,
   currentPlaylist,
 }: {
-  currentSong: EmbeddedSongType | null;
-  currentPlaylist: PlaylistType | null;
+  currentSong: PlaylistSong | null;
+  currentPlaylist: Playlist | null;
 }) {
   const [isLoading, setIsLoading] = useState(true);
 
@@ -24,7 +23,7 @@ export default function PlayerThumbnail({
   if (!currentSong && currentPlaylist) {
     return (
       <EmotionIcon
-        emotion={currentPlaylist.emotion || "neutral"}
+        emotion={currentPlaylist.targetEmotion || "neutral"}
         className="h-32 w-32 text-foreground"
       />
     );

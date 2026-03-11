@@ -1,10 +1,12 @@
+import { ISpotifyProfileReq } from "@/models/spotify/requests";
 import { ISpotifySession } from "@/models/spotify/spotify-session.interface";
 import { cookies } from "next/headers";
 import { env } from "../env";
 
-const SPOTIFY_SESSION_KEY = "spotify_session";
+export const SPOTIFY_SESSION_KEY = "spotify_session";
+export const SPOTIFY_STATE_KEY = "spotify_auth_state";
 
-async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
+export async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
   const url = "https://accounts.spotify.com/api/token";
 
   const payload = {
@@ -35,10 +37,23 @@ async function refreshSpotifySession(token: string): Promise<ISpotifySession> {
     );
   }
 
+  const profileResponse = await fetch("https://api.spotify.com/v1/me", {
+    headers: {
+      Authorization: `Bearer ${data.access_token}`,
+    },
+  });
+
+  if (!profileResponse.ok) {
+    throw new Error("Error fetching Spotify profile after token refresh");
+  }
+
+  const profileData: ISpotifyProfileReq = await profileResponse.json();
+
   return {
     access_token: data.access_token,
     refresh_token: data.refresh_token || token, // Si no se devuelve un nuevo refresh token, seguir usando el anterior
     expires_at: Date.now() + data.expires_in * 1000,
+    profile: profileData,
   };
 }
 
@@ -53,17 +68,31 @@ export async function getSpotifySession() {
 
   try {
     const sessionData = JSON.parse(spotifySession) as ISpotifySession;
-
-    if (sessionData.expires_at < Date.now()) {
-      const refreshedSession = await refreshSpotifySession(sessionData.refresh_token);
-      await setSpotifySession(refreshedSession);
-
-      return refreshedSession;
-    }
-
     return sessionData;
   } catch (error) {
-    console.error("Error processing Spotify session:", error);
+    console.error("Invalid Spotify session cookie:", error);
+    return null;
+  }
+}
+
+export async function getValidSpotifySession() {
+  const session = await getSpotifySession();
+
+  if (!session) {
+    return null;
+  }
+
+  if (session.expires_at > Date.now()) {
+    return session;
+  }
+
+  try {
+    const refreshedSession = await refreshSpotifySession(session.refresh_token);
+    await setSpotifySession(refreshedSession);
+    return refreshedSession;
+  } catch (error) {
+    console.error("Error refreshing expired Spotify session:", error);
+    await clearSpotifySession();
     return null;
   }
 }
@@ -77,4 +106,10 @@ export async function setSpotifySession(sessionData: ISpotifySession) {
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 30,
   });
+}
+
+export async function clearSpotifySession() {
+  const cookieStore = await cookies();
+  cookieStore.delete(SPOTIFY_SESSION_KEY);
+  cookieStore.delete(SPOTIFY_STATE_KEY);
 }

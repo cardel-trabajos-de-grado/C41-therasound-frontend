@@ -1,7 +1,7 @@
 "use client";
 
-import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from "lucide-react";
-import { useEffect, useState } from "react";
+import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 
 export type ToastType = "success" | "error" | "warning" | "info";
 
@@ -17,6 +17,13 @@ export function Toast({ id, type, message, duration = 5000, onClose }: ToastProp
   const [isVisible, setIsVisible] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
 
+  const handleClose = useCallback(() => {
+    setIsLeaving(true);
+    setTimeout(() => {
+      onClose(id);
+    }, 300);
+  }, [id, onClose]);
+
   useEffect(() => {
     setTimeout(() => setIsVisible(true), 10);
 
@@ -25,14 +32,7 @@ export function Toast({ id, type, message, duration = 5000, onClose }: ToastProp
     }, duration);
 
     return () => clearTimeout(timer);
-  }, [duration, id]);
-
-  const handleClose = () => {
-    setIsLeaving(true);
-    setTimeout(() => {
-      onClose(id);
-    }, 300);
-  };
+  }, [duration, id, handleClose]);
 
   const icons = {
     success: <CheckCircle className="h-5 w-5" />,
@@ -42,23 +42,23 @@ export function Toast({ id, type, message, duration = 5000, onClose }: ToastProp
   };
 
   const styles = {
-    success: "bg-success/20 border-success text-success",
-    error: "bg-destructive/20 border-destructive text-destructive",
-    warning: "bg-amber-500/20 border-amber-500 text-amber-500",
-    info: "bg-primary/20 border-primary text-primary",
+    success: "bg-success/40 border-success text-success",
+    error: "bg-destructive/40 border-destructive text-destructive",
+    warning: "bg-amber-500/40 border-amber-500 text-amber-500",
+    info: "bg-primary/40 border-primary text-primary",
   };
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-lg border-2 p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out ${styles[type]} ${isVisible && !isLeaving ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"} `}
+      className={`flex items-center gap-3 rounded-lg border-2 p-4 shadow-lg transition-all duration-300 ease-out ${styles[type]} ${isVisible && !isLeaving ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"} `}
     >
-      <div className="flex-shrink-0">{icons[type]}</div>
+      <div className="shrink-0">{icons[type]}</div>
 
       <p className="flex-1 text-sm font-medium">{message}</p>
 
       <button
         onClick={handleClose}
-        className="flex-shrink-0 transition-opacity hover:opacity-70"
+        className="shrink-0 transition-opacity hover:opacity-70"
         aria-label="Cerrar"
       >
         <X className="h-4 w-4" />

@@ -1,45 +1,18 @@
 "use client";
 
-import { ILoginReq } from "@/models/requests/auth/login-req.interface copy";
 import { Input } from "@/ui/forms";
 import FormFeedback from "@/ui/forms/FormFeedback";
 import { Action } from "@/ui/typography/Action";
-import { loginReqSchema } from "@/utils/schemas/auth";
-import { zodResolver } from "@hookform/resolvers/zod";
-import axios from "axios";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useLogin } from "../_hooks/useLogin";
 
 export default function LoginForm() {
-  const [apiError, setApiError] = useState<string | null>(null);
-  const { register, handleSubmit, formState } = useForm<ILoginReq>({
-    resolver: zodResolver(loginReqSchema),
-    mode: "onBlur",
-  });
-
+  const { formState, apiError, register, handleSubmit, onSubmit } = useLogin();
   const { errors, isValid, isSubmitting, isSubmitted } = formState;
-  const router = useRouter();
-  const onSubmit = async (data: ILoginReq) => {
-    try {
-      await axios.post("/api/auth/login", data);
-      setTimeout(() => router.push("/api/spotify/auth"), 1000);
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        setApiError(
-          error.response?.data?.message ||
-            "Un error inesperado ocurrió. Inténtalo de nuevo más tarde."
-        );
-      } else {
-        setApiError("Un error inesperado ocurrió. Inténtalo de nuevo más tarde.");
-      }
-    }
-  };
 
   return (
     <>
-      <form className="min-w-sm space-y-4" onSubmit={handleSubmit(onSubmit)}>
+      <form className="space-y-4 md:min-w-sm" onSubmit={handleSubmit(onSubmit)}>
         <Input
           label="Email"
           type="email"

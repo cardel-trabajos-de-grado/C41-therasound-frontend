@@ -1,9 +1,9 @@
 import { SPOTIFY_ENDPOINT } from "@/lib/constants/spotify";
-import { getSpotifySession } from "@/lib/session";
+import { getValidSpotifySession } from "@/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function PUT(request: NextRequest) {
-  const session = await getSpotifySession();
+  const session = await getValidSpotifySession();
 
   if (!session) {
     return new Response(JSON.stringify({ error: "No Spotify session found" }), {

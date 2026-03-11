@@ -1,6 +1,5 @@
 import { env } from "@/lib/env";
-import { SPOTIFY_STATE_KEY } from "@/lib/session";
-import { cookies } from "next/dist/server/request/cookies";
+import { getValidSpotifySession, SPOTIFY_STATE_KEY } from "@/lib/session";
 import { NextResponse } from "next/server";
 
 function generateRandomString(length: number) {
@@ -13,10 +12,8 @@ function generateRandomString(length: number) {
 }
 
 export async function GET() {
-  const cookieStore = await cookies();
-
   // Si ya existe una sesión activa, no redirigir a Spotify
-  const existingSession = cookieStore.get("spotify_session");
+  const existingSession = await getValidSpotifySession();
   if (existingSession) {
     return NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/dashboard`);
   }
@@ -28,6 +25,7 @@ export async function GET() {
   const response = NextResponse.redirect(
     "https://accounts.spotify.com/authorize/?" +
       new URLSearchParams({
+        show_dialog: "true",
         response_type: "code",
         client_id: process.env.SPOTIFY_CLIENT_ID!,
         scope,

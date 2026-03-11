@@ -1,48 +1,42 @@
-import axios from "axios";
-import { cookies } from "next/headers";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { env } from "@/lib/env";
+import { setUserToken } from "@/lib/session";
+import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
-  if (!API_URL) {
-    return Response.json(
-      { success: false, message: "API_URL no está configurada" },
-      { status: 500 }
-    );
-  }
-
   try {
     const body = await request.json();
 
-    // Llamar a tu API externa
-    const response = await axios.post(`${API_URL}/auth/register`, body);
-
-    const { accessToken } = response.data;
-
-    // Guardar token en cookie (httpOnly para seguridad)
-    // Token dura más tiempo, pero los datos se refrescan cada 1h
-    const cookieStore = await cookies();
-    cookieStore.set("token", accessToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7, // 7 días
-      path: "/",
+    const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/auth/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
     });
 
-    return Response.json({
-      success: true,
-      redirectTo: "/dashboard", // ← Indica dónde redirigir
-    });
-  } catch (error: unknown) {
-    if (axios.isAxiosError(error)) {
-      const status = error.response?.status || 500;
-      const message = error.response?.data?.message || "Error en el servidor";
-      return Response.json({ success: false, message }, { status });
+    if (!response.ok) {
+      const errorData = await response.json();
+      return NextResponse.json(
+        { success: false, message: errorData.message || "Error en el servidor" },
+        { status: response.status }
+      );
     }
 
-    return Response.json(
-      { success: false, message: "Error desconocido" },
+    const data = await response.json();
+
+    await setUserToken(data.accessToken);
+
+    return NextResponse.json({ success: true, message: "Registro exitoso" });
+  } catch (error: unknown) {
+    console.error("Registration Request Failed: ", error);
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Error desconocido. Inténtalo de nuevo más tarde.",
+      },
       { status: 500 }
     );
   }
