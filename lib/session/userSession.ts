@@ -2,6 +2,7 @@ import { IProfileResponse } from "@/models/auth/responses";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { NextResponse } from "next/server";
 import { env } from "../env";
 import { clearSpotifySession } from "./spotifySession";
 
@@ -109,9 +110,8 @@ export async function getUserToken(): Promise<string | null> {
  * - The cookie is configured to be secure in production environments and has a max age of 7 days.
  * - After setting the token, the user cache is invalidated to ensure fresh data on subsequent requests.
  */
-export async function setUserToken(token: string): Promise<void> {
-  const cookieStore = await cookies();
-  cookieStore.set(USER_TOKEN_KEY, token, {
+export async function setUserToken(token: string, res: NextResponse): Promise<void> {
+  res.cookies.set(USER_TOKEN_KEY, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -137,16 +137,13 @@ export function invalidateUserCache() {
 /**
  * Logs out the current user by clearing authentication cookies.
  *
- * @returns {Promise<void>}
+ * @returns {void}
  *
  * @remarks
  * This function removes both the "token" and "spotify_session" cookies and invalidates the user cache.
  * The caller is responsible for handling redirects after logout.
  */
-export async function logOut(): Promise<void> {
-  const cookieStore = await cookies();
-
-  cookieStore.delete(USER_TOKEN_KEY);
-
-  await clearSpotifySession();
+export function logOut(res: NextResponse): void {
+  res.cookies.delete(USER_TOKEN_KEY);
+  clearSpotifySession(res);
 }

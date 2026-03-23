@@ -24,9 +24,10 @@ export async function POST(request: NextRequest) {
 
     const data = await response.json();
 
-    await setUserToken(data.accessToken);
+    const res = NextResponse.json({ success: true, message: "Inicio de sesión exitoso" });
 
-    return NextResponse.json({ success: true, message: "Inicio de sesión exitoso" });
+    await setUserToken(data.accessToken, res);
+    return res;
   } catch (error: unknown) {
     console.error("Login Request Failed: ", error);
     return NextResponse.json(

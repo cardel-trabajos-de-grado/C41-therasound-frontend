@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   refreshSpotifySession,
+  setSpotifySession,
   SPOTIFY_SESSION_KEY,
   USER_TOKEN_KEY,
 } from "./lib/session";
@@ -100,14 +101,7 @@ export async function middleware(request: NextRequest) {
 
   const response = NextResponse.next();
 
-  if (refreshedSession) {
-    response.cookies.set(SPOTIFY_SESSION_KEY, JSON.stringify(refreshedSession), {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 30,
-    });
-  }
+  if (refreshedSession) setSpotifySession(refreshedSession, response);
 
   return response;
 }

@@ -24,9 +24,10 @@ export async function POST(request: Request) {
 
     const data = await response.json();
 
-    await setUserToken(data.accessToken);
+    const res = NextResponse.json({ success: true, message: "Registro exitoso" });
+    await setUserToken(data.accessToken, res);
 
-    return NextResponse.json({ success: true, message: "Registro exitoso" });
+    return res;
   } catch (error: unknown) {
     console.error("Registration Request Failed: ", error);
     return NextResponse.json(
