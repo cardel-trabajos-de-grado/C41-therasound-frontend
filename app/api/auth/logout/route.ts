@@ -1,7 +1,9 @@
 import { logOut } from "@/lib/session";
-import { redirect } from "next/navigation";
+import { NextResponse } from "next/server";
 
 export async function GET() {
-  await logOut();
-  redirect("/login");
+  const res = NextResponse.redirect("/login");
+  logOut(res);
+
+  return res;
 }

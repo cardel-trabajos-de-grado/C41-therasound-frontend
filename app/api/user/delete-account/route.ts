@@ -23,8 +23,10 @@ export async function DELETE() {
       });
     }
 
-    await logOut();
-    return new NextResponse("Account deleted successfully", { status: 200 });
+    const res = new NextResponse("Account deleted successfully", { status: 200 });
+    logOut(res);
+
+    return res;
   } catch (error) {
     console.error("Error deleting account:", error);
     return new NextResponse("Internal Server Error", { status: 500 });
