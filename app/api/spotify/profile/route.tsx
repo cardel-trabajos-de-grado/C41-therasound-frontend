@@ -1,16 +1,22 @@
-import { getValidSpotifySession } from "@/lib/session";
+import { getValidSpotifySession, setSpotifySession } from "@/lib/session";
 import { NextResponse } from "next/server";
 
 export async function GET() {
-  const session = await getValidSpotifySession();
+  const result = await getValidSpotifySession();
 
-  if (!session) {
+  if (!result) {
     return new NextResponse(JSON.stringify({ error: "No Spotify session found" }), {
       status: 401,
     });
   }
 
-  return new NextResponse(JSON.stringify(session.profile), {
+  const { session } = result;
+
+  const res = new NextResponse(JSON.stringify(session.profile), {
     status: 200,
   });
+
+  if (result.refreshed) setSpotifySession(session, res);
+
+  return res;
 }

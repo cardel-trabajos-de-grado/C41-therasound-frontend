@@ -3,8 +3,7 @@ import { setSpotifySession, SPOTIFY_STATE_KEY } from "@/lib/session";
 import { spotifyError } from "@/lib/spotify-error";
 import { ISpotifyProfileReq } from "@/models/spotify/requests";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -72,10 +71,12 @@ export async function GET(req: NextRequest) {
     profile: profileData,
   };
 
+  const res = NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/dashboard`);
+
+  await setSpotifySession(spotifySession, res);
+
   // Eliminar el state temporal
-  cookieStore.delete("spotify_auth_state");
+  res.cookies.delete("spotify_auth_state");
 
-  await setSpotifySession(spotifySession);
-
-  redirect(`${env.NEXT_PUBLIC_APP_URL}/dashboard`);
+  return res;
 }
