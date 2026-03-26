@@ -68,7 +68,7 @@ export default function Sidebar() {
             ))}
           </nav>
 
-          <NavLink name="Salir" href="/api/auth/logout" Icon={LogOutIcon} />
+          <NavLink name="Salir" href="/api/auth/logout" Icon={LogOutIcon} asButton />
         </div>
       </aside>
 

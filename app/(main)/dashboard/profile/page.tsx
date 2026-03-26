@@ -4,6 +4,7 @@ import {
   ChevronRightIcon,
   LockIcon,
   LogOutIcon,
+  LucideIcon,
   SettingsIcon,
   UserIcon,
 } from "lucide-react";
@@ -41,6 +42,7 @@ export default async function ProfilePage() {
       icon: LogOutIcon,
       title: "Cerrar Sesión",
       url: "/api/auth/logout",
+      asButton: true,
     },
   ];
 
@@ -62,21 +64,51 @@ export default async function ProfilePage() {
         <SpotifySignOut />
 
         {sections.map(({ icon: Icon, ...section }) => (
-          <Link
-            key={section.url}
-            href={`${section.url}`}
-            className="flex items-center gap-4 border-b border-border px-6 py-3 text-foreground transition-colors last:border-0 hover:bg-secondary"
-          >
-            <span className="flex w-10 justify-center">
-              <Icon className="h-5 w-5 text-muted-foreground" />
-            </span>
-            {section.title}
-            <ChevronRightIcon className="ml-auto" />
-          </Link>
+          <SectionLink key={section.title} Icon={Icon} {...section} />
         ))}
       </nav>
 
       <DeleteAccount />
     </div>
+  );
+}
+
+function SectionLink({
+  title,
+  url,
+  Icon,
+  asButton = false,
+}: {
+  title: string;
+  url: string;
+  Icon: LucideIcon;
+  asButton?: boolean;
+}) {
+  if (asButton) {
+    return (
+      <button
+        onClick={() => (window.location.href = url)}
+        className="flex w-full items-center gap-4 border-b border-border px-6 py-3 text-left text-foreground transition-colors last:border-0 hover:bg-secondary"
+      >
+        <span className="flex w-10 justify-center">
+          <Icon className="h-5 w-5 text-muted-foreground" />
+        </span>
+        {title}
+        <ChevronRightIcon className="ml-auto" />
+      </button>
+    );
+  }
+
+  return (
+    <Link
+      href={url}
+      className="flex items-center gap-4 border-b border-border px-6 py-3 text-foreground transition-colors last:border-0 hover:bg-secondary"
+    >
+      <span className="flex w-10 justify-center">
+        <Icon className="h-5 w-5 text-muted-foreground" />
+      </span>
+      {title}
+      <ChevronRightIcon className="ml-auto" />
+    </Link>
   );
 }
