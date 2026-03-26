@@ -4,7 +4,7 @@ import { IUser } from "@/models/users/entities";
 import { useToast } from "@/ui/feedback";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 export interface IUseChatFormProps {
   user: IUser;
@@ -15,7 +15,7 @@ export function useChatForm({ user }: IUseChatFormProps) {
   const toast = useToast();
 
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const [turns, setTurns] = useState<number>(3);
   const [isWriting, setIsWriting] = useState(false);
@@ -28,14 +28,61 @@ export function useChatForm({ user }: IUseChatFormProps) {
         `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
         `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
     },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
+    {
+      role: "assistant",
+      content:
+        `¡Hola ${user.name.split(" ")[0]}! Soy TheraBot, tu asistente personal para ayudarte a encontrar la música perfecta según cómo te sientas. ` +
+        `Puedes contarme sobre tu estado de ánimo, emociones o cualquier cosa que te gustaría expresar, y te recomendaré música personalizada para ti. ` +
+        `Recuerda que tienes 3 turnos para interactuar conmigo hoy. ¡Estoy aquí para ayudarte a mejorar tu bienestar emocional a través de la música!`,
+    },
   ]);
 
-  useEffect(() => {
-    scrollToBottom();
-  }, []);
-
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    }
     textAreaRef.current?.focus();
   };
 
@@ -128,7 +175,7 @@ export function useChatForm({ user }: IUseChatFormProps) {
 
   return {
     textAreaRef,
-    messagesEndRef,
+    containerRef,
     turns,
     isWriting,
     isGeneratingPlaylist,

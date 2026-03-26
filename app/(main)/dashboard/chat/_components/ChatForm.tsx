@@ -15,7 +15,7 @@ interface IChatFormProps {
 export default function ChatForm({ user }: IChatFormProps) {
   const {
     textAreaRef,
-    messagesEndRef,
+    containerRef,
     turns,
     isWriting,
     isGeneratingPlaylist,
@@ -27,14 +27,15 @@ export default function ChatForm({ user }: IChatFormProps) {
 
   return (
     <>
-      <div className="flex flex-1 flex-col gap-4 overflow-y-auto pr-2">
+      <div
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-2"
+        ref={containerRef}
+      >
         {history.map((message, index) => (
           <Message key={index} role={message.role} content={message.content} />
         ))}
 
         {isWriting && <WritingIndicator />}
-
-        <div ref={messagesEndRef} />
       </div>
 
       <div className="flex gap-4 border-t border-border py-4">
