@@ -35,7 +35,14 @@ export function useRegister() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          bornAt: new Date(
+            data.bornAt.day,
+            data.bornAt.month - 1,
+            data.bornAt.year
+          ).toISOString(),
+        }),
       });
 
       if (!response.ok) {
