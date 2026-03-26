@@ -8,7 +8,7 @@ export default async function ChatPage() {
   const { user } = await getUserSession();
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 lg:gap-8">
+    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 md:max-h-[calc(100dvh-2rem)] lg:gap-8">
       <Heading size={2} icon={BotIcon}>
         TheraBot
       </Heading>
