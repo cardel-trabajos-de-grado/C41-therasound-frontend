@@ -27,15 +27,22 @@ export function formatListeningStreak(
   lastListeningDate: string | null,
   streakActivationDate: string | null
 ): string {
-  if (!lastListeningDate || !streakActivationDate) {
-    return "0";
-  }
+  if (!lastListeningDate || !streakActivationDate) return "0";
 
+  const now = new Date();
   const lastDate = new Date(lastListeningDate);
   const activationDate = new Date(streakActivationDate);
 
-  const diffTime = Math.abs(lastDate.getTime() - activationDate.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  // Si hace más de 1 día que no escucha, streak roto
+  const daysSinceLast = Math.floor(
+    (now.getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24)
+  );
+  if (daysSinceLast > 1) return "0";
 
-  return `${diffDays}`;
+  // Días desde que empezó el streak actual
+  const diffDays = Math.ceil(
+    (lastDate.getTime() - activationDate.getTime()) / (1000 * 60 * 60 * 24)
+  );
+
+  return `${diffDays + 1}`; // +1 porque el día 1 es el primer día de escucha
 }

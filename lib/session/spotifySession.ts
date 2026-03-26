@@ -1,6 +1,7 @@
 import { ISpotifyProfileReq } from "@/models/spotify/requests";
 import { ISpotifySession } from "@/models/spotify/spotify-session.interface";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import { env } from "../env";
 
 export const SPOTIFY_SESSION_KEY = "spotify_session";
@@ -75,7 +76,10 @@ export async function getSpotifySession() {
   }
 }
 
-export async function getValidSpotifySession() {
+export async function getValidSpotifySession(): Promise<{
+  session: ISpotifySession;
+  refreshed: boolean;
+} | null> {
   const session = await getSpotifySession();
 
   if (!session) {
@@ -83,24 +87,27 @@ export async function getValidSpotifySession() {
   }
 
   if (session.expires_at > Date.now()) {
-    return session;
+    return { session, refreshed: false };
   }
 
   try {
     const refreshedSession = await refreshSpotifySession(session.refresh_token);
-    await setSpotifySession(refreshedSession);
-    return refreshedSession;
+    return { session: refreshedSession, refreshed: true };
   } catch (error) {
     console.error("Error refreshing expired Spotify session:", error);
-    await clearSpotifySession();
     return null;
   }
 }
 
-export async function setSpotifySession(sessionData: ISpotifySession) {
-  const cookieStore = await cookies();
-
-  cookieStore.set(SPOTIFY_SESSION_KEY, JSON.stringify(sessionData), {
+/**
+ * Set the Spotify session cookie on the given Next.js response.
+ *
+ * @param sessionData - The Spotify session data to be stored in the cookie.
+ * @param res - The NextResponse instance on which the session cookie will be set.
+ * @returns void
+ */
+export function setSpotifySession(sessionData: ISpotifySession, res: NextResponse) {
+  res.cookies.set(SPOTIFY_SESSION_KEY, JSON.stringify(sessionData), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -108,8 +115,7 @@ export async function setSpotifySession(sessionData: ISpotifySession) {
   });
 }
 
-export async function clearSpotifySession() {
-  const cookieStore = await cookies();
-  cookieStore.delete(SPOTIFY_SESSION_KEY);
-  cookieStore.delete(SPOTIFY_STATE_KEY);
+export function clearSpotifySession(res: NextResponse) {
+  res.cookies.delete(SPOTIFY_SESSION_KEY);
+  res.cookies.delete(SPOTIFY_STATE_KEY);
 }

@@ -14,7 +14,7 @@ function generateRandomString(length: number) {
 export async function GET() {
   // Si ya existe una sesión activa, no redirigir a Spotify
   const existingSession = await getValidSpotifySession();
-  if (existingSession) {
+  if (existingSession && existingSession.session) {
     return NextResponse.redirect(`${env.NEXT_PUBLIC_APP_URL}/dashboard`);
   }
 

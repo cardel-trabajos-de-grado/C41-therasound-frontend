@@ -1,16 +1,18 @@
 import { SPOTIFY_ENDPOINT } from "@/lib/constants/spotify";
-import { getValidSpotifySession } from "@/lib/session";
+import { getValidSpotifySession, setSpotifySession } from "@/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function PUT(request: NextRequest) {
-  const session = await getValidSpotifySession();
+  const result = await getValidSpotifySession();
 
-  if (!session) {
+  if (!result || !result.session) {
     return new Response(JSON.stringify({ error: "No Spotify session found" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },
     });
   }
+
+  const { session } = result;
 
   const { uris, offset, device_id } = await request.json();
 
@@ -26,14 +28,10 @@ export async function PUT(request: NextRequest) {
     }
   );
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    console.error("Spotify API error:", errorData);
-    return new Response(JSON.stringify({ error: errorData.error.message }), {
-      status: response.status,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
+  const res = new NextResponse(null, { status: response.status });
 
-  return new NextResponse(null, { status: response.status });
+  if (result.refreshed) {
+    setSpotifySession(result.session, res);
+  }
+  return res;
 }

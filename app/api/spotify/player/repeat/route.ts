@@ -1,17 +1,18 @@
 import { SPOTIFY_ENDPOINT } from "@/lib/constants/spotify";
-import { getValidSpotifySession } from "@/lib/session";
+import { getValidSpotifySession, setSpotifySession } from "@/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function PUT(request: NextRequest) {
-  const session = await getValidSpotifySession();
+  const result = await getValidSpotifySession();
 
-  if (!session) {
+  if (!result || !result.session) {
     return new Response(JSON.stringify({ error: "No Spotify session found" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },
     });
   }
 
+  const { session } = result;
   const { searchParams } = new URL(request.url);
   const state = searchParams.get("state");
 
@@ -23,7 +24,15 @@ export async function PUT(request: NextRequest) {
     },
   });
 
-  console.log("Spotify repeat mode response:", response.status, await response.text());
+  if (!response.ok) {
+    console.error("Spotify repeat API request failed", {
+      status: response.status,
+      statusText: response.statusText,
+    });
+  }
+  const res = new NextResponse(null, { status: response.status });
 
-  return new NextResponse(null, { status: response.status });
+  if (result.refreshed) setSpotifySession(session, res);
+
+  return res;
 }
