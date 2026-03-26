@@ -26,5 +26,14 @@ export async function PUT(request: NextRequest) {
     }
   );
 
+  if (!response.ok) {
+    const errorData = await response.json();
+    console.error("Spotify API error:", errorData);
+    return new Response(JSON.stringify({ error: errorData.error.message }), {
+      status: response.status,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   return new NextResponse(null, { status: response.status });
 }
