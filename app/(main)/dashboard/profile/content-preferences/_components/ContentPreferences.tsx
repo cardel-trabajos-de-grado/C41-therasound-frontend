@@ -72,6 +72,7 @@ export function ContentPreferences() {
           items={currentLiked}
           variant={currentSection}
           type="likes"
+          size="default"
           onRemove={handleRemovePreference}
         />
       </div>
@@ -86,6 +87,7 @@ export function ContentPreferences() {
           variant={currentSection}
           type="dislikes"
           onRemove={handleRemovePreference}
+          size="default"
         />
       </div>
     </>
