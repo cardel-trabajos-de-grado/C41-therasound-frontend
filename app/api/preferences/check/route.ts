@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
  * Usada por el middleware para redirigir usuarios sin preferencias
  */
 export async function GET() {
+  console.log("Checking user preferences...");
   try {
     const token = await getUserToken();
 
