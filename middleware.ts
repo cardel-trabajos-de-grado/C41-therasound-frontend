@@ -45,8 +45,9 @@ async function hasPreferencesConfigured(origin: string, token: string): Promise<
     const data = await response.json();
     console.log("User preferences check result:", data);
     return data.hasPreferences;
-  } catch {
-    return true; // fail open
+  } catch (error) {
+    console.error("Error checking user preferences:", error);
+    return true;
   }
 }
 
