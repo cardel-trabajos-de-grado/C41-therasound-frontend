@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { env } from "./lib/env";
 import {
   refreshSpotifySession,
   setSpotifySession,
@@ -38,10 +39,12 @@ function isSpotifyPremium(session: ISpotifySession): boolean {
 async function hasPreferencesConfigured(origin: string, token: string): Promise<boolean> {
   console.log("Checking user preferences configuration...");
   try {
-    const response = await fetch(`${origin}/api/preferences/check`, {
+    const response = await fetch(`${env.NEXT_PUBLIC_APP_URL}/api/preferences/check`, {
       headers: { Cookie: `token=${token}` },
     });
-    if (!response.ok) return true; // fail open
+    if (!response.ok) {
+      throw new Error(`Failed to check preferences: ${response.statusText}`);
+    }
     const data = await response.json();
     console.log("User preferences check result:", data);
     return data.hasPreferences;
