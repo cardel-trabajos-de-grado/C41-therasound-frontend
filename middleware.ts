@@ -36,6 +36,7 @@ function isSpotifyPremium(session: ISpotifySession): boolean {
 }
 
 async function hasPreferencesConfigured(origin: string, token: string): Promise<boolean> {
+  console.log("Checking user preferences configuration...");
   try {
     const response = await fetch(`${origin}/api/preferences/check`, {
       headers: { Cookie: `token=${token}` },
