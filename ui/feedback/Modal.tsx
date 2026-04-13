@@ -81,7 +81,7 @@ export function Modal({
       <div
         ref={modalRef}
         className={clsx(
-          "relative z-50 mx-4 w-full rounded-xl border border-border bg-background shadow-2xl shadow-primary/25 duration-300",
+          "relative z-50 mx-4 max-h-[80vh] w-full overflow-y-auto rounded-xl border border-border bg-background shadow-2xl shadow-primary/25 duration-300",
           sizeStyles[size],
           size === "full" ? "overflow-auto" : ""
         )}
