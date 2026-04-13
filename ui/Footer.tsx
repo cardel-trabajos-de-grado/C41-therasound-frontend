@@ -45,7 +45,7 @@ export default function Footer({ className }: FooterProps) {
             <span>@amg1114</span>
           </Link>
 
-          <p>Disenado y desarrollado por Johan Alejandro Moreno Gil.</p>
+          <p>Diseñado y desarrollado por Johan Alejandro Moreno Gil.</p>
           <p>© {currentYear} TheraSound. Todos los derechos reservados.</p>
         </div>
       </div>
