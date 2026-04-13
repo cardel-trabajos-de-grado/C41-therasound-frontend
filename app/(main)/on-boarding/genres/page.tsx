@@ -9,7 +9,8 @@ export default async function PreferencesSelectPage() {
       <div className="sticky bg-background">
         <Heading level={3}>Escoge tus Géneros Favoritos</Heading>
         <p className="mb-6 text-lg text-muted-foreground lg:mb-8">
-          Selecciona uno o más géneros para personalizar tus recomendaciones
+          Selecciona <strong>al menos 5</strong> géneros para personalizar tus
+          recomendaciones
         </p>
       </div>
       <GenreSelectionList userPreferences={preferences} />

@@ -47,8 +47,7 @@ export default function GenreSelectionList({
       </div>
 
       <p className="mb-4 text-end text-sm text-muted-foreground">
-        {" "}
-        {selectedGenres.length} / 5 géneros seleccionados
+        {selectedGenres.length} de 5 géneros seleccionados
       </p>
       {sortedGenres && sortedGenres.length > 0 && (
         <div className="flex flex-col items-center gap-6 lg:gap-8">
