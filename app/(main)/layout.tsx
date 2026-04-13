@@ -15,7 +15,7 @@ export default async function DashboardLayout({
         <Sidebar />
 
         <div className="relative z-10 flex w-full flex-col gap-8">
-          <div className="flex h-full flex-col md:min-h-[calc(100dvh-2rem)]">
+          <div className="flex h-full min-h-[calc(100dvh-6rem)] flex-col md:min-h-[calc(100dvh-2rem)]">
             {children}
           </div>
           <Footer />
