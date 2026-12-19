@@ -11,6 +11,7 @@ Aplicación web de TheraSound: el usuario conversa con un asistente, recibe una 
 | Año | 2026 |
 | Repositorios del trabajo | [C41-therasound-frontend](https://github.com/cardel-trabajos-de-grado/C41-therasound-frontend) (aplicación web) y [C41-therasound-backend](https://github.com/cardel-trabajos-de-grado/C41-therasound-backend) (API y recomendador) |
 | Repositorio original | [amg1114/therasound-frontend](https://github.com/amg1114/therasound-frontend) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C41-therasound-web/ |
 
 ## De qué trata
 
